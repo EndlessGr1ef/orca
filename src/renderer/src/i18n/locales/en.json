@@ -31172,11 +31172,11 @@
         "unknownBot": "Orca Cloud has not seen this bot yet. Try again in a minute.",
         "wrongWorkspace": "This bot’s Slack app is in another workspace. Remove it from Slack first.",
         "notInstalled": "Add this bot to Slack first.",
-        "signedOut": "Sign in to Orca Cloud to connect Slack.",
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
         "handOffExpired": "That hand-off expired or was already used. Try again.",
         "tripExpired": "Slack didn’t finish. A newer sign-in may have replaced it. Start again.",
-        "wrongAccount": "This sign-in was started from another Orca account. Sign in with Slack again from this one."
+        "wrongAccount": "This sign-in was started from another Orca account. Sign in with Slack again from this one.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so Slack cannot connect."
       },
       "howToAsk": "Mention <code>@{{name}}</code> in a channel, or send it a direct message.",
       "handOff": {
@@ -31502,10 +31502,10 @@
         "notAMember": "Only full members of the Linear workspace can pick people from it.",
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "unavailable": "Linear did not answer. Try again.",
-        "signedOut": "Sign in to Orca Cloud to connect Linear.",
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
         "wrongAccount": "This sign-in was started from another Orca account. Connect Linear again from this one.",
-        "replaced": "Linear didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again."
+        "replaced": "Linear didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so Linear cannot connect."
       },
       "howToAsk": "Mention <code>@Orca {{handle}}</code> on an issue, or add the label <code>bot:{{handle}}</code>.",
       "connect": {
@@ -31605,11 +31605,11 @@
         "off": "GitHub is coming soon.",
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "unavailable": "GitHub did not answer. Try again.",
-        "signedOut": "Sign in to Orca Cloud to connect GitHub.",
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
         "wrongAccount": "This sign-in was started from another Orca account. Sign in with GitHub again from this one.",
         "alreadyLinked": "This Orca account is linked to another GitHub user. Unlink it in Settings › Bots › GitHub first.",
-        "replaced": "GitHub didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again."
+        "replaced": "GitHub didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so GitHub cannot connect."
       },
       "howToAsk": "Mention <code>{{mention}} {{handle}} …</code> on an issue or pull request.",
       "allRepositories": "All repositories of {{account}}",
@@ -31948,7 +31948,7 @@
       "errors": {
         "notFound": "This webhook was deleted.",
         "unavailable": "Webhooks aren’t available right now.",
-        "signedOut": "Paused while signed out of Orca."
+        "signedOutLocalOnly": "Unavailable in this local-only build."
       },
       "calls": {
         "refused": "Refused ×{{count}}",
@@ -33218,8 +33218,6 @@
       "warnings": "{{count}} warnings",
       "nothingFound": "Nothing found",
       "whereLine": "{{where}}, line {{line}}",
-      "reconnect": "Sign in to Orca again to share.",
-      "signIn": "Sign in to Orca to share.",
       "receive": {
         "fromLinkMenu": "From a link…",
         "fromLink": "From a link",
@@ -33296,7 +33294,9 @@
         "ownWorkspace": "You get your own chats, terminals and browser tabs on {{owner}}’s computer, using {{owner}}’s accounts.",
         "everyoneSeesChats": "Everyone with access sees all of {{name}}’s chats.",
         "pausesThere": "It pauses while that computer is off."
-      }
+      },
+      "signInLocalOnly": "Orca Cloud is unavailable in this local-only build, so sharing is disabled.",
+      "reconnectLocalOnly": "Orca Cloud is unavailable in this local-only build, so sharing is disabled."
     },
     "apps": {
       "close": "Close",
@@ -33663,7 +33663,8 @@
         "waitingFirstSystemBrowser": "Log in with the Orca account {{host}} should use in your browser. Check the page shows {{code}}.",
         "waitingSystemBrowser": "Approve in your browser. Check the page shows {{code}}.",
         "otherSite": "The server sent a sign-in link for another site, so it wasn’t opened.",
-        "openBrowserFailed": "Couldn’t open your browser. Try again."
+        "openBrowserFailed": "Couldn’t open your browser. Try again.",
+        "localOnlyDisabled": "Orca Cloud sign-in for bot hosts is unavailable in this local-only build."
       },
       "notice": {
         "notReachingHost": "Slack, Linear and GitHub aren’t reaching bots on {{host}}.",
@@ -34461,8 +34462,8 @@
         "wrongAccount": "This sign-in was started from another Orca account. Link Discord again from this one.",
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "unavailable": "Discord did not answer. Try again.",
-        "signedOut": "Sign in to Orca Cloud to connect Discord.",
-        "unreachable": "Orca Cloud could not be reached. Check your connection and try again."
+        "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so Discord cannot connect."
       },
       "howToAsk": "Mention <code>@Orca</code> in a channel to start a thread, or <code>@Orca {{handle}}</code> to pick this one directly. Follow up inside the thread to continue.",
       "setup": {
@@ -34576,7 +34577,6 @@
         "webhookError": "Couldn't disconnect the existing webhook. Check your connection and try again.",
         "privacyHint": "For groups, turn off Group Privacy in <code>@BotFather</code> (<code>/setprivacy</code>) or make {{name}} a group admin.",
         "done": "Done",
-        "signedOutError": "Sign in to Orca Cloud to connect Telegram.",
         "useToken": "Use a BotFather token instead",
         "tokenLead": "Create a bot in {{link}} and paste its token.",
         "tokenLabel": "Bot token",
@@ -34587,7 +34587,8 @@
         "connect": "Connect",
         "claimLead": "Send this to {{bot}} in Telegram to finish:",
         "openBot": "Open {{bot}}",
-        "claimWaiting": "Waiting for your message…"
+        "claimWaiting": "Waiting for your message…",
+        "signedOutErrorLocalOnly": "Orca Cloud is unavailable in this local-only build, so Telegram cannot connect."
       },
       "serviceName": "Telegram",
       "card": {

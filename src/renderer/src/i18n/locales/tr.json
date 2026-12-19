@@ -32629,8 +32629,6 @@
       "warnings": "{{count}} uyarı",
       "nothingFound": "Sonuç bulunamadı",
       "whereLine": "{{where}}, satır {{line}}",
-      "reconnect": "Paylaşmak için Orca’da yeniden oturum açın.",
-      "signIn": "Paylaşmak için Orca’da oturum açın.",
       "review": {
         "reviewAgain": "Yeniden incele",
         "oneFlag": "{{summary}}: {{where}} içinde {{flag}}",
@@ -32815,8 +32813,7 @@
       "hostNeedsUpdate": "{{bot}} bunu yapabilmeden önce Orca'nızın güncellenmesi gerekiyor.",
       "errors": {
         "notFound": "Bu webhook silindi.",
-        "unavailable": "Webhook'lar şu anda kullanılamıyor.",
-        "signedOut": "Orca oturumu kapalı olduğu için duraklatıldı."
+        "unavailable": "Webhook'lar şu anda kullanılamıyor."
       },
       "calls": {
         "refused": "Reddedildi ×{{count}}",
@@ -33322,7 +33319,6 @@
         "unknownBot": "Bu bot henüz Orca Cloud’da görünmüyor. Bir dakika sonra yeniden deneyin.",
         "wrongWorkspace": "Bu botun Slack uygulaması başka bir çalışma alanında. Önce uygulamayı Slack’ten kaldırın.",
         "notInstalled": "Önce bu botu Slack’e ekleyin.",
-        "signedOut": "Slack’i bağlamak için Orca Cloud’da oturum açın.",
         "unreachable": "Orca Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
         "handOffExpired": "Bu aktarımın süresi dolmuş veya bağlantı zaten kullanılmış. Yeniden deneyin.",
         "tripExpired": "Slack işlemi tamamlanamadı. Daha yeni bir oturum açma işlemi bunun yerini almış olabilir. Yeniden başlayın.",
@@ -33597,7 +33593,6 @@
         "notAMember": "Linear çalışma alanından kişi seçebilmek için o alanın tam üyesi olmanız gerekir.",
         "rateLimited": "Çok fazla deneme yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "unavailable": "Linear yanıt vermedi. Yeniden deneyin.",
-        "signedOut": "Linear’ı bağlamak için Orca Cloud’da oturum açın.",
         "unreachable": "Orca Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
         "wrongAccount": "Oturum açma işlemi başka bir Orca hesabından başlatılmış. Linear’ı bu hesaptan yeniden bağlayın.",
         "replaced": "Linear bağlantısı tamamlanmadı. Sonradan başlatılan bir Linear veya GitHub bağlantısı bu işlemin yerini almış olabilir. Baştan başlayın."
@@ -33700,7 +33695,6 @@
         "off": "GitHub desteği yakında geliyor.",
         "rateLimited": "Çok fazla deneme yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "unavailable": "GitHub yanıt vermedi. Yeniden deneyin.",
-        "signedOut": "GitHub’ı bağlamak için Orca Cloud’da oturum açın.",
         "unreachable": "Orca Cloud’a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
         "wrongAccount": "Oturum açma işlemi başka bir Orca hesabından başlatılmış. Bu Orca hesabından GitHub ile yeniden oturum açın.",
         "alreadyLinked": "Bu Orca hesabı başka bir GitHub kullanıcısına bağlı. Önce Ayarlar › Botlar › GitHub bölümünden mevcut bağlantıyı kaldırın.",
@@ -34196,7 +34190,6 @@
         "wrongAccount": "Bu oturum açma işlemi başka bir Orca hesabından başlatıldı. Discord'u bu hesaptan yeniden bağlayın.",
         "rateLimited": "Çok fazla deneme yapıldı. Bir dakika bekleyip yeniden deneyin.",
         "unavailable": "Discord yanıt vermedi. Yeniden deneyin.",
-        "signedOut": "Discord'u bağlamak için Orca Cloud'da oturum açın.",
         "unreachable": "Orca Cloud'a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin."
       },
       "setup": {
@@ -34342,7 +34335,6 @@
         "webhookError": "Mevcut webhook'un bağlantısı kesilemedi. Bağlantınızı kontrol edip yeniden deneyin.",
         "privacyHint": "Gruplar için <code>@BotFather</code> içinde Group Privacy ayarını kapatın (<code>/setprivacy</code>) veya {{name}} adlı botu grup yöneticisi yapın.",
         "done": "Bitti",
-        "signedOutError": "Telegram'ı bağlamak için Orca Cloud'da oturum açın.",
         "useToken": "Bunun yerine BotFather belirteci kullan",
         "tokenLead": "{{link}} içinde bir bot oluşturun ve belirtecini yapıştırın.",
         "tokenLabel": "Bot belirteci",

@@ -17,6 +17,9 @@ import { ORCA_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY } from '../../../../
  * approve-in-browser sign-in; 'update' for a verified older one, whose sign-in waits on a pasted code
  * this window can't give; null while its status isn't verified, or where a sign-in can't work.
  */
+// Local-only build: Orca Cloud account sign-in on a bot host is disabled.
+const LOCAL_ONLY_DISABLE_BOT_HOST_SIGN_IN = true
+
 export type BotHostSignInFromHere =
   | 'start'
   | 'update'
@@ -30,6 +33,9 @@ export function useBotHostSignInFromHere(hostId: ExecutionHostId): BotHostSignIn
   const approves = useBotHostHas(hostId, ORCA_ACCOUNT_APPROVE_IN_BROWSER_RUNTIME_CAPABILITY)
   const account = useBotHostOrcaAccount(hostId)
   const settled = useBotHostOrcaAccountSettled(hostId)
+  if (LOCAL_ONLY_DISABLE_BOT_HOST_SIGN_IN) {
+    return null
+  }
   if (!verified) {
     return null
   }

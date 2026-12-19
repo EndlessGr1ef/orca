@@ -31563,7 +31563,6 @@
         "off": "O GitHub chegará em breve.",
         "rateLimited": "Muitas tentativas. Aguarde um minuto e tente novamente.",
         "replaced": "O GitHub não concluiu. Uma conexão mais recente com o Linear ou o GitHub pode ter substituído esta. Comece de novo.",
-        "signedOut": "Entre no Orca Cloud para conectar o GitHub.",
         "unavailable": "O GitHub não respondeu. Tente novamente.",
         "unreachable": "Não é possível acessar o Orca Cloud. Verifique sua conexão e tente novamente.",
         "wrongAccount": "Este login foi iniciado em outra conta do Orca. Entre com o GitHub novamente nesta conta."
@@ -33306,7 +33305,6 @@
         "unknownBot": "O Orca Cloud ainda não viu este bot. Tente de novo em um minuto.",
         "wrongWorkspace": "O app deste bot no Slack está em outro workspace. Remova-o do Slack primeiro.",
         "notInstalled": "Adicione este bot ao Slack primeiro.",
-        "signedOut": "Entre no Orca Cloud para conectar o Slack.",
         "unreachable": "Não é possível acessar o Orca Cloud. Verifique sua conexão e tente de novo.",
         "handOffExpired": "Esse repasse expirou ou já foi usado. Tente de novo.",
         "tripExpired": "O Slack não concluiu. Um login mais recente pode tê-lo substituído. Comece novamente.",
@@ -33795,8 +33793,6 @@
       "warnings": "{{count}} avisos",
       "nothingFound": "Nada encontrado",
       "whereLine": "{{where}}, linha {{line}}",
-      "reconnect": "Entre no Orca de novo para compartilhar.",
-      "signIn": "Entre no Orca para compartilhar.",
       "review": {
         "reviewAgain": "Revisar de novo",
         "oneFlag": "{{summary}}: {{flag}} em {{where}}",
@@ -34027,8 +34023,7 @@
       "hostNeedsUpdate": "Seu Orca precisa de uma atualização antes que {{bot}} possa fazer isso.",
       "errors": {
         "notFound": "Este webhook foi excluído.",
-        "unavailable": "Webhooks não estão disponíveis no momento.",
-        "signedOut": "Pausado enquanto desconectado do Orca."
+        "unavailable": "Webhooks não estão disponíveis no momento."
       },
       "calls": {
         "refused": "Recusado ×{{count}}",
@@ -34514,7 +34509,6 @@
         "notAMember": "Apenas membros plenos do workspace do Linear podem escolher pessoas dele.",
         "rateLimited": "Muitas tentativas. Espere um minuto e tente novamente.",
         "unavailable": "O Linear não respondeu. Tente novamente.",
-        "signedOut": "Entre no Orca Cloud para conectar o Linear.",
         "unreachable": "Não é possível acessar o Orca Cloud. Verifique sua conexão e tente novamente.",
         "wrongAccount": "Este login foi iniciado em outra conta do Orca. Conecte o Linear novamente a partir desta.",
         "replaced": "O Linear não concluiu. Uma conexão mais recente com o Linear ou o GitHub pode ter substituído esta. Comece de novo."
@@ -34930,7 +34924,6 @@
         "wrongAccount": "O login foi iniciado em outra conta do Orca. Vincule o Discord novamente nesta conta.",
         "rateLimited": "Muitas tentativas. Aguarde um minuto e tente novamente.",
         "unavailable": "O Discord não respondeu. Tente novamente.",
-        "signedOut": "Entre no Orca Cloud para conectar o Discord.",
         "unreachable": "Não foi possível acessar o Orca Cloud. Verifique sua conexão e tente novamente."
       },
       "setup": {
@@ -35076,7 +35069,6 @@
         "webhookError": "Não foi possível desconectar o webhook existente. Verifique sua conexão e tente novamente.",
         "privacyHint": "Para grupos, desative a Privacidade de Grupo no <code>@BotFather</code> (<code>/setprivacy</code>) ou torne {{name}} administrador do grupo.",
         "done": "Concluído",
-        "signedOutError": "Entre no Orca Cloud para conectar o Telegram.",
         "useToken": "Usar um token do BotFather em vez disso",
         "tokenLead": "Crie um bot no {{link}} e cole o token dele.",
         "tokenLabel": "Token do bot",

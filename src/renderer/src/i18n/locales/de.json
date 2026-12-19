@@ -30937,7 +30937,6 @@
         "notAMember": "Nur Vollmitglieder des Linear-Arbeitsbereichs können dort Personen auswählen.",
         "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es dann erneut.",
         "unavailable": "Linear hat nicht geantwortet. Versuche es erneut.",
-        "signedOut": "Melde dich bei Orca Cloud an, um Linear zu verbinden.",
         "unreachable": "Orca Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
         "wrongAccount": "Diese Anmeldung wurde von einem anderen Orca-Konto gestartet. Verbinde Linear erneut von diesem aus.",
         "replaced": "Der Verbindungsversuch mit Linear wurde nicht abgeschlossen. Möglicherweise hat ihn ein neuerer Versuch mit Linear oder GitHub ersetzt. Starte die Einrichtung erneut."
@@ -31040,7 +31039,6 @@
         "off": "GitHub kommt bald.",
         "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es dann erneut.",
         "unavailable": "GitHub hat nicht geantwortet. Versuche es erneut.",
-        "signedOut": "Melde dich bei Orca Cloud an, um GitHub zu verbinden.",
         "unreachable": "Orca Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
         "wrongAccount": "Diese Anmeldung wurde von einem anderen Orca-Konto gestartet. Melde dich von diesem aus erneut bei GitHub an.",
         "alreadyLinked": "Dieses Orca-Konto ist mit einem anderen GitHub-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › GitHub auf.",
@@ -32555,7 +32553,6 @@
         "unknownBot": "Orca Cloud kennt diesen Bot noch nicht. Versuche es in einer Minute erneut.",
         "wrongWorkspace": "Die Slack-App dieses Bots befindet sich in einem anderen Workspace. Entferne sie zuerst aus Slack.",
         "notInstalled": "Füge diesen Bot zuerst zu Slack hinzu.",
-        "signedOut": "Melde dich bei Orca Cloud an, um Slack zu verbinden.",
         "unreachable": "Orca Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
         "handOffExpired": "Diese Übergabe ist abgelaufen oder wurde bereits verwendet. Versuche es erneut.",
         "tripExpired": "Slack wurde nicht abgeschlossen. Möglicherweise hat eine neuere Anmeldung sie ersetzt. Starte erneut.",
@@ -32985,8 +32982,7 @@
       "hostNeedsUpdate": "Dein Orca braucht ein Update, bevor {{bot}} das kann.",
       "errors": {
         "notFound": "Dieser Webhook wurde gelöscht.",
-        "unavailable": "Webhooks sind gerade nicht verfügbar.",
-        "signedOut": "Pausiert, solange du von Orca abgemeldet bist."
+        "unavailable": "Webhooks sind gerade nicht verfügbar."
       },
       "calls": {
         "refused": "Abgelehnt ×{{count}}",
@@ -33589,8 +33585,6 @@
       "warnings": "{{count}} Warnungen",
       "nothingFound": "Nichts gefunden",
       "whereLine": "{{where}}, Zeile {{line}}",
-      "reconnect": "Melde dich erneut bei Orca an, um zu teilen.",
-      "signIn": "Melde dich bei Orca an, um zu teilen.",
       "receive": {
         "fromLinkMenu": "Aus einem Link…",
         "fromLink": "Aus einem Link",
@@ -34258,7 +34252,6 @@
         "wrongAccount": "Diese Anmeldung wurde von einem anderen Orca-Konto aus gestartet. Verknüpfe Discord erneut über dieses Konto.",
         "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es dann erneut.",
         "unavailable": "Discord hat nicht geantwortet. Versuche es erneut.",
-        "signedOut": "Melde dich bei Orca Cloud an, um Discord zu verbinden.",
         "unreachable": "Orca Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
       },
       "setup": {
@@ -34404,7 +34397,6 @@
         "webhookError": "Bestehender Webhook konnte nicht getrennt werden. Prüfe deine Verbindung und versuche es erneut.",
         "privacyHint": "Deaktiviere für Gruppen „Group Privacy“ in <code>@BotFather</code> (<code>/setprivacy</code>) oder mache {{name}} zum Gruppen-Admin.",
         "done": "Fertig",
-        "signedOutError": "Melde dich bei Orca Cloud an, um Telegram zu verbinden.",
         "useToken": "Stattdessen einen BotFather-Token verwenden",
         "tokenLead": "Erstelle einen Bot in {{link}} und füge seinen Token ein.",
         "tokenLabel": "Bot-Token",

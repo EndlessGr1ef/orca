@@ -52,9 +52,15 @@ function copyFor(code: BotShareErrorCode): string {
         'This bot is too large to share. Leave out some memory or skills, then try again.'
       )
     case BOT_SHARE_ERRORS.signIn:
-      return translate('bots.share.signIn', 'Sign in to Orca to share.')
+      return translate(
+        'bots.share.signInLocalOnly',
+        'Orca Cloud is unavailable in this local-only build, so sharing is disabled.'
+      )
     case BOT_SHARE_ERRORS.reconnect:
-      return translate('bots.share.reconnect', 'Sign in to Orca again to share.')
+      return translate(
+        'bots.share.reconnectLocalOnly',
+        'Orca Cloud is unavailable in this local-only build, so sharing is disabled.'
+      )
     case BOT_SHARE_ERRORS.unreachable:
       return translate(
         'bots.share.error.unreachable',

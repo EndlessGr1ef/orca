@@ -31122,7 +31122,6 @@
         "notAMember": "Linear ワークスペースからユーザーを選べるのは、そのワークスペースの正式メンバーのみです。",
         "rateLimited": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
         "unavailable": "Linear から応答がありませんでした。もう一度お試しください。",
-        "signedOut": "Linear に接続するには、Orca Cloud にサインインしてください。",
         "unreachable": "Orca Cloud に接続できませんでした。接続を確認して、もう一度お試しください。",
         "wrongAccount": "このサインインは別の Orca アカウントから開始されました。このアカウントからもう一度 Linear に接続してください。",
         "replaced": "Linear の接続が完了しませんでした。その後に開始された Linear または GitHub の接続に置き換えられた可能性があります。もう一度始めてください。"
@@ -31225,7 +31224,6 @@
         "off": "GitHub は近日対応予定です。",
         "rateLimited": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
         "unavailable": "GitHub から応答がありませんでした。もう一度お試しください。",
-        "signedOut": "GitHub に接続するには、Orca Cloud にサインインしてください。",
         "unreachable": "Orca Cloud に接続できませんでした。接続を確認して、もう一度お試しください。",
         "wrongAccount": "このサインインは別の Orca アカウントから開始されました。このアカウントからもう一度 GitHub でサインインしてください。",
         "alreadyLinked": "この Orca アカウントは別の GitHub ユーザーにリンクされています。先に設定 › Bots › GitHub でリンクを解除してください。",
@@ -32845,7 +32843,6 @@
         "unknownBot": "Orca Cloud はまだこのボットを認識していません。1 分ほどしてから、もう一度お試しください。",
         "wrongWorkspace": "このボットの Slack アプリは別のワークスペースにあります。先に Slack から削除してください。",
         "notInstalled": "先にこのボットを Slack に追加してください。",
-        "signedOut": "Slack に接続するには Orca Cloud にサインインしてください。",
         "unreachable": "Orca Cloud に接続できませんでした。接続を確認して、もう一度お試しください。",
         "handOffExpired": "その引き継ぎは期限切れか、すでに使用されています。もう一度お試しください。",
         "tripExpired": "Slack の連携が完了しませんでした。新しいサインインで上書きされた可能性があります。最初からやり直してください。",
@@ -33263,8 +33260,7 @@
       "hostNeedsUpdate": "{{bot}} がこれを行うには Orca の更新が必要です。",
       "errors": {
         "notFound": "この Webhook は削除されました。",
-        "unavailable": "Webhook は現在利用できません。",
-        "signedOut": "Orca からサインアウトしているため一時停止中です。"
+        "unavailable": "Webhook は現在利用できません。"
       },
       "calls": {
         "refused": "拒否 ×{{count}}",
@@ -33763,8 +33759,6 @@
       "warnings": "警告 {{count}} 件",
       "nothingFound": "検出なし",
       "whereLine": "{{where}} の {{line}} 行目",
-      "reconnect": "共有するには、もう一度 Orca にサインインしてください。",
-      "signIn": "共有するには Orca にサインインしてください。",
       "receive": {
         "fromLinkMenu": "リンクから…",
         "fromLink": "リンクから",
@@ -34432,7 +34426,6 @@
         "wrongAccount": "このサインインは別の Orca アカウントから開始されました。現在のアカウントで Discord を連携し直してください。",
         "rateLimited": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
         "unavailable": "Discord から応答がありませんでした。もう一度お試しください。",
-        "signedOut": "Discord を接続するには Orca Cloud にサインインしてください。",
         "unreachable": "Orca Cloud に接続できませんでした。接続を確認して、もう一度お試しください。"
       },
       "setup": {
@@ -34578,7 +34571,6 @@
         "webhookError": "既存の Webhook を切断できませんでした。接続を確認して、もう一度お試しください。",
         "privacyHint": "グループで使用するには、<code>@BotFather</code> で Group Privacy をオフにする（<code>/setprivacy</code>）か、{{name}} をグループ管理者にしてください。",
         "done": "完了",
-        "signedOutError": "Telegram を接続するには Orca Cloud にサインインしてください。",
         "useToken": "代わりに BotFather トークンを使用",
         "tokenLead": "{{link}} でボットを作成し、トークンを貼り付けてください。",
         "tokenLabel": "ボットトークン",

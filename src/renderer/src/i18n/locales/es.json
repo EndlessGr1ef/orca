@@ -31661,7 +31661,6 @@
         "notAMember": "Solo los miembros de pleno derecho del espacio de trabajo de Linear pueden elegir personas de él.",
         "rateLimited": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
         "unavailable": "Linear no respondió. Vuelve a intentarlo.",
-        "signedOut": "Inicia sesión en Orca Cloud para conectar Linear.",
         "unreachable": "No se pudo conectar con Orca Cloud. Revisa tu conexión y vuelve a intentarlo.",
         "wrongAccount": "Este inicio de sesión se empezó desde otra cuenta de Orca. Vuelve a conectar Linear desde esta.",
         "replaced": "No se completó la conexión con Linear. Es posible que otro intento de conectar Linear o GitHub la haya sustituido. Vuelve a empezar."
@@ -31765,7 +31764,6 @@
         "off": "GitHub llegará pronto.",
         "rateLimited": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
         "unavailable": "GitHub no respondió. Vuelve a intentarlo.",
-        "signedOut": "Inicia sesión en Orca Cloud para conectar GitHub.",
         "unreachable": "No se pudo conectar con Orca Cloud. Revisa tu conexión y vuelve a intentarlo.",
         "wrongAccount": "Este inicio de sesión se empezó desde otra cuenta de Orca. Vuelve a iniciar sesión con GitHub desde esta.",
         "alreadyLinked": "Esta cuenta de Orca está vinculada a otro usuario de GitHub. Primero desvincúlala en Ajustes › Bots › GitHub.",
@@ -33408,7 +33406,6 @@
         "unknownBot": "Orca Cloud aún no conoce este bot. Vuelve a intentarlo en un minuto.",
         "wrongWorkspace": "La app de Slack de este bot está en otro espacio de trabajo. Primero quítala de Slack.",
         "notInstalled": "Primero agrega este bot a Slack.",
-        "signedOut": "Inicia sesión en Orca Cloud para conectar Slack.",
         "unreachable": "No se pudo conectar con Orca Cloud. Revisa tu conexión y vuelve a intentarlo.",
         "handOffExpired": "Ese traspaso caducó o ya se usó. Vuelve a intentarlo.",
         "tripExpired": "Slack no terminó. Es posible que un inicio de sesión más reciente lo haya reemplazado. Empieza de nuevo.",
@@ -33830,8 +33827,7 @@
       "hostNeedsUpdate": "Tu Orca necesita una actualización antes de que {{bot}} pueda hacer esto.",
       "errors": {
         "notFound": "Este webhook se eliminó.",
-        "unavailable": "Los webhooks no están disponibles ahora mismo.",
-        "signedOut": "En pausa mientras la sesión de Orca está cerrada."
+        "unavailable": "Los webhooks no están disponibles ahora mismo."
       },
       "calls": {
         "refused": "Rechazos ×{{count}}",
@@ -34330,8 +34326,6 @@
       "warnings": "{{count}} advertencias",
       "nothingFound": "No se encontró nada",
       "whereLine": "{{where}}, línea {{line}}",
-      "reconnect": "Vuelve a iniciar sesión en Orca para compartir.",
-      "signIn": "Inicia sesión en Orca para compartir.",
       "receive": {
         "fromLinkMenu": "Desde un enlace…",
         "fromLink": "Desde un enlace",
@@ -35002,7 +34996,6 @@
         "wrongAccount": "Este inicio de sesión se inició desde otra cuenta de Orca. Vuelve a vincular Discord desde esta cuenta.",
         "rateLimited": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
         "unavailable": "Discord no respondió. Vuelve a intentarlo.",
-        "signedOut": "Inicia sesión en Orca Cloud para conectar Discord.",
         "unreachable": "No se pudo conectar con Orca Cloud. Comprueba tu conexión y vuelve a intentarlo."
       },
       "setup": {
@@ -35148,7 +35141,6 @@
         "webhookError": "No se pudo desconectar el webhook existente. Comprueba tu conexión e inténtalo de nuevo.",
         "privacyHint": "Para grupos, desactiva la privacidad de grupos en <code>@BotFather</code> (<code>/setprivacy</code>) o haz a {{name}} administrador del grupo.",
         "done": "Listo",
-        "signedOutError": "Inicia sesión en Orca Cloud para conectar Telegram.",
         "useToken": "Usar un token de BotFather en su lugar",
         "tokenLead": "Crea un bot en {{link}} y pega su token.",
         "tokenLabel": "Token del bot",

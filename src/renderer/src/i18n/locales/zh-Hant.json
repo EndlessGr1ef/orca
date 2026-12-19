@@ -30994,7 +30994,6 @@
         "notAMember": "只有該 Linear 工作區的正式成員才能從中選擇人員。",
         "rateLimited": "嘗試次數過多。請等待一分鐘，然後重試。",
         "unavailable": "Linear 未回應。請重試。",
-        "signedOut": "請登入 Orca Cloud 以連線 Linear。",
         "unreachable": "無法連線到 Orca Cloud。請檢查網路連線，然後重試。",
         "wrongAccount": "此登入是從另一個 Orca 帳戶發起的。請從目前帳戶重新連線 Linear。",
         "replaced": "Linear 連線未完成，可能已被之後發起的 Linear 或 GitHub 連線取代。請重新開始。"
@@ -31097,7 +31096,6 @@
         "off": "GitHub 即將推出。",
         "rateLimited": "嘗試次數過多。請等待一分鐘，然後重試。",
         "unavailable": "GitHub 未回應。請重試。",
-        "signedOut": "請登入 Orca Cloud 以連線 GitHub。",
         "unreachable": "無法連線到 Orca Cloud。請檢查網路連線，然後重試。",
         "wrongAccount": "此登入是從另一個 Orca 帳戶發起的。請從目前帳戶重新使用 GitHub 登入。",
         "alreadyLinked": "此 Orca 帳戶已連結到另一個 GitHub 使用者。請先在「設定 › Bots › GitHub」中取消連結。",
@@ -32612,7 +32610,6 @@
         "unknownBot": "Orca Cloud 尚未識別此機器人。請過一分鐘後重試。",
         "wrongWorkspace": "此機器人的 Slack 應用程式位於另一個工作區。請先將其從 Slack 中移除。",
         "notInstalled": "請先將此機器人新增到 Slack。",
-        "signedOut": "請登入 Orca Cloud 以連線 Slack。",
         "unreachable": "無法連線到 Orca Cloud。請檢查網路連線，然後重試。",
         "handOffExpired": "該交接已過期或已被使用。請重試。",
         "tripExpired": "Slack 未完成連線。可能有較新的登入取代了此次流程。請重新開始。",
@@ -32992,8 +32989,7 @@
       "hostNeedsUpdate": "你的 Orca 需要更新，{{bot}} 才能執行此操作。",
       "errors": {
         "notFound": "此 Webhook 已刪除。",
-        "unavailable": "Webhook 目前無法使用。",
-        "signedOut": "已登出 Orca，因此暫停。"
+        "unavailable": "Webhook 目前無法使用。"
       },
       "calls": {
         "refused": "已拒絕 ×{{count}}",
@@ -33596,8 +33592,6 @@
       "warnings": "{{count}} 個警告",
       "nothingFound": "未發現問題",
       "whereLine": "{{where}} 第 {{line}} 行",
-      "reconnect": "請重新登入 Orca 以分享。",
-      "signIn": "請登入 Orca 以分享。",
       "receive": {
         "fromLinkMenu": "來自連結…",
         "fromLink": "從連結建立",
@@ -34262,7 +34256,6 @@
         "wrongAccount": "這次登入是從另一個 Orca 帳戶發起的。請使用目前的帳戶重新連結 Discord。",
         "rateLimited": "嘗試次數過多。請稍候一分鐘再試一次。",
         "unavailable": "Discord 沒有回應。請再試一次。",
-        "signedOut": "請登入 Orca Cloud 以連線至 Discord。",
         "unreachable": "無法連線至 Orca Cloud。請檢查網路連線後再試一次。"
       },
       "setup": {
@@ -34438,7 +34431,6 @@
         "webhookError": "無法中斷現有 Webhook。請檢查網路連線，然後再試一次。",
         "privacyHint": "若要在群組中使用，請在 <code>@BotFather</code> 中關閉群組隱私模式（<code>/setprivacy</code>），或將 {{name}} 設為群組管理員。",
         "done": "完成",
-        "signedOutError": "請登入 Orca Cloud 以連線至 Telegram。",
         "useToken": "改用 BotFather 權杖",
         "tokenLead": "在 {{link}} 中建立機器人，然後貼上其權杖。",
         "tokenLabel": "機器人權杖",
