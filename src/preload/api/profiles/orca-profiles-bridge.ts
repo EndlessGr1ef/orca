@@ -15,7 +15,8 @@ import { prepareAndInvokeAppRestart } from '../../renderer/restart/renderer-rest
 import { awaitBeforeUnloadCheckpoint } from '../../renderer/renderer-runtime'
 
 export const orcaProfilesApi = {
-  initialManagedDevice: process.argv.includes('--orca-managed-device'),
+  // Local-only build: managed-device sign-in gates are disabled; never advertise managed-device boot.
+  initialManagedDevice: false,
   list: () => ipcRenderer.invoke('orcaProfiles:list'),
   authStatus: () => ipcRenderer.invoke('orcaProfiles:authStatus'),
   onAuthStatusChanged: (callback: () => void): (() => void) => {

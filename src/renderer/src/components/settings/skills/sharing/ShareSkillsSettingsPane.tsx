@@ -6,7 +6,6 @@ import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SettingsSwitchRow } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../../orca-profiles/OrcaSignInProgress'
 import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
 import {
   getHostSettingUnsupportedNote,
@@ -160,28 +159,18 @@ export function ShareSkillsSettingsPane({
           <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
             <div className="min-w-0 grow basis-48 space-y-1">
               <h3 className="text-sm font-medium">
-                {t('auto.components.settings.shareSkills.signInTitle', 'Sign in to share skills')}
+                {t(
+                  'auto.components.settings.shareSkills.localOnlyDisabledTitle',
+                  'Orca Cloud unavailable'
+                )}
               </h3>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                {isWebClient
-                  ? t(
-                      'auto.components.settings.shareSkills.signInWebDescription',
-                      'Publishing and link management are available in the Orca desktop app.'
-                    )
-                  : t(
-                      'auto.components.settings.shareSkills.signInDescription',
-                      'Use your Orca account to publish bundles and manage their links. Recipients do not need an account.'
-                    )}
+                {t(
+                  'auto.components.settings.shareSkills.localOnlyDisabled',
+                  'Sharing skills through Orca Cloud is unavailable in this local-only build.'
+                )}
               </p>
             </div>
-            {!isWebClient ? (
-              <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
-                {authStatus?.state === 'reconnect-required'
-                  ? t('auto.components.settings.shareSkills.signInAgain', 'Sign in again')
-                  : t('auto.components.settings.shareSkills.signIn', 'Sign in to Orca')}
-              </OrcaSignInButton>
-            ) : null}
-            {!isWebClient ? <OrcaSignInWaitNotice className="basis-full" /> : null}
           </section>
         ) : null}
 

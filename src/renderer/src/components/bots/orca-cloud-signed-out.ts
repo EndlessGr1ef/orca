@@ -9,7 +9,13 @@ import {
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 
+// Local-only build: Orca Cloud is disabled, so no cloud feature waits on an Orca sign-in prompt.
+const LOCAL_ONLY_DISABLE_CLOUD_SIGN_IN_PROMPTS = true
+
 function signedOut(status: OrcaProfileAuthStatus | null): boolean {
+  if (LOCAL_ONLY_DISABLE_CLOUD_SIGN_IN_PROMPTS) {
+    return false
+  }
   return status?.state === 'local' || status?.state === 'reconnect-required'
 }
 
@@ -39,5 +45,8 @@ export function useOrcaCloudSignedOut(hostId: ExecutionHostId = LOCAL_EXECUTION_
 export function useOrcaCloudNeedsSignIn(): boolean {
   const signedOut = useOrcaCloudSignedOut(LOCAL_EXECUTION_HOST_ID)
   const connector = useBotHostConnectorStatus(LOCAL_EXECUTION_HOST_ID)
+  if (LOCAL_ONLY_DISABLE_CLOUD_SIGN_IN_PROMPTS) {
+    return false
+  }
   return signedOut || orcaCloudNeedsSignIn(connector)
 }

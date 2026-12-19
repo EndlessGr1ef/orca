@@ -5,6 +5,9 @@ import { evaluateManagedAuthGate } from '../../../shared/orca-profiles/orca-mana
 import type { ActiveOrcaProfileState } from '../profile-index-store'
 import { getManagedPolicyState } from '../managed-policy/managed-policy-state'
 import { getOrcaCloudAuthConfig, isOrcaCloudDevAuthEnabled } from './profile-cloud-auth-config'
+
+// Local-only build: Orca Cloud sign-in is disabled; auth status never reports a cloud session.
+const LOCAL_ONLY_DISABLE_ORCA_CLOUD_AUTH = true
 import { readCloudSession } from '../cloud-session/profile-cloud-session-owner'
 import { sessionBelongsToProfile } from '../cloud-session/profile-cloud-session-identity'
 
@@ -21,6 +24,15 @@ export function getOrcaProfileAuthStatusFromProfile(
   active: ActiveOrcaProfileState,
   userDataPath: string
 ): OrcaProfileAuthStatus {
+  // Local-only build: never trust a persisted cloud session or managed policy; auth is always local.
+  if (LOCAL_ONLY_DISABLE_ORCA_CLOUD_AUTH) {
+    return {
+      activeProfileId: active.profile.id,
+      configured: false,
+      state: 'local',
+      persistence: 'none'
+    }
+  }
   const configState = getOrcaCloudAuthConfig()
   const signInOrigin = configState.configured
     ? new URL(configState.config.authorizeEndpoint).origin

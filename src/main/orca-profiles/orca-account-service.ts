@@ -111,6 +111,10 @@ export class OrcaAccountService {
   }
 
   getAuthStatus(): OrcaProfileAuthStatus {
+    // Local-only build: ignore any persisted cloud session or managed gate; always local/unconfigured.
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return localOnlyRefusalAuthStatus()
+    }
     return getCurrentOrcaProfileAuthStatus(this.userDataPath())
   }
 

@@ -1,46 +1,24 @@
 // @vitest-environment happy-dom
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useAppStore } from '@/store/index'
-import type { OrcaProfileAuthStatus } from '../../../../../../shared/orca-profiles/orca-profiles'
 import { OrcaAccountSettingsPane } from './OrcaAccountSettingsPane'
 
-const SIGNED_IN_AUTH: OrcaProfileAuthStatus = {
-  activeProfileId: 'local-default',
-  configured: true,
-  state: 'connected',
-  persistence: 'encrypted',
-  cloud: {
-    cloudProfileId: 'cloud-1',
-    userId: 'user-1',
-    email: 'pat@example.com',
-    displayName: 'Pat Rivera',
-    linkedAt: 1
-  }
-}
-
 beforeEach(() => {
-  vi.stubGlobal('api', {
-    orcaProfiles: {
-      authStatus: vi.fn().mockResolvedValue(SIGNED_IN_AUTH)
-    }
-  })
-  useAppStore.setState({ orcaProfileAuthStatus: SIGNED_IN_AUTH, orcaProfileAuthStatusError: null })
+  vi.stubGlobal('api', { orcaProfiles: { authStatus: vi.fn() } })
 })
 
 afterEach(() => {
   cleanup()
-  useAppStore.setState({ orcaProfileAuthStatus: null, orcaProfileAuthStatusError: null })
   vi.unstubAllGlobals()
 })
 
 describe('OrcaAccountSettingsPane', () => {
-  it('shows the signed-in account details and sign-out button without a Connected pill', async () => {
+  /** Local-only build: the account pane renders only a plain unavailable notice with no sign-in controls. */
+  it('shows only the local-only unavailable notice and no sign-in or sign-out control', () => {
     render(<OrcaAccountSettingsPane />)
 
-    expect(await screen.findByText('Pat Rivera')).toBeTruthy()
-    expect(screen.getByText('pat@example.com')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy()
-    expect(screen.queryByText('Connected')).toBeNull()
+    expect(screen.getByText(/local-only build/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /sign in/i })).toBeNull()
+    expect(screen.queryByRole('button', { name: /sign out/i })).toBeNull()
   })
 })

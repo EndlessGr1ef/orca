@@ -55,7 +55,7 @@ export default function RunTargetCombobox({
   recipes = NO_RECIPES,
   recipeValue = null,
   onRecipeChange,
-  onAddRemoteServer,
+  onAddRemoteServer: _onAddRemoteServer,
   onAddSshHost,
   onAddWslDistro,
   onManageHosts,
@@ -70,7 +70,9 @@ export default function RunTargetCombobox({
   const [submenu, setSubmenu] = useState<'recipes' | 'add-host' | 'add-host-keyboard' | null>(null)
   const addHostOpen = submenu === 'add-host' || submenu === 'add-host-keyboard'
 
-  const hasAddHost = Boolean(onAddSshHost || onAddRemoteServer || onAddWslDistro)
+  // Local-only build: Orca server pairing is disabled; only SSH and WSL add options remain.
+  const addRemoteServer = undefined
+  const hasAddHost = Boolean(onAddSshHost || addRemoteServer || onAddWslDistro)
   const hasManageHosts = Boolean(onManageHosts)
   const deriveRowKeys = useCallback(
     (query: string): string[] =>
@@ -328,14 +330,7 @@ export default function RunTargetCombobox({
                         }
                       }
                     : {})}
-                  {...(onAddRemoteServer
-                    ? {
-                        onAddRemoteServer: () => {
-                          close()
-                          onAddRemoteServer()
-                        }
-                      }
-                    : {})}
+
                   {...(onAddWslDistro
                     ? {
                         onAddWslDistro: (distro: WslHostDistro) => {

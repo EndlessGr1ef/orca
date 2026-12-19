@@ -86,17 +86,21 @@ function PersistedUIWriter(): null {
   return null
 }
 
+// Local-only build: managed sign-in gate host is never mounted; the app always enters the main shell.
+const LOCAL_ONLY_DISABLE_MANAGED_AUTH_GATE = true
+
 function App(): React.JSX.Element {
   const layout = useAppChromeLayout()
   const tilingWindowMode = useAppStoreKey(
     'settings',
     (settings) => supportsLinuxTilingWindowMode && settings?.linuxTilingWindowMode === true
   )
-  const managedAuthBlocked = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) =>
-      isManagedAuthBlocked(orcaProfileAuthStatus) ||
-      (window.api.orcaProfiles?.initialManagedDevice === true && orcaProfileAuthStatus === null)
+  // Local-only build: managed-policy / device sign-in gates are disabled, so the app never blocks on them.
+  const managedAuthBlocked = useAppStoreKey('orcaProfileAuthStatus', (orcaProfileAuthStatus) =>
+    LOCAL_ONLY_DISABLE_MANAGED_AUTH_GATE
+      ? false
+      : isManagedAuthBlocked(orcaProfileAuthStatus) ||
+        (window.api.orcaProfiles?.initialManagedDevice === true && orcaProfileAuthStatus === null)
   )
   const nativeControls = useWindowControlsOverlay()
   // A native overlay was fixed at window creation; tiling's close-only chrome applies to frameless windows only.

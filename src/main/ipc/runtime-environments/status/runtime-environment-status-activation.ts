@@ -1,3 +1,4 @@
+import { isWslHostRuntimeEnvironment } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { listEnvironments } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
 import { isGatedOffWslHost } from '../../../wsl/host-lifecycle/wsl-host-gate'
 import {
@@ -21,7 +22,9 @@ export function createSavedRuntimeEnvironmentStatusActivator(
   let tail: Promise<void> = Promise.resolve()
 
   const runPass = async (options?: { onlyNew: true }): Promise<void> => {
-    const environments = await listEnvironments(getUserDataPath())
+    // Local-only build: saved remote Orca servers never start; only WSL hosts activate.
+    const allEnvironments = await listEnvironments(getUserDataPath())
+    const environments = allEnvironments.filter(isWslHostRuntimeEnvironment)
     if (!isCurrent()) {
       return
     }

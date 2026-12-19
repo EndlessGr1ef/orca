@@ -203,15 +203,23 @@ describe('desktop: a server removed outside Settings stops redialing', () => {
     await vi.waitFor(() => expect(fixture.held().has('late')).toBe(false), { timeout: 5_000 })
   })
 
-  it('keeps the fresh socket of a server re-added under the same id', async () => {
+  it('local-only build: a non-WSL server re-added under the same id does not auto-activate', async () => {
     fixture.dial('same')
     remove('same')
     await vi.waitFor(() => expect(fixture.held().has('same')).toBe(false), { timeout: 5_000 })
+    const passesBefore = vi.mocked(reconcileOrphanedRuntimeSessions).mock.calls.length
     await writeAndScan(() => saved.set('same', 2))
-    // Wait for the registry watch to open status for the re-added server before asserting socket reuse.
-    await vi.waitFor(() => expect(fixture.held().has('same')).toBe(true), { timeout: 5_000 })
-
-    await expectStaysConnected('same')
+    // Wait for a registry pass to observe the re-add before asserting no socket was opened.
+    await vi.waitFor(
+      () =>
+        expect(vi.mocked(reconcileOrphanedRuntimeSessions).mock.calls.length).toBeGreaterThan(
+          passesBefore
+        ),
+      { timeout: 5_000 }
+    )
+    // Local-only build: remote Orca servers never start from the registry watch; only WSL hosts activate.
+    await nextTurn()
+    expect(fixture.held().has('same')).toBe(false)
   })
 
   it('keeps a same-id re-add written while the kept shares are still loading', async () => {

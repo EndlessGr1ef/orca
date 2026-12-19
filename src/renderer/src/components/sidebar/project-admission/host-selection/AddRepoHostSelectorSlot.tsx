@@ -41,7 +41,7 @@ export function AddRepoHostSelectorSlot({
         onSelectHost={(hostId) => void hostSelection.handleSelectAddProjectHost(hostId)}
         onConnectHost={(hostId) => void hostSelection.handleConnectAddProjectHost(hostId)}
         onAddSshHost={() => setAddRemoteHostMode('ssh')}
-        onAddRemoteServer={() => setAddRemoteHostMode('server')}
+        // Local-only build: no Orca server pairing entry is offered.
         onAddWslHost={wslHostsAcceptNewWork ? () => setAddRemoteHostMode('wsl') : undefined}
         wslHostsPausedNote={wslHostsPaused ? getWslHostsPausedShortLabel(t) : undefined}
         onOpenWslHostsSetting={openWslHostsSetting}

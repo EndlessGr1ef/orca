@@ -113,8 +113,8 @@ export async function publishArtifactFromSurface(
       }
       toast.error(
         translate(
-          'auto.components.artifacts.artifact-publish-flow.bba20daa6d',
-          'Sign in to Orca and try again.'
+          'auto.components.artifacts.artifact-publish-flow.localOnlyDisabled',
+          'Sharing artifacts is unavailable in this local-only build.'
         )
       )
       return null

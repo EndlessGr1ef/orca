@@ -165,7 +165,7 @@ export function BotComputerPicker({
       }
       hostOptions={options}
       onAddSshHost={onAddHost ? () => onAddHost('ssh') : undefined}
-      onAddRemoteServer={onAddHost ? () => onAddHost('server') : undefined}
+      // Local-only build: Orca server pairing is disabled.
       onAddWslDistro={onAddHost ? wslSetup.start : undefined}
       onManageHosts={onManageHosts}
       truncateMiddle

@@ -7,7 +7,6 @@ import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../orca-profiles/OrcaSignInProgress'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
@@ -186,21 +185,18 @@ export function ArtifactsSettingsPane({
           <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
             <div className="min-w-0 grow basis-48 space-y-1">
               <h3 className="text-sm font-medium">
-                {t('auto.components.settings.artifacts.signInTitle', 'Sign in to share artifacts')}
+                {t(
+                  'auto.components.settings.artifacts.localOnlyDisabledTitle',
+                  'Orca Cloud unavailable'
+                )}
               </h3>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {t(
-                  'auto.components.settings.artifacts.signInDescription',
-                  'Use your Orca account to upload artifacts and manage their public links.'
+                  'auto.components.settings.artifacts.localOnlyDisabled',
+                  'Sharing artifacts through Orca Cloud is unavailable in this local-only build.'
                 )}
               </p>
             </div>
-            <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
-              {authStatus?.state === 'reconnect-required'
-                ? t('auto.components.settings.artifacts.signInAgain', 'Sign in again')
-                : t('auto.components.settings.artifacts.signIn', 'Sign in to Orca')}
-            </OrcaSignInButton>
-            <OrcaSignInWaitNotice className="basis-full" />
           </section>
         ) : null}
       </SettingsGroup>

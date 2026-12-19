@@ -1,7 +1,6 @@
-import { ArrowRight, Files, Loader2 } from 'lucide-react'
+import { Files, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
 
 export function ArtifactsPageErrorBanner({
   error,
@@ -27,9 +26,9 @@ export function ArtifactsPageErrorBanner({
 }
 
 export function ArtifactsPageAuthState({
-  needsReconnect,
-  configured,
-  onOpenAccountSettings
+  needsReconnect: _needsReconnect,
+  configured: _configured,
+  onOpenAccountSettings: _onOpenAccountSettings
 }: {
   needsReconnect: boolean
   configured: boolean
@@ -39,53 +38,18 @@ export function ArtifactsPageAuthState({
   return (
     <div className="flex min-h-72 flex-1 flex-col items-center justify-center gap-3 px-5 py-5 text-center md:px-8">
       <Files className="size-8 text-muted-foreground" />
-      <div className="space-y-1">
-        <h2 className="text-sm font-semibold">
-          {needsReconnect
-            ? t('auto.components.artifacts.ArtifactsPage.reconnectHeading', 'Sign in to Orca again')
-            : t(
-                'auto.components.artifacts.ArtifactsPage.shareSignInHeading',
-                'Sign in to share artifacts'
-              )}
-        </h2>
-        <p className="max-w-sm text-xs leading-5 text-muted-foreground">
-          {needsReconnect
-            ? t(
-                'auto.components.artifacts.ArtifactsPage.reconnectCopy',
-                'Sign in again to view and manage the artifacts shared through your account.'
-              )
-            : t(
-                'auto.components.artifacts.ArtifactsPage.shareSignInCopy',
-                'Use your Orca account to upload artifacts and manage their public links.'
-              )}
-        </p>
-      </div>
-      {configured ? (
-        <>
-          <OrcaSignInButton size="sm">
-            {needsReconnect
-              ? t('auto.components.artifacts.ArtifactsPage.signInAgainAction', 'Sign in again')
-              : t('auto.components.artifacts.ArtifactsPage.signIn', 'Sign in to Orca')}
-          </OrcaSignInButton>
-          <OrcaSignInWaitNotice className="justify-center" />
-        </>
-      ) : (
-        <div className="flex flex-col items-center gap-2">
-          <p className="max-w-sm text-xs leading-5 text-muted-foreground">
-            {t(
-              'auto.components.artifacts.ArtifactsPage.unconfiguredCopy',
-              'Orca account sign-in is not configured on this machine yet.'
-            )}
-          </p>
-          <Button variant="outline" size="sm" onClick={onOpenAccountSettings}>
-            {t(
-              'auto.components.artifacts.ArtifactsPage.openAccountSettings',
-              'Open account settings'
-            )}
-            <ArrowRight />
-          </Button>
-        </div>
-      )}
+      <h2 className="text-sm font-semibold">
+        {t(
+          'auto.components.artifacts.ArtifactsPage.localOnlyDisabledHeading',
+          'Shared artifacts need Orca Cloud'
+        )}
+      </h2>
+      <p className="max-w-sm text-xs leading-5 text-muted-foreground">
+        {t(
+          'auto.components.artifacts.ArtifactsPage.localOnlyDisabledCopy',
+          'Shared artifacts are unavailable in this local-only build.'
+        )}
+      </p>
     </div>
   )
 }
