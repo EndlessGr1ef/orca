@@ -108,16 +108,15 @@ import { speechApi } from './api/speech/speech-bridge'
 
 installBrowserFindListener()
 
-const telemetryTrackApi: PreloadApi['telemetryTrack'] = (name, props) =>
-  ipcRenderer.invoke('telemetry:track', name, props)
-const telemetrySetOptInApi: PreloadApi['telemetrySetOptIn'] = (optedIn) =>
-  ipcRenderer.invoke('telemetry:setOptIn', optedIn)
+// Local-only build: telemetry bridges never emit IPC; consent reads report permanently disabled.
+const telemetryTrackApi: PreloadApi['telemetryTrack'] = (_name, _props) => Promise.resolve(false)
+const telemetrySetOptInApi: PreloadApi['telemetrySetOptIn'] = (_optedIn) => Promise.resolve()
 const telemetryAcknowledgeBannerApi: PreloadApi['telemetryAcknowledgeBanner'] = () =>
-  ipcRenderer.invoke('telemetry:acknowledgeBanner')
+  Promise.resolve()
 const telemetryAssignBrowserExtensionsBannerApi: PreloadApi['telemetryAssignBrowserExtensionsBanner'] =
-  () => ipcRenderer.invoke('telemetry:assignBrowserExtensionsBanner')
+  () => Promise.resolve({ status: 'not_enrolled' })
 const telemetryGetConsentStateApi: PreloadApi['telemetryGetConsentState'] = () =>
-  ipcRenderer.invoke('telemetry:getConsentState')
+  Promise.resolve({ effective: 'disabled', reason: 'orca_disabled' })
 
 const api = {
   app: appApi,

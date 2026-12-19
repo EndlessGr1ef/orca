@@ -64,7 +64,10 @@ export function botSlackErrorMessage(
     case 'not_installed':
       return translate('bots.slack.errors.notInstalled', 'Add this bot to Slack first.')
     case 'signed_out':
-      return translate('bots.slack.errors.signedOut', 'Sign in to Orca Cloud to connect Slack.')
+      return translate(
+        'bots.slack.errors.signedOutLocalOnly',
+        'Orca Cloud is unavailable in this local-only build, so Slack cannot connect.'
+      )
     case 'cloud_unreachable':
       return translate(
         'bots.slack.errors.unreachable',

@@ -296,7 +296,8 @@ export default function NewWorkspaceComposerCard(
           shouldShowRunTargetPicker={shouldShowRunTargetPicker && props.projectLocked !== true}
           handleProjectHostSetupChange={(setupId) => onProjectHostSetupChange?.(setupId)}
           handleAddSshHost={() => handleRemoteHostModeChange('ssh')}
-          handleAddRemoteServer={() => handleRemoteHostModeChange('server')}
+          // Local-only build: Orca server pairing is disabled.
+          handleAddRemoteServer={() => {}}
           handleAddWslDistro={(distro) => {
             setAddWslDistro(distro)
             handleRemoteHostModeChange('wsl')

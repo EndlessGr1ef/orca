@@ -710,7 +710,6 @@
       "browserComputerUse": "Navigateur et contrôle de l’ordinateur",
       "skillsMcp": "Compétences et MCP",
       "remoteHosts": "Hôtes distants",
-      "mobile": "Mobile",
       "integrations": "Intégrations",
       "sharing": "Partage",
       "workspacesInput": "Espaces de travail et saisie",
@@ -3080,7 +3079,6 @@
     "showStatusBar": "Afficher la barre d'état",
     "showTasksButton": "Afficher le bouton Tâches",
     "showAutomationsButton": "Afficher le bouton Automatisations",
-    "showMobileButton": "Afficher le bouton Orca Mobile",
     "showTitlebarAppName": "Afficher le nom de l'app dans la barre de titre",
     "view": "Affichage",
     "reload": "Recharger",
@@ -4455,12 +4453,9 @@
         "3618579df6": "Confidentialité & télémétrie",
         "65ec7d1968": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
         "d91ae31fbd": "Autorisations macOS",
-        "95a1886d94": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-        "1cd25673df": "Mobile",
         "31e57d1c70": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
         "94a5afe910": "Hôtes SSH",
         "40d80bad8a": "Beta",
-        "de0c2907a1": "Serveurs Orca distants",
         "b351014180": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
         "d72a58b5b9": "Statistiques & usage",
         "dcd0d9b74f": "Raccourcis clavier pour les actions courantes.",
@@ -10473,7 +10468,6 @@
         "AppearancePane": {
           "b707773a0d": "Fermez la fenêtre pour laisser Orca tourner dans la zone de notification. Sous Linux, sans zone de notification détectée, Orca se réduit.",
           "0cd9b8228f": "Apparaît dans le Dock et le sélecteur de fenêtres.",
-          "61d842eca0": "Orca Mobile reste dans Toolbox lorsqu’il est masqué dans la barre latérale.",
           "dc29f3cc0d": "Barre latérale",
           "ef89200c1f": "en dehors d'un panneau de terminal.",
           "fd89b5487c": "Clair",
@@ -10508,7 +10502,6 @@
           "3a5d06686d": "Barre d'état",
           "7be0027489": "Afficher le bouton Automatisations",
           "8063dd3b6b": "Nom de l’application dans la barre de titre",
-          "d2b4ddbea0": "Afficher le bouton Orca Mobile",
           "657a7230a2": "Police de l’interface",
           "95a5581f66": "Réduire dans la zone de notification à la fermeture",
           "e90c5d745a": "Fenêtre & barre latérale"
@@ -11176,7 +11169,6 @@
           "2e3dd0bc29": "Appareil révoqué",
           "711231348f": "Échec de la copie du code d'appairage",
           "e3c427e020": "Échec de la génération du QR code",
-          "d714614dbf": "Échec de l'actualisation des interfaces réseau",
           "ff865419dc": "Après 30 minutes",
           "d4ba07d914": "Après 5 minutes",
           "c474aa09d8": "Après 1 minute",
@@ -11185,7 +11177,6 @@
           "1b1b70279a": "Aucun appareil appairé pour le moment.",
           "1592afcc7a": "Aucun appareil appairé pour le moment. Scannez le QR code avec l'app mobile Orca.",
           "pairingQrError": "Ce code d'appairage n'a pas pu être rendu sous forme de QR code. Copiez-le plutôt dans Orca Mobile.",
-          "pairingCodeReady": "Code d'appairage prêt",
           "copyPairingCode": "Copier le code d'appairage",
           "diagnosticsCopied": "Diagnostics copiés",
           "diagnosticsCopyFailed": "Échec de la copie des diagnostics",
@@ -11336,9 +11327,6 @@
           "a2b3505c77": "Fichier de révision créé"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "variable d'environnement. Supprimez-la et redémarrez pour réactiver.",
-          "79a0f3c16c": "La télémétrie est désactivée par la",
-          "e3970bbbf5": "La télémétrie est désactivée car une variable d'environnement CI est définie. Supprimez-la et redémarrez.",
           "fe904ac984": "Partager les données d'utilisation anonymes",
           "77410e0566": "Politique de confidentialité",
           "8bfdd23a88": "Envoyez des statistiques anonymes d’utilisation et d’erreurs pour améliorer Orca."
@@ -11717,10 +11705,7 @@
           "c1b43dc4e2": "Données d'utilisation anonymes et contrôles de télémétrie.",
           "9b83cc62c2": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
           "65660d4548": "Autorisations macOS",
-          "c6c01ac209": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-          "c40dadaac8": "Mobile",
           "c2ee313198": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
-          "7686cb5c36": "Connectez ce navigateur à un serveur Orca enregistré.",
           "8acf3f22e0": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
           "a737a4bb22": "Raccourcis clavier pour les actions courantes.",
           "23bf7a1ad4": "Raccourcis",
@@ -11758,12 +11743,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Fonctionnement de Linear dans Orca, checklist de configuration, skill d'agent et exemples de prompts.",
           "tasksDescription": "Connectez des fournisseurs, installez le skill Linear et choisissez ce qui apparaît dans Tâches.",
-          "remoteServersDescription": "Exécutez Orca sur une autre machine et travaillez dessus depuis ici.",
           "noSettingsFoundForQuery": "Aucun paramètre trouvé pour \"{{value0}}\"",
           "045db77e21": "Hôtes SSH",
           "c0900fa64a": "Sources de tâches",
           "129ae9859c": "Émulateur mobile",
-          "022effa46f": "Serveurs Orca distants",
           "d09b9d8f00": "Git & gestion de code source",
           "3eac6fb97f": "Outils dev",
           "4198aae333": "Comptes de fournisseurs d'IA",
@@ -12543,14 +12526,10 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "icône de l'app",
             "e80c2af428": "Apparaît dans le Dock et le sélecteur de fenêtres.",
-            "839fb1e3ed": "boîte à outils",
             "ac79fe4a04": "afficher",
             "648eeada79": "masquer",
             "6cf5f54ce1": "bouton",
             "5bff6a2ef0": "barre latérale",
-            "5e5b8878bf": "téléphone",
-            "74618577c7": "mobile",
-            "682293cadf": "Afficher le bouton Orca Mobile en haut de la barre latérale gauche.",
             "4c920ab2d1": "planification",
             "58f4e22fa2": "automatisation",
             "b186f3cefb": "automatisations",
@@ -12697,7 +12676,6 @@
             },
             "37e6b58b0e": "Zoom de l'interface",
             "931c53cd16": "Utilisation Claude",
-            "1b404ee6ad": "Afficher le bouton Orca Mobile",
             "183e6b8ef9": "Utilisation du code Z",
             "d408ece868": "Réduire dans la zone de notification à la fermeture",
             "585be839e9": "Utilisation Gemini",
@@ -14364,8 +14342,7 @@
           }
         },
         "ProviderHostScopeControl": {
-          "scope_label": "{{value0}} : {{value1}}",
-          "change_host": "Ouvrir les serveurs distants"
+          "scope_label": "{{value0}} : {{value1}}"
         },
         "computerUseSummary": {
           "checkingTitle": "Vérification de l'accès Computer Use.",
@@ -14558,12 +14535,6 @@
           "notificationPlaygroundDescription": "Déclencheurs réservés au développement pour vérifier la disposition des toasts, les actions de récupération et le retour à la ligne des textes longs.",
           "devOnly": "Réservé au développement",
           "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "Aperçu réservé au développement de la connexion au cloud officiel. Masqué en production ; en dev, il apparaît aussi dans le sélecteur de comptes de la barre latérale dès que ORCA_CLOUD_API_URL et ORCA_CLOUD_CLIENT_ID sont définis.",
-          "orcaCloudStatus": "Statut",
-          "orcaCloudSignOut": "Se déconnecter",
-          "orcaCloudConnect": "Connecter le profil",
-          "orcaCloudRefresh": "Actualiser le statut",
-          "orcaCloudNotConfigured": "Définissez ORCA_CLOUD_API_URL et ORCA_CLOUD_CLIENT_ID pour prévisualiser la connexion à Orca Cloud dans ce build de développement.",
           "deleteAnywayClicked": "Supprimer quand même cliqué"
         },
         "EphemeralVmRecipeRow": {
@@ -15253,7 +15224,6 @@
           "63b8513f1e": "Ouvrir Gérer les sessions"
         },
         "artifacts": {
-          "signIn": "Se connecter à Orca",
           "title": "Artefacts",
           "description": "Partagez des fichiers HTML et Markdown avec votre équipe et gérez leurs liens publics.",
           "howToTitle": "Comment utiliser Artifacts",
@@ -15266,9 +15236,6 @@
           "manageStepDescription": "Ouvrez Artifacts depuis la barre latérale pour prévisualiser ou supprimer des liens.",
           "showButtonDescription": "Afficher le raccourci Artifacts dans la barre latérale.",
           "openArtifactsDescriptionV2": "Prévisualisez, copiez et gérez les liens partagés via votre compte.",
-          "signInTitle": "Se connecter pour partager des artifacts",
-          "signInDescription": "Utilisez votre compte Orca pour téléverser des artifacts et gérer leurs liens publics.",
-          "signInAgain": "Se reconnecter",
           "enableStepTitle": "Activer le partage d'artifacts",
           "enableStepWebDescription": "Ouvrez Paramètres → Artifacts dans l'app Orca de bureau sur l'appareil hôte et activez la publication.",
           "enableStepDescription": "Activez « Autoriser la publication de liens d'artifacts publics » ci-dessus.",
@@ -15296,31 +15263,14 @@
           "checking": "Vérification de l'état du compte…",
           "account": "Compte Orca",
           "signOut": "Se déconnecter",
-          "signInAgain": "Se reconnecter",
-          "signIn": "Se connecter à Orca",
-          "title": "Compte Orca",
-          "description": "Partagez instantanément votre travail et accédez à votre poste depuis Orca Mobile, où que vous soyez.",
           "searchDescription": "Connectez-vous ou déconnectez-vous du compte utilisé par Artifacts et Orca Relay.",
-          "managed": "Votre équipe gère certains paramètres d’Orca.",
-          "deviceReportNamedViewers": "Les propriétaires et administrateurs de {{teams}} peuvent consulter les rapports de cet appareil.",
-          "deviceReportViewers": "Les propriétaires et administrateurs de l’équipe peuvent consulter les rapports de cet appareil.",
-          "reportingDetails": "Détails des rapports de l’appareil",
-          "reportingDisclosure": "La vue Appareils affiche la version d’Orca, le canal de publication, le nom de l’appareil, la plateforme, l’état de la mise à jour, les plugins requis qu’Orca n’a pas pu installer et la date du dernier rapport de l’appareil.",
-          "benefitsTitle": "Inclus avec votre compte",
-          "artifactsTitle": "Partage d'artifacts",
-          "artifactsDescription": "Publiez des fichiers HTML et Markdown, puis gérez chaque lien partagé depuis Orca.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Connectez Orca Mobile à ce poste via réseau mobile ou n'importe quel Wi-Fi.",
-          "skillsTitle": "Partage de skills",
-          "skillsDescription": "Partagez des compétences par un lien non répertorié et installez-les sur d’autres appareils.",
           "keywordAccount": "compte",
           "keywordLogin": "se connecter",
           "keywordLogout": "déconnexion",
           "keywordSignIn": "se connecter",
           "keywordSignOut": "se déconnecter",
           "keywordRelay": "relais",
-          "keywordCloud": "nuage",
-          "mdmManaged": "Votre organisation exige la connexion sur cet appareil."
+          "keywordCloud": "nuage"
         },
         "automations": {
           "showButtonDescription": "Afficher le raccourci Automations dans la barre latérale.",
@@ -15362,11 +15312,6 @@
           "manageDescription": "La révocation bloque tout accès futur. Les skills déjà installées sur une autre machine y restent.",
           "linkTitle": "Liens de skills non répertoriés",
           "linkDescription": "Les ensembles ne sont pas répertoriés. Toute personne ayant le lien y a accès ; partagez-le uniquement avec des personnes de confiance.",
-          "signInTitle": "Se connecter pour partager des skills",
-          "signInWebDescription": "La publication et la gestion des liens sont disponibles dans l'app Orca de bureau.",
-          "signInDescription": "Utilisez votre compte Orca pour publier des bundles et gérer leurs liens. Les destinataires n'ont pas besoin de compte.",
-          "signInAgain": "Se reconnecter",
-          "signIn": "Se connecter à Orca",
           "howToTitle": "Comment partager des skills",
           "howToDescription": "Publiez une seule skill ou un bundle, par exemple une collection de 30 skills, derrière un seul lien.",
           "openSkillsDescription": "Publiez un bundle, installez depuis un lien ou gérez les skills installées et partagées.",
@@ -22133,9 +22078,6 @@
           "deleteFailed": "Impossible de supprimer l'artifact.",
           "title": "Artefacts",
           "refresh": "Actualiser",
-          "shareSignInHeading": "Connectez-vous pour partager des artifacts",
-          "shareSignInCopy": "Utilisez votre compte Orca pour téléverser des artifacts et gérer leurs liens publics.",
-          "signIn": "Se connecter à Orca",
           "empty": "Aucun artifact partagé",
           "emptyCopy": "Ouvrez un fichier HTML ou Markdown et choisissez Partager comme artifact, ou demandez à votre agent de le partager.",
           "deleteArtifact": "Supprimer l'artifact",
@@ -22146,11 +22088,6 @@
           "publishingOffCopy": "Rien sur cet appareil ne peut encore créer de lien d'artifact public. Autorisez la publication dans Paramètres → Artifacts, puis partagez depuis un fichier HTML ou Markdown ouvert, ou demandez à votre agent.",
           "openArtifactsSettings": "Paramètres des artefacts",
           "retry": "Réessayer",
-          "reconnectHeading": "Se reconnecter à Orca",
-          "reconnectCopy": "Reconnectez-vous pour voir et gérer les artifacts partagés via votre compte.",
-          "signInAgainAction": "Se reconnecter",
-          "unconfiguredCopy": "La connexion au compte Orca n'est pas encore configurée sur cette machine.",
-          "openAccountSettings": "Ouvrir les paramètres du compte",
           "deleteManyDescription_one": "{{count}} artefact ne sera plus disponible via son lien public.",
           "deleteManyDescription_other": "{{count}} artefacts ne seront plus disponibles via leurs liens publics.",
           "deleteManyDescription_many": "{{count}} artefacts ne seront plus disponibles via leurs liens publics.",
@@ -22190,10 +22127,6 @@
           "a4a49da6af": "Partager comme artifact",
           "confirmTitle": "Partager comme artifact",
           "confirmDescription": "Ceci publie le fichier actuel à un lien consultable par toute personne disposant de l'URL.",
-          "accountTitle": "Compte Orca",
-          "accountDescription": "Connectez-vous pour créer et gérer ce lien.",
-          "signInAgain": "Se reconnecter",
-          "signIn": "Se connecter",
           "publishingOffTitle": "Le partage d'artifacts est désactivé",
           "publishingOffDescription": "Découvrez les liens publics et activez le partage dans les paramètres.",
           "openSettings": "Ouvrir les paramètres Artifacts",
@@ -22207,7 +22140,6 @@
         },
         "artifact-publish-flow": {
           "9a078a0c65": "Le partage d'artifacts est indisponible",
-          "bba20daa6d": "Connectez-vous à Orca puis réessayez.",
           "54b1805328": "Impossible de partager l'artifact",
           "430019efd0": "Artifact partagé",
           "2fc727c831": "Artifact mis à jour",
@@ -22424,12 +22356,7 @@
         "19af906d12": "Enregistrer le filtre"
       },
       "OrcaSignInProgress": {
-        "waiting": "En attente de la connexion dans votre navigateur",
-        "copyLink": "Copier le lien de connexion",
-        "copied": "Lien de connexion copié",
-        "copyFailed": "Impossible de copier le lien.",
-        "signingIn": "Connexion…",
-        "cancel": "Annuler"
+        "signingIn": "Connexion…"
       },
       "AgentStateDot": {
         "working": "En cours",
@@ -26456,7 +26383,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "Le compte Orca sous lequel {{host}} s'exécute, pour Slack, GitHub, Linear et les webhooks de ses bots.",
           "unread": "Impossible de lire le compte Orca de {{host}}. Mettez à jour ou reconnectez {{host}}.",
           "signInThere": "Exécutez `orca auth login` sur {{host}} pour le connecter.",
           "wslConnecting": "Connexion à {{host}}…",
@@ -26498,8 +26424,7 @@
           "title": "Associer un téléphone à {{host}}",
           "updateRequired": "Mettez à jour Orca sur {{host}} pour associer un téléphone depuis ici.",
           "useRelay": "Utiliser Relay"
-        },
-        "remoteHostDescription": "Contrôlez les terminaux et les agents sur {{host}} depuis votre téléphone."
+        }
       },
       "wslHosts": {
         "account": {
@@ -33455,8 +33380,7 @@
       "hostNeedsUpdate": "Votre Orca doit être mis à jour avant que {{bot}} puisse faire cela.",
       "errors": {
         "notFound": "Ce webhook a été supprimé.",
-        "unavailable": "Les webhooks ne sont pas disponibles pour le moment.",
-        "signedOut": "En pause tant que vous êtes déconnecté d’Orca."
+        "unavailable": "Les webhooks ne sont pas disponibles pour le moment."
       },
       "calls": {
         "refused": "Refusé ×{{count}}",
@@ -33819,8 +33743,6 @@
       "warnings": "{{count}} avertissements",
       "nothingFound": "Rien trouvé",
       "whereLine": "{{where}}, ligne {{line}}",
-      "reconnect": "Reconnectez-vous à Orca pour partager.",
-      "signIn": "Connectez-vous à Orca pour partager.",
       "receive": {
         "fromLinkMenu": "Depuis un lien…",
         "fromLink": "Depuis un lien",
@@ -33958,13 +33880,6 @@
       "automationPaused": "En pause tant que vous êtes déconnecté d’Orca",
       "botOff": "Déconnecté d’Orca · Slack, événements et partage désactivés",
       "accessRequests": "Les demandes d’accès nécessitent une connexion à Orca.",
-      "signIn": "Se connecter",
-      "slack": "Slack se connecte via Orca Cloud. Connectez-vous à Orca pour continuer.",
-      "github": "GitHub se connecte via Orca Cloud. Connectez-vous à Orca pour continuer.",
-      "linear": "Linear se connecte via Orca Cloud. Connectez-vous à Orca pour continuer.",
-      "cancel": "Annuler",
-      "paused": "En pause tant que vous êtes déconnecté",
-      "needsSignIn": "Connexion requise",
       "toldBot": "Je suis maintenant connecté à Orca Cloud.",
       "signedIn": "Connecté à Orca",
       "continue": "Continuer",
@@ -33972,8 +33887,7 @@
       "eventsChat": "Les événements {{source}} nécessitent une connexion à Orca Cloud. J’enregistrerai cette règle dès que vous serez connecté.",
       "webhooksHostChat": "Les webhooks nécessitent que {{host}} soit connecté à Orca Cloud. Je le créerai une fois que ce sera le cas.",
       "eventsHostChat": "Les événements {{source}} nécessitent que {{host}} soit connecté à Orca Cloud. J’enregistrerai cette règle une fois que ce sera le cas.",
-      "webhooksNotReaching": "Orca Cloud ne parvient pas à joindre {{name}}, ce qui empêche pour l’instant la création de webhooks.",
-      "discord": "La connexion à Discord passe par Orca Cloud. Connectez-vous à Orca pour continuer."
+      "webhooksNotReaching": "Orca Cloud ne parvient pas à joindre {{name}}, ce qui empêche pour l’instant la création de webhooks."
     },
     "settingsView": {
       "project": "Projet",
@@ -34468,7 +34382,6 @@
         "notAMember": "Seuls les membres à part entière de l’espace de travail Linear peuvent y choisir des personnes.",
         "rateLimited": "Trop de tentatives. Attendez une minute, puis réessayez.",
         "unavailable": "Linear n’a pas répondu. Réessayez.",
-        "signedOut": "Connectez-vous à Orca Cloud pour connecter Linear.",
         "unreachable": "Impossible de joindre Orca Cloud. Vérifiez votre connexion et réessayez.",
         "wrongAccount": "Cette connexion a été lancée depuis un autre compte Orca. Reconnectez Linear depuis celui-ci.",
         "replaced": "La connexion à Linear n’a pas abouti. Une connexion plus récente à Linear ou à GitHub l’a peut-être remplacée. Recommencez."
@@ -34572,7 +34485,6 @@
         "off": "GitHub arrive bientôt.",
         "rateLimited": "Trop de tentatives. Attendez une minute, puis réessayez.",
         "unavailable": "GitHub n’a pas répondu. Réessayez.",
-        "signedOut": "Connectez-vous à Orca Cloud pour connecter GitHub.",
         "unreachable": "Impossible de joindre Orca Cloud. Vérifiez votre connexion et réessayez.",
         "wrongAccount": "Cette connexion a été lancée depuis un autre compte Orca. Reconnectez-vous avec GitHub depuis celui-ci.",
         "alreadyLinked": "Ce compte Orca est associé à un autre utilisateur GitHub. Dissociez-le d’abord dans Paramètres › Bots › GitHub.",
@@ -34711,7 +34623,6 @@
         "unknownBot": "Orca Cloud n’a pas encore vu ce bot. Réessayez dans une minute.",
         "wrongWorkspace": "L’app Slack de ce bot se trouve dans un autre espace de travail. Retirez-la d’abord de Slack.",
         "notInstalled": "Ajoutez d’abord ce bot à Slack.",
-        "signedOut": "Connectez-vous à Orca Cloud pour connecter Slack.",
         "unreachable": "Impossible de joindre Orca Cloud. Vérifiez votre connexion et réessayez.",
         "handOffExpired": "Ce transfert a expiré ou a déjà été utilisé. Réessayez.",
         "tripExpired": "Slack n’a pas terminé. Une connexion plus récente l’a peut-être remplacée. Recommencez.",
@@ -35085,7 +34996,6 @@
         "wrongAccount": "Cette connexion a été lancée depuis un autre compte Orca. Associez à nouveau Discord depuis celui-ci.",
         "rateLimited": "Trop de tentatives. Patientez une minute, puis réessayez.",
         "unavailable": "Discord n’a pas répondu. Réessayez.",
-        "signedOut": "Connectez-vous à Orca Cloud pour connecter Discord.",
         "unreachable": "Impossible de joindre Orca Cloud. Vérifiez votre connexion, puis réessayez."
       },
       "setup": {
@@ -35231,7 +35141,6 @@
         "webhookError": "Impossible de déconnecter le webhook existant. Vérifiez votre connexion et réessayez.",
         "privacyHint": "Pour les groupes, désactivez Group Privacy dans <code>@BotFather</code> (<code>/setprivacy</code>) ou nommez {{name}} administrateur du groupe.",
         "done": "Terminé",
-        "signedOutError": "Connectez-vous à Orca Cloud pour connecter Telegram.",
         "useToken": "Utiliser plutôt un jeton BotFather",
         "tokenLead": "Créez un bot dans {{link}} et collez son jeton.",
         "tokenLabel": "Jeton du bot",
@@ -35980,7 +35889,6 @@
     "customize": "Personnaliser",
     "pageRegion": "Page",
     "account": "Compte",
-    "signIn": "Se connecter",
     "activity": "Activité",
     "activityNew": "Nouvelle activité",
     "autoHide": "Masquer automatiquement le rail",

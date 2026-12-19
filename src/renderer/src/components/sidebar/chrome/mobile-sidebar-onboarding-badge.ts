@@ -19,13 +19,15 @@ export function shouldShowMobileSidebarOnboardingBadge(
 }
 
 // Offer the Mobile badge until the user opens its row; persist dismissal across mounts.
-export function useMobileSidebarOnboardingBadge(enabled = true): {
+export function useMobileSidebarOnboardingBadge(_enabled = true): {
   visible: boolean
   hasPairedDevice: boolean
   dismiss: () => void
 } {
   const [dismissed, setDismissed] = useState<boolean>(() => readDismissed())
-  const mobileDevices = usePairedMobileDevices({ enabled })
+  // Local-only build: the mobile sidebar badge never appears and never queries devices.
+  // Local-only build: never query paired devices.
+  const mobileDevices = usePairedMobileDevices({ enabled: false })
 
   const dismiss = useCallback(() => {
     if (dismissed) {
@@ -39,13 +41,9 @@ export function useMobileSidebarOnboardingBadge(enabled = true): {
     setDismissed(true)
   }, [dismissed])
 
+  // Local-only build: the badge never appears (the enabled input is intentionally unused).
   return {
-    visible:
-      shouldShowMobileSidebarOnboardingBadge(enabled, dismissed) &&
-      mobileDevices.loaded &&
-      // Failed loads also set loaded with no devices; do not mistake them for an empty list.
-      !mobileDevices.error &&
-      !mobileDevices.hasPairedDevice,
+    visible: false,
     hasPairedDevice: mobileDevices.hasPairedDevice,
     dismiss
   }

@@ -42,6 +42,8 @@ import {
   publishHostDescriptor
 } from '../../hosts/platform-probe/host-descriptor'
 
+const LOCAL_ONLY_ALLOW_RUNTIME_WEBSOCKET = false
+
 export class RuntimeRpcLifecycle extends RuntimeRpcWebSocketDispatch {
   async start(): Promise<void> {
     if (this.activeTransports.length > 0) {
@@ -93,8 +95,8 @@ export class RuntimeRpcLifecycle extends RuntimeRpcWebSocketDispatch {
     const activeTransports: RpcTransport[] = [socketTransport]
     const transportsMeta: RuntimeTransportMetadata[] = [transportMeta]
 
-    // Per-device tokens/E2EE avoid React Native's inability to pin self-signed TLS certificates.
-    if (this.enableWebSocket) {
+    // Local-only build: never start the pairing/remote WebSocket transport, whatever the construction options say.
+    if (this.enableWebSocket && LOCAL_ONLY_ALLOW_RUNTIME_WEBSOCKET) {
       // Flush deferred lastSeen before replacement registry reads disk.
       this.deviceRegistry?.flushPendingLastSeen()
       const pairingIdentity = this.loadPairingIdentity()

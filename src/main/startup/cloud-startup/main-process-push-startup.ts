@@ -3,8 +3,14 @@ import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
 import type { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import { mainProcessState as state } from '../main-process-state'
 
+const LOCAL_ONLY_DISABLE_PUSH_SERVICE = true
+
 // Push authenticates by host keypair, so accountless hosts must register phones too; shared startup state supplies the runtime in both modes.
 export function startDesktopPushService(runtimeRpc: OrcaRuntimeRpcServer): void {
+  // Local-only build: no push gateway registration or mobile notifications.
+  if (LOCAL_ONLY_DISABLE_PUSH_SERVICE) {
+    return
+  }
   const runtime: OrcaRuntimeService | null = state.core.runtime
   if (!runtime) {
     console.warn('[push] Background push startup skipped: runtime not started')

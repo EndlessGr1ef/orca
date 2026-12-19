@@ -46,7 +46,10 @@ export function TelegramQrStep(p: {
   const status = p.error ? (
     <p role="status" className="text-xs text-destructive">
       {p.error === 'signed_out'
-        ? t('bots.telegram.setup.signedOutError', 'Sign in to Orca Cloud to connect Telegram.')
+        ? t(
+            'bots.telegram.setup.signedOutErrorLocalOnly',
+            'Orca Cloud is unavailable in this local-only build, so Telegram cannot connect.'
+          )
         : p.error === BOT_TELEGRAM_LINK_LIMIT
           ? t(
               'bots.telegram.setup.linkLimitError',

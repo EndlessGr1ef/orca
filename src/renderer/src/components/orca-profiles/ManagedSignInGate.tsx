@@ -12,6 +12,8 @@ import { useManagedAuthStatus } from './managed-auth-status-request'
 import { appStoreActions } from '@/store/actions'
 import { managedPolicyErrorText } from './managed-policy-error-copy'
 
+const LOCAL_ONLY_DISABLE_SIGN_IN_GATE = true
+
 function gateHeading(
   gate: OrcaManagedAuthGateState,
   t: ReturnType<typeof useTranslate>
@@ -77,6 +79,18 @@ function gateHeading(
 }
 
 export function ManagedSignInGate({
+  contained = false
+}: {
+  contained?: boolean
+} = {}): React.JSX.Element | null {
+  // Local-only build: a managed policy can never force an Orca sign-in wall, and no auth status is fetched.
+  if (LOCAL_ONLY_DISABLE_SIGN_IN_GATE) {
+    return null
+  }
+  return <LegacyManagedSignInGate contained={contained} />
+}
+
+function LegacyManagedSignInGate({
   contained = false
 }: {
   contained?: boolean

@@ -4,15 +4,29 @@ import { getEnvironmentStorePath } from '../../../../shared/remote-runtime/host-
 import type { Store } from '../../../persistence/loading-store/store'
 import { watchFileAcrossReplacement } from '../../filesystem/watcher-process/native-subscriptions/rebinding-file-watch'
 
+// Local-only build: only WSL hosts remain valid runtime environments; old remote-server preferences reconcile to null.
+const LOCAL_ONLY_RECONCILE_WSL_HOSTS_ONLY = true
+
 type PreferenceStore = Pick<Store, 'getSettings' | 'updateSettings'>
+
+function isWslDeployment(environment: { orcadDeployment?: { kind?: string } | null }): boolean {
+  return environment.orcadDeployment?.kind === 'wsl'
+}
 
 function reconcileRuntimeEnvironmentPreference(
   store: PreferenceStore,
-  environments: readonly { id: string }[]
+  environments: readonly { id: string; orcadDeployment?: { kind?: string } | null }[]
 ): GlobalSettings {
   const settings = store.getSettings()
   const activeId = settings?.activeRuntimeEnvironmentId?.trim()
-  if (!activeId || environments.some((environment) => environment.id === activeId)) {
+  if (
+    !activeId ||
+    environments.some(
+      (environment) =>
+        environment.id === activeId &&
+        (!LOCAL_ONLY_RECONCILE_WSL_HOSTS_ONLY || isWslDeployment(environment))
+    )
+  ) {
     return settings
   }
   // A deleted default must not keep routing unrelated requests to its retired pairing.
@@ -27,7 +41,7 @@ export async function readSettingsWithRuntimeEnvironmentPreference(
   if (!settings?.activeRuntimeEnvironmentId?.trim()) {
     return settings
   }
-  let environments: { id: string }[]
+  let environments: { id: string; orcadDeployment?: { kind?: string } | null }[]
   try {
     // An unavailable registry cannot prove the selected host was removed.
     environments = await listEnvironments(userDataPath, { requireStoreFile: true })

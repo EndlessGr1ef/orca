@@ -37,11 +37,20 @@ function endpoint(baseUrl: string, path: string): string {
   return new URL(path, `${baseUrl}/`).toString()
 }
 
+// Local-only build: Orca Cloud sign-in, relay and connector auth are never configured.
+const LOCAL_ONLY_DISABLE_ORCA_CLOUD = true
+
 export function getOrcaCloudAuthConfig(
   env: NodeJS.ProcessEnv = process.env,
   packaged: boolean = isPackagedOrcaBuild(),
   managed: boolean = isDeviceManaged()
 ): { configured: true; config: OrcaCloudAuthConfig } | { configured: false; setupMessage: string } {
+  if (LOCAL_ONLY_DISABLE_ORCA_CLOUD) {
+    return {
+      configured: false,
+      setupMessage: 'Orca Cloud sign-in is disabled in this local-only build.'
+    }
+  }
   // Packaged managed builds pin first-party endpoints so local env vars cannot spoof orca-cloud.
   const effectiveEnv: NodeJS.ProcessEnv = packaged && managed ? {} : env
   // Plain HTTP token endpoints are development-only.

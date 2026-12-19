@@ -34,6 +34,7 @@ const EMPTY_SNAPSHOT: PairedMobileDevicesSnapshot = {
 
 let snapshot = EMPTY_SNAPSHOT
 // Share device-list IPC across Sidebar, Mobile and Settings so simultaneous mounts do not fan out.
+const LOCAL_ONLY_DISABLE_PAIRED_DEVICES = true
 let activeRequest: {
   id: number
   promise: Promise<readonly PairedMobileDevice[]>
@@ -85,8 +86,9 @@ export function replacePairedMobileDevices(devices: readonly PairedMobileDevice[
 export function refreshPairedMobileDevices({
   force = false
 }: RefreshPairedMobileDevicesOptions = {}): Promise<readonly PairedMobileDevice[]> {
-  if (activeRequest && !force) {
-    return activeRequest.promise
+  // Local-only build: paired-device listing is disabled; never call the mobile IPC.
+  if (LOCAL_ONLY_DISABLE_PAIRED_DEVICES || (activeRequest && !force)) {
+    return Promise.resolve(snapshot.devices)
   }
 
   const requestId = latestRequestId + 1

@@ -43,13 +43,19 @@ export function startCrashpadCapture(options: CrashpadCaptureOptions = {}): bool
     return true
   }
   try {
+    // Local-only build: keep Crashpad dumps local and never configure a submit URL.
     crashReporter.start({
       // No submitURL is configured; avoid uploads and endless retries to an invalid endpoint.
+      submitURL: '',
       uploadToServer: false,
       // Preserve OS crash handling if Crashpad initialization fails.
       ignoreSystemCrashHandler: false,
-      compress: false
+      compress: false,
+      extra: {
+        ORCA_CRASH_UPLOAD_DISABLED: '1'
+      }
     })
+    crashReporter.addExtraParameter('ORCA_CRASH_UPLOAD_DISABLED', '1')
     captureStarted = true
     captureStartedAtMs = Date.now()
   } catch (error) {

@@ -2,10 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import '@/assets/mobile-page.css'
 import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
-import {
-  isRailDestinationShown,
-  setRailDestinationShown
-} from '@/components/app-rail/app-rail-destinations'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { Platform, StepIndex } from './MobileHero'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
@@ -32,7 +28,18 @@ import {
 } from './use-mobile-pairing-address-preference'
 import { appStoreActions } from '@/store/actions'
 
+const LOCAL_ONLY_DISABLE_MOBILE_PAGE = true
+
 export default function MobilePage(): React.JSX.Element {
+  // Local-only build: the Orca Mobile page (pairing, QR, relay) is disabled.
+  if (LOCAL_ONLY_DISABLE_MOBILE_PAGE) {
+    return <div />
+  }
+  return <LegacyMobilePage />
+}
+
+// Local-only build: retained source of the removed mobile page.
+function LegacyMobilePage(): React.JSX.Element {
   const [stepIdx, setStepIdx] = useState<StepIndex>(0)
 
   const [platform, setPlatform] = useState<Platform>('ios')
@@ -80,9 +87,8 @@ export default function MobilePage(): React.JSX.Element {
   const networkInterfacesRequestIdRef = useRef(0)
   const mountedRef = useMountedRef()
   const closeMobilePage = appStoreActions.closeMobilePage
-  const showMobileButton = useAppStoreFields(['settings', 'appRailPreview'], (state) =>
-    isRailDestinationShown(state, 'mobile')
-  )
+  // Local-only build: the mobile rail destination is gone, so the legacy page keeps its button hidden.
+  const showMobileButton = false
   const updateSettings = appStoreActions.updateSettings
   const {
     devices,
@@ -331,17 +337,8 @@ export default function MobilePage(): React.JSX.Element {
   }
 
   const toggleMobileSidebarButton = useCallback(() => {
-    const nextShowMobileButton = !showMobileButton
-    setRailDestinationShown('mobile', nextShowMobileButton)
-    if (!nextShowMobileButton) {
-      toast.message(
-        translate(
-          'auto.components.mobile.MobilePageToolbar.e1c7b4a92d',
-          'Configure in Settings > Mobile.'
-        )
-      )
-    }
-  }, [showMobileButton])
+    // Local-only build: the mobile sidebar toggle keeps no state change.
+  }, [])
 
   useMobilePageEscape(closeMobilePage)
 

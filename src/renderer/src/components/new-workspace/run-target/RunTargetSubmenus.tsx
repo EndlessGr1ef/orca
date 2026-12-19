@@ -23,6 +23,9 @@ import { WslDistroSubmenuRow } from './WslDistroSubmenuRow'
 import { stepSubmenuOptionFocus } from './submenu-option-focus'
 import { pointerHeadsFor, useDelayedSubmenuClose } from './use-delayed-submenu-close'
 
+// Local-only build: no Add Remote Orca Server row is offered.
+const LOCAL_ONLY_SHOW_ADD_REMOTE_SERVER = false
+
 /** How long a pointer may cross other Add host rows on its way into the WSL list. */
 const WSL_CLOSE_DELAY_MS = 200
 const SUBMENU_CONTENT = cn('w-72 p-1', COMBOBOX_POPOVER_SURFACE)
@@ -273,7 +276,7 @@ export function AddHostSubmenuRow({
               onCommit={onAddSshHost}
             />
           ) : null}
-          {onAddRemoteServer ? (
+          {onAddRemoteServer && LOCAL_ONLY_SHOW_ADD_REMOTE_SERVER ? (
             <RunTargetRow
               icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
               label={t(

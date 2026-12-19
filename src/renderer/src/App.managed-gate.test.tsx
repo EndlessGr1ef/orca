@@ -182,29 +182,10 @@ describe('App global keybindings behind ManagedSignInGate', () => {
     window.api = originalApi
   })
 
-  it('does not mount useGlobalKeybindings while managedAuthBlocked is true and unmounts it on re-block', () => {
+  // Local-only build: managed sign-in gate is disabled, so a managed device still enters the main shell.
+  it('mounts keybindings behind the local-only app even when a managed device or blocked gate is present', () => {
     render(<App />)
-    expect(keybindingMountSpy).not.toHaveBeenCalled()
-
-    act(() => {
-      useAppStore.setState({
-        orcaProfileAuthStatus: {
-          activeProfileId: 'profile-1',
-          persistence: 'encrypted',
-          state: 'connected',
-          configured: true,
-          managedGate: {
-            managed: true,
-            blocked: false,
-            source: 'macos-mdm',
-            offlineGraceHours: 72
-          }
-        }
-      })
-    })
     expect(keybindingMountSpy).toHaveBeenCalledTimes(1)
-    expect(keybindingUnmountSpy).not.toHaveBeenCalled()
-    // Key owners run in registration order: the global handler must register after every other subtree.
     expect(mountOrder).toEqual(['workspace-shell', 'last-sibling', 'global-keybindings'])
 
     act(() => {
@@ -224,6 +205,6 @@ describe('App global keybindings behind ManagedSignInGate', () => {
         }
       })
     })
-    expect(keybindingUnmountSpy).toHaveBeenCalledTimes(1)
+    expect(keybindingUnmountSpy).not.toHaveBeenCalled()
   })
 })

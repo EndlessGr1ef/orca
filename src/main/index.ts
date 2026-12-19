@@ -63,8 +63,6 @@ import {
   BACKGROUND_OPEN_ARG
 } from '../shared/app-lifecycle/launch/background-open-argv'
 import {
-  consumePendingOpenMobilePairing,
-  dispatchMobilePairingUiOpen,
   setBackgroundWindowOpener,
   setMobilePairingUiOpener
 } from './window/activation/background-window-open'
@@ -92,12 +90,9 @@ if (process.platform === 'linux') {
 
 setMainWindowOpener(openMainWindow)
 setBackgroundWindowOpener(() => requestDesktopActivation([BACKGROUND_OPEN_ARG]))
-ipcMain.handle('ui:consumePendingOpenMobilePairing', (e) =>
-  consumePendingOpenMobilePairing(e.sender.id)
-)
-setMobilePairingUiOpener((envId) =>
-  dispatchMobilePairingUiOpen(mainWindow(), envId, focusExistingWindowAction)
-)
+// Local-only build: the mobile pairing UI opener is disabled; deep links cannot open Settings > Mobile.
+ipcMain.handle('ui:consumePendingOpenMobilePairing', () => null)
+setMobilePairingUiOpener(() => false)
 
 const requestDesktopHandoff = createDesktopHandoff({
   drainArguments: () => desktopHandoffArguments(state)

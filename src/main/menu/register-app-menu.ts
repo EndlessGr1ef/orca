@@ -17,7 +17,6 @@ const CHECK_FOR_UPDATES_ID = 'check-for-updates'
 export type AppearanceMenuState = {
   showTasksButton: boolean
   showAutomationsButton: boolean
-  showMobileButton: boolean
   showTitlebarAppName: boolean
   statusBarVisible: boolean
 }
@@ -222,12 +221,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         type: 'checkbox',
         checked: appearance.showAutomationsButton,
         click: () => onToggleAppearance('showAutomationsButton')
-      },
-      {
-        label: translateMain('menu.showMobileButton', 'Show Orca Mobile Button'),
-        type: 'checkbox',
-        checked: appearance.showMobileButton,
-        click: () => onToggleAppearance('showMobileButton')
       },
       {
         label: translateMain('menu.showTitlebarAppName', 'Show Titlebar App Name'),

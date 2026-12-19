@@ -1,3 +1,5 @@
+const LOCAL_ONLY_DISABLE_CONNECTOR_CLOUD = true
+
 import { teamSharingOn } from '../../bots/team-share/team-sharing-switch'
 import { app } from 'electron'
 import { SharedBotHostStore } from '../../bots/shared-with-me/shared-bot-host-store'
@@ -24,7 +26,13 @@ import {
  * Created before the window exists, so its sign-in and sign-out hooks always find it.
  */
 export function installMainProcessConnectorCloud(serve: boolean): void {
-  if (isMainProcessCloudFenced() || !state.core.runtime || !state.store) {
+  // Local-only build: no Orca Cloud connector host (connector.orca.dev) is installed or connected.
+  if (
+    LOCAL_ONLY_DISABLE_CONNECTOR_CLOUD ||
+    isMainProcessCloudFenced() ||
+    !state.core.runtime ||
+    !state.store
+  ) {
     return
   }
   const runtime = state.core.runtime
@@ -115,6 +123,10 @@ function connectWhenProxyReady(): void {
 
 // Registered with the relay; like it, the first request waits for the persisted proxy.
 export function connectMainProcessConnectorCloud(): void {
+  // Local-only build: never connect the connector to Orca Cloud.
+  if (LOCAL_ONLY_DISABLE_CONNECTOR_CLOUD) {
+    return
+  }
   connectAsked = true
   connectWhenProxyReady()
 }

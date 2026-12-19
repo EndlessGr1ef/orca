@@ -24,6 +24,7 @@ import {
   resolveEnvironment
 } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
 import {
+  isWslHostRuntimeEnvironment,
   redactRuntimeEnvironment,
   type PublicKnownRuntimeEnvironment
 } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
@@ -106,8 +107,9 @@ export function registerRuntimeEnvironmentConnectivityHandlers({
     }
   })
   ipcMain.handle('runtimeEnvironments:list', async () => {
+    // Local-only build: only WSL hosts remain visible as runtime environments; remote Orca servers are hidden.
     const environments = (await listEnvironments(getUserDataPath())).filter(
-      (environment) => !isGatedOffWslHost(environment)
+      (environment) => !isGatedOffWslHost(environment) && isWslHostRuntimeEnvironment(environment)
     )
     await readSettingsWithRuntimeEnvironmentPreference(store, getUserDataPath())
     return environments.map(publicRuntimeEnvironmentWithHostKey)

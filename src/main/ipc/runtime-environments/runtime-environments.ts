@@ -1,3 +1,4 @@
+import { registerDisabledRemoteOrcaChannels } from './disabled-remote-orca-channels'
 import { holdLaunchReconnectOptOuts } from '../ssh/ssh-host-user-disconnect'
 import { createAiVaultAssociationObserver } from '../ai-vault/ai-vault-projection-dependency'
 import { invalidateAiVaultHostLegCache } from '../ai-vault/ai-vault-host-leg-cache'
@@ -155,7 +156,14 @@ async function reactivateRuntimeEnvironmentStatus(environmentId: string): Promis
   ) {
     return
   }
-  ;(await getRuntimeEnvironmentStatusOwner(userDataPath, environmentId)).activate()
+  try {
+    ;(await getRuntimeEnvironmentStatusOwner(userDataPath, environmentId)).activate()
+  } catch (error) {
+    // Local-only build: hidden remote Orca servers cannot be resolved, so never reactivate their status.
+    if (!String(error).includes('remote_orca_servers_disabled_in_local_only_build')) {
+      throw error
+    }
+  }
 }
 
 /** The known hosts prove which are gone; their sessions and port forwards go with them. */
@@ -324,4 +332,5 @@ export async function registerRuntimeEnvironmentHandlers(
     }
   })
   await startSavedRuntimeEnvironments(store, hostInitialization)
+  registerDisabledRemoteOrcaChannels()
 }

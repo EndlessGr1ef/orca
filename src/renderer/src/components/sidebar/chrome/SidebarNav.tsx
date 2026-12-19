@@ -22,10 +22,10 @@ import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-c
 import { appStoreActions } from '@/store/actions'
 
 export function shouldShowMobileButton(
-  settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
+  _settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
 ): boolean {
-  // Default-off: existing profiles without a choice were migrated to an explicit true on load.
-  return settings?.showMobileButton === true
+  // Local-only build: the Orca Mobile entry is permanently hidden.
+  return false
 }
 
 export function shouldShowAutomationsButton(
@@ -107,10 +107,8 @@ const SidebarNav = React.memo(function SidebarNav({
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
   const skillsActive = activeView === 'skills'
-  // The badge's paired-device lookup runs only while the list shows the Mobile row.
-  const mobileOnboardingBadge = useMobileSidebarOnboardingBadge(
-    !projectScoped && showMobileButton && !appRailVisible
-  )
+  // Local-only build: the Mobile row is permanently hidden, so no paired-device lookup runs.
+  const mobileOnboardingBadge = useMobileSidebarOnboardingBadge(false)
   const hideAutomationsButton = React.useCallback(() => {
     void updateSettings({ showAutomationsButton: false })
   }, [updateSettings])

@@ -3,6 +3,20 @@ import { pairedTeammateViewHost } from '../pairing/paired-teammate-views'
 import { submitEnvironmentStoreCommand } from './runtime-environment-store-worker-client'
 import { sharedHostEnvironment } from '../pairing/shared-host-keys'
 
+// Local-only build: only WSL host runtime environments remain reachable; paired remote Orca servers are refused.
+const LOCAL_ONLY_DISABLE_REMOTE_ORCA_SERVERS = true
+
+function assertLocalOnlyEnvironmentAllowed(environment: {
+  id: string
+  orcadDeployment?: { kind?: string } | null
+}): void {
+  if (LOCAL_ONLY_DISABLE_REMOTE_ORCA_SERVERS && environment.orcadDeployment?.kind !== 'wsl') {
+    throw new Error(
+      `remote_orca_servers_disabled_in_local_only_build: runtime environment ${environment.id} is unavailable`
+    )
+  }
+}
+
 export async function listEnvironments(
   ...args: Parameters<typeof core.listEnvironments>
 ): Promise<ReturnType<typeof core.listEnvironments>> {
@@ -92,17 +106,21 @@ export async function resolveEnvironment(
   // A shared agent's host resolves as a paired server, from its share rather than the store.
   const sharedHost = sharedHostEnvironment(args[1])
   if (sharedHost) {
+    assertLocalOnlyEnvironmentAllowed(sharedHost)
     return sharedHost
   }
   // The owner's view of a teammate's workspace on a paired server: that server, by the view's id.
   const viewHost = pairedTeammateViewHost(args[1])
   if (viewHost) {
-    return { ...(await resolveEnvironment(args[0], viewHost)), id: args[1] }
+    const resolvedHost = await resolveEnvironment(args[0], viewHost)
+    assertLocalOnlyEnvironmentAllowed(resolvedHost)
+    return { ...resolvedHost, id: args[1] }
   }
   const reply = await submitEnvironmentStoreCommand({ operation: 'resolveEnvironment', args })
   if (reply.operation !== 'resolveEnvironment') {
     throw new Error('Unexpected environment store response')
   }
+  assertLocalOnlyEnvironmentAllowed(reply.value)
   return reply.value
 }
 

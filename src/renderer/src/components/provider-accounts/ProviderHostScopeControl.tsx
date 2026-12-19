@@ -1,8 +1,5 @@
-import { ServerCog } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import type { ProviderHostScope } from './provider-account-scope'
 import { useTranslate } from '@/i18n/use-translate'
-import { appStoreActions } from '@/store/actions'
 
 type ProviderHostScopeControlProps = {
   labelPrefix: string
@@ -16,13 +13,6 @@ export function ProviderHostScopeControl({
   className
 }: ProviderHostScopeControlProps): React.JSX.Element {
   const t = useTranslate()
-  const openSettingsPage = appStoreActions.openSettingsPage
-  const openSettingsTarget = appStoreActions.openSettingsTarget
-
-  const openHostsSettings = (): void => {
-    openSettingsPage()
-    openSettingsTarget({ pane: 'servers', repoId: null, sectionId: 'default-runtime' })
-  }
 
   return (
     <div className={className}>
@@ -38,19 +28,7 @@ export function ProviderHostScopeControl({
           </span>
           <div className="mt-0.5 text-muted-foreground">{scope.description}</div>
         </div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="shrink-0"
-          onClick={openHostsSettings}
-        >
-          <ServerCog className="size-3.5" />
-          {t(
-            'auto.components.settings.ProviderHostScopeControl.change_host',
-            'Open Remote Servers'
-          )}
-        </Button>
+        {/* Local-only build: Remote Orca Servers settings are removed, so no host-switching entry is offered. */}
       </div>
     </div>
   )

@@ -15,12 +15,7 @@ import {
 import * as protectedMilestones from './protected-milestones'
 import { experimentCohortProps } from './experiment-cohort-props'
 import { getCohortAtEmit } from './cohort-classifier'
-import {
-  isConsentEnvOverridden,
-  resolveConsent,
-  recordSharingAtLaunch,
-  telemetryWithOptIn
-} from './consent'
+import { resolveConsent, recordSharingAtLaunch, telemetryWithOptIn } from './consent'
 import * as postHogStart from './posthog-client-start'
 import {
   buildCommonProps,
@@ -29,7 +24,6 @@ import {
   loadPostHogSdk,
   observeTeamPolicyConsentSync
 } from './posthog-transport'
-import { captureOptOutBeforeSdkOptOut } from './opt-out-capture'
 import { flushPickerAccepts, rollUpPickerAccept } from './picker-accept-rollup'
 import {
   resolveTrackedDashboardActive,
@@ -39,13 +33,15 @@ import {
 } from './agent-dashboard-active-days'
 import { commonPropsSchema, validate } from './validator'
 import { mergeAppOpenedProps, withAppOpenedSigningProvider } from './signing-provider'
-import { setRolloutInstallId } from '../updater/rollout/rollout-flags'
 
 export { shouldOptOutSdkAtInit } from './posthog-transport'
 
 // Compile-time feature flag, independent of the build-identity gate — both must be satisfied to transmit.
-// NOTE: config/scripts/verify-telemetry-constants.mjs greps `const TELEMETRY_ENABLED = true|false`; keep that shape or update its regex.
-const TELEMETRY_ENABLED = true
+// NOTE: config/scripts/verify-telemetry-constants.mjs greps `const TELEMETRY_ENABLED = true|false`; keep that shape.
+// Local-only build: telemetry transport is permanently disabled at compile time.
+const TELEMETRY_ENABLED = false
+// Local-only build: even a persisted legacy opt-in never enables transmission.
+const TELEMETRY_LOCAL_ONLY_OK = false
 
 // Require both CI-injected official build identity and write key; contributor builds fail closed. Vitest bypasses defines and uses globalThis fallbacks.
 const BUILD_IDENTITY: 'stable' | 'rc' | null =
@@ -74,17 +70,13 @@ const telemetryAdmissionListeners = new Set<() => void>()
 let appOpenedTrackedThisSession = false
 
 export function initTelemetry(store: Store, scheduleStart: postHogStart.StartScheduler): void {
-  // Retain Store even for contributor builds so opt-out persists.
+  // Local-only build: never load the PostHog SDK or transport, whatever persisted consent says.
   storeRef = store
-  // Rollout cohorts bucket by install whatever telemetry consent says; nothing leaves the machine.
-  setRolloutInstallId(store.getSettings().telemetry?.installId ?? null)
   resetBurstCapsForSession()
   resetEventSamplingForSession()
   shuttingDown = false
-  // Reset banner/app-open gating each launch, not once per install.
   appOpenedTrackedThisSession = false
   trackedDashboardActiveDays.clear()
-  protectedMilestones.bindSession(store, enqueueCapture, isTelemetryEnabled)
   postHogStart.resetStart()
   stopObservingTeamCapabilities?.()
   stopObservingTeamCapabilities = null
@@ -164,6 +156,7 @@ export const telemetrySettings = (): GlobalSettings['telemetry'] | undefined =>
 /** Lets producers avoid preparing usage payloads when transmission is disabled. */
 export function isTelemetryEnabled(): boolean {
   return (
+    TELEMETRY_LOCAL_ONLY_OK &&
     IS_OFFICIAL_BUILD &&
     TELEMETRY_ENABLED &&
     !shuttingDown &&
@@ -274,42 +267,16 @@ function enqueueCapture(name: events.EventName, props: Readonly<Record<string, u
   }
 }
 
-export async function setOptIn(via: OptInVia, optedIn: boolean): Promise<void> {
+export async function setOptIn(_via: OptInVia, optedIn: boolean): Promise<void> {
   if (!storeRef) {
     return
   }
-  // Start before consent changes: opt-out must flush held events and enqueue its own event first.
-  await startPostHogClient()
   const settings = storeRef.getSettings()
-  // Deep-merge opt-in without clobbering installation identity or cohort.
+  // Local-only build: record the legacy preference but never start the SDK or emit any event.
   storeRef.updateSettings(
     { telemetry: telemetryWithOptIn(settings, optedIn) },
     { notifyListeners: true }
   )
-
-  const client = posthog
-  if (optedIn) {
-    if (client && !isConsentEnvOverridden()) {
-      await client.optIn()
-    }
-    // Settings opt-in also starts an observable session that needs an adoption denominator.
-    trackAppOpenedOnce()
-    track('telemetry_opted_in', { via })
-    telemetryAdmissionListeners.forEach((listener) => listener())
-  } else {
-    if (!client || isConsentEnvOverridden()) {
-      return
-    }
-    try {
-      if (!shuttingDown && commonProps) {
-        await captureOptOutBeforeSdkOptOut(client, commonProps, via)
-      }
-    } catch (err) {
-      console.warn('[telemetry] telemetry_opted_out capture failed before SDK opt-out:', err)
-    } finally {
-      await client.optOut()
-    }
-  }
 }
 
 // Banner dismissal persists silent opt-in: emit app_opened but no consent-change event. Keep distinct surfaces named explicitly.
@@ -322,12 +289,6 @@ export async function persistBannerAcknowledgeWithoutEmitting(): Promise<void> {
     { telemetry: telemetryWithOptIn(settings, true) },
     { notifyListeners: true }
   )
-  if (posthog && !isConsentEnvOverridden()) {
-    await posthog.optIn()
-  }
-  // Banner resolution is first app_opened eligibility; re-enable SDK before capture.
-  trackAppOpenedOnce()
-  telemetryAdmissionListeners.forEach((listener) => listener())
 }
 
 export function trackAppOpenedOnce(): void {

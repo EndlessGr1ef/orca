@@ -75,7 +75,10 @@ export function AddRepoHostSelector({
     )
   }, [searchableHosts])
   const rows = useBoundedHostRows(searchableHosts, new Set(selectedHostId ? [selectedHostId] : []))
-  const showHostSetupActions = Boolean(onAddSshHost || onAddRemoteServer || onAddWslHost)
+  // Local-only build: Orca server pairing is disabled; SSH/WSL setup stays.
+  const LOCAL_ONLY_DISABLE_ADD_REMOTE_SERVER = true
+  const addRemoteServer = LOCAL_ONLY_DISABLE_ADD_REMOTE_SERVER ? undefined : onAddRemoteServer
+  const showHostSetupActions = Boolean(onAddSshHost || addRemoteServer || onAddWslHost)
   if (!shouldShowHostScopeControls(hosts) && !showHostSetupActions) {
     return null
   }
@@ -194,7 +197,7 @@ export function AddRepoHostSelector({
                           </button>
                         </FilePathCursorTooltip>
                       ) : null}
-                      {onAddRemoteServer ? (
+                      {addRemoteServer ? (
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
@@ -210,7 +213,7 @@ export function AddRepoHostSelector({
                             onClick={() => {
                               setAddHostOpen(false)
                               onOpenChange(false)
-                              onAddRemoteServer()
+                              addRemoteServer()
                             }}
                           >
                             <span className="truncate">

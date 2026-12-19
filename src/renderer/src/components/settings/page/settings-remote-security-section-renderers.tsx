@@ -1,7 +1,5 @@
 import { DeveloperPermissionsPane } from '../developer-permissions/DeveloperPermissionsPane'
 import { PrivacyPane } from '../privacy/PrivacyPane'
-import { RuntimeEnvironmentsPane } from '../runtime-environments/catalog/RuntimeEnvironmentsPane'
-import { RuntimeServersPageProvider } from '../runtime-environments/runtime-servers-page-context'
 import { SshPane } from '../ssh/SshPane'
 import { SshHostsHeaderSlot, SshHostsHeaderSlotProvider } from '../ssh/ssh-hosts-header-slot'
 import { SettingsSection } from '../section-layout/SettingsSection'
@@ -10,39 +8,11 @@ import type { Translate } from '@/i18n/use-translate'
 import type { SettingsRenderContext } from './settings-render-context'
 
 export function renderServersSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element {
-  const { model, navigation, view } = context
-  const mounted = view.isSectionMounted('servers')
-  return (
-    <RuntimeServersPageProvider>
-      <SettingsSection
-        id="servers"
-        title={t('auto.components.settings.Settings.022effa46f', 'Remote Orca servers')}
-        description={
-          model.isWebClient
-            ? t('auto.components.settings.Settings.7686cb5c36', 'Connect to a saved Orca server.')
-            : t(
-                'auto.components.settings.Settings.remoteServersDescription',
-                'Work on another machine from here.'
-              )
-        }
-        searchEntries={navigation.getSectionSearchEntries('servers')}
-        fullWidthDescriptionOnNarrow
-      >
-        {mounted ? (
-          <RuntimeEnvironmentsPane
-            settings={model.settings}
-            setActiveRuntimeEnvironmentPreference={model.setActiveRuntimeEnvironmentPreference}
-            canGeneratePairingUrl={!model.isWebClient}
-            allowLocalRuntime={!model.isWebClient}
-            addServerIntentSignal={model.remoteServerAddIntentSignal}
-          />
-        ) : null}
-      </SettingsSection>
-    </RuntimeServersPageProvider>
-  )
+  _context: SettingsRenderContext,
+  _t: Translate = translate
+): React.JSX.Element | null {
+  // Local-only build: Remote Orca Servers (paired runtime environments) are removed.
+  return null
 }
 
 export function renderSshSettingsSection(

@@ -359,6 +359,13 @@ export function AddRemoteHostDialog({
             onCancel={close}
             onFillFromConfig={() => void openSshConfigPicker()}
           />
+        ) : renderMode === 'server' ? (
+          <p className="p-4 text-sm text-muted-foreground">
+            {t(
+              'auto.components.sidebar.AddRemoteHostDialog.localOnlyDisabled',
+              'Adding a remote Orca server is unavailable in this local-only build.'
+            )}
+          </p>
         ) : (
           <AddRemoteHostServerFormPanel
             name={serverName}

@@ -1,3 +1,5 @@
+const LOCAL_ONLY_DISABLE_MOBILE_PAIRING_UI = false
+
 // Registered by the desktop main process; orcad has no window to open and leaves it unset.
 let openWindowInBackground: (() => void) | null = null
 let openMobilePairingUi: ((environmentId?: string) => boolean) | null = null
@@ -24,6 +26,10 @@ export function dispatchMobilePairingUiOpen(
   environmentId: string | undefined,
   focusWindow: () => void
 ): boolean {
+  // Local-only build: mobile pairing UI never opens.
+  if (!LOCAL_ONLY_DISABLE_MOBILE_PAIRING_UI) {
+    return false
+  }
   if (!win || win.isDestroyed() || win.webContents.isDestroyed()) {
     return false
   }

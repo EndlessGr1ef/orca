@@ -45,6 +45,9 @@ import {
   publishPendingVmCheckoutRepoChanges
 } from '../../../ephemeral-vm/pending-vm-checkouts'
 
+// Local-only build: no pairing offers, relay provisioning or remote device grants are issued.
+const LOCAL_ONLY_DISABLE_PAIRING_OFFERS = true
+
 export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
   getDeviceRegistry(): DeviceRegistry | null {
     return this.deviceRegistry
@@ -268,6 +271,13 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
         webClientUrl: string | null
         offerExpiresAt: number | null
       } {
+    // Local-only build: pairing offers are refused even if a peer or CLI asks for one.
+    if (LOCAL_ONLY_DISABLE_PAIRING_OFFERS) {
+      return pairingUnavailable(
+        'network_exposure_failed',
+        'Remote and phone pairing is disabled in this local-only build.'
+      )
+    }
     const prerequisites = this.validatePairingOfferPrerequisites(args)
     if (!prerequisites.available) {
       return prerequisites

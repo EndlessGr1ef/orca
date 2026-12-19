@@ -243,22 +243,7 @@ export function AddProjectHostSubmenu({
                     </span>
                   </span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => handleOpenAddHost('server')}>
-                  <span className="flex flex-col items-start gap-0.5 py-0.5">
-                    <span className="text-xs font-medium text-foreground">
-                      {t(
-                        'auto.components.sidebar.AddRepoHostSelector.addRemoteServer',
-                        'Add remote server'
-                      )}
-                    </span>
-                    <span className="text-[11px] text-muted-foreground">
-                      {t(
-                        'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                        'Orca on another computer, no SSH needed.'
-                      )}
-                    </span>
-                  </span>
-                </DropdownMenuItem>
+                {/* Local-only build: Orca server pairing is disabled; SSH/WSL hosts stay. */}
                 {!wslHostsAcceptNewWork && wslHostsPausedNote ? (
                   <p className="px-2.5 py-1.5 text-2xs text-muted-foreground">
                     {wslHostsPausedNote}

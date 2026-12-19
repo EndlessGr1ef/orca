@@ -3429,7 +3429,6 @@
       "browserComputerUse": "Browser & computer use",
       "skillsMcp": "Skills & MCP",
       "remoteHosts": "Remote hosts",
-      "mobile": "Mobile",
       "integrations": "Integrations",
       "sharing": "Sharing",
       "workspacesInput": "Workspaces & input",
@@ -3462,7 +3461,6 @@
     "showStatusBar": "Show Status Bar",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
-    "showMobileButton": "Show Orca Mobile Button",
     "showTitlebarAppName": "Show Titlebar App Name",
     "view": "View",
     "reload": "Reload",
@@ -4826,12 +4824,9 @@
         "3618579df6": "Privacy & Telemetry",
         "65ec7d1968": "macOS privacy access for terminal-launched developer tools.",
         "d91ae31fbd": "macOS Permissions",
-        "95a1886d94": "Control terminals and agents from your phone.",
-        "1cd25673df": "Mobile",
         "31e57d1c70": "Use existing machines over SSH for files, terminals, Git, and workspaces.",
         "94a5afe910": "SSH Hosts",
         "40d80bad8a": "Beta",
-        "de0c2907a1": "Remote Orca Servers",
         "b351014180": "Orca stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
         "d72a58b5b9": "Stats & Usage",
         "dcd0d9b74f": "Keyboard shortcuts for common actions.",
@@ -10121,7 +10116,8 @@
           "sshImportSynced_one": "Added {{count}} host to Orca.",
           "sshImportSynced_other": "Added {{count}} hosts to Orca.",
           "sshConfigPickerInvalidResponse": "Invalid SSH config host response",
-          "sshImportSynced": "Added {{value0}} host{{value1}} to Orca."
+          "sshImportSynced": "Added {{value0}} host{{value1}} to Orca.",
+          "localOnlyDisabled": "Adding a remote Orca server is unavailable in this local-only build."
         },
         "ForgetSshWorkspaceDialog": {
           "cancel": "Cancel",
@@ -10712,7 +10708,6 @@
         "AppearancePane": {
           "b707773a0d": "Close the window to keep Orca running in the tray. On Linux without a detected tray, Orca minimizes.",
           "0cd9b8228f": "Appears in the Dock and window switcher.",
-          "61d842eca0": "Orca Mobile stays in Toolbox when hidden from the sidebar.",
           "dc29f3cc0d": "Sidebar",
           "ef89200c1f": "when not in a terminal pane.",
           "fd89b5487c": "Light",
@@ -10747,7 +10742,6 @@
           "3a5d06686d": "Status bar",
           "7be0027489": "Show Automations button",
           "8063dd3b6b": "App name in title bar",
-          "d2b4ddbea0": "Show Orca Mobile button",
           "657a7230a2": "Interface font",
           "95a5581f66": "Minimize to tray on close",
           "e90c5d745a": "Window & sidebar"
@@ -11415,7 +11409,6 @@
           "2e3dd0bc29": "Device revoked",
           "711231348f": "Failed to copy pairing code",
           "e3c427e020": "Failed to generate QR code",
-          "d714614dbf": "Failed to refresh network interfaces",
           "ff865419dc": "After 30 minutes",
           "d4ba07d914": "After 5 minutes",
           "c474aa09d8": "After 1 minute",
@@ -11424,7 +11417,6 @@
           "1b1b70279a": "No devices paired yet.",
           "1592afcc7a": "No devices paired yet. Scan the QR code with the Orca mobile app.",
           "pairingQrError": "This pairing code couldn’t be rendered as a QR code. Copy it into Orca Mobile instead.",
-          "pairingCodeReady": "Pairing code ready",
           "copyPairingCode": "Copy pairing code",
           "diagnosticsCopied": "Diagnostics copied",
           "diagnosticsCopyFailed": "Failed to copy diagnostics",
@@ -11432,7 +11424,8 @@
           "codeRefreshesAutomatically": "Code refreshes automatically. A copied code works for up to 10 minutes.",
           "legacyEncryption": "Uses older encryption. Update the Orca app on this device.",
           "olderPairingMethod": "Uses an older pairing method. Update the Orca app on this phone.",
-          "5f539ff331": "Paired devices"
+          "5f539ff331": "Paired devices",
+          "localOnlyDisabled": "Orca Mobile pairing is unavailable in this local-only build."
         },
         "MobileSettingsPane": {
           "b5a2ed83ff": "App Store",
@@ -11443,7 +11436,8 @@
           "174f4a3c6d": "Control terminals and agents from your phone.",
           "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
           "d4f2b65f30": "Show the Orca Mobile shortcut in the sidebar.",
-          "49089c92b3": "Show Orca Mobile button"
+          "49089c92b3": "Show Orca Mobile button",
+          "localOnlyDisabled": "Orca Mobile pairing is unavailable in this local-only build."
         },
         "NotificationsPane": {
           "2772d2f257": "Skip notifications when the triggering worktree is already visible.",
@@ -11574,12 +11568,10 @@
           "a2b3505c77": "Review file created"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "environment variable. Unset it and restart to re-enable.",
-          "79a0f3c16c": "Telemetry is disabled by the",
-          "e3970bbbf5": "Telemetry is disabled because a CI environment variable is set. Unset it and restart.",
           "fe904ac984": "Share anonymous usage data",
           "77410e0566": "Privacy policy",
-          "8bfdd23a88": "Send anonymous feature usage and error counts to help improve Orca."
+          "8bfdd23a88": "Send anonymous feature usage and error counts to help improve Orca.",
+          "localOnlyDisabled": "Telemetry is permanently off in this local-only build. Nothing is sent to Orca."
         },
         "QuickCommandsList": {
           "noSearchMatches": "No commands match this search."
@@ -11955,10 +11947,7 @@
           "c1b43dc4e2": "Anonymous usage data and telemetry controls.",
           "9b83cc62c2": "macOS privacy access for terminal-launched developer tools.",
           "65660d4548": "macOS Permissions",
-          "c6c01ac209": "Control terminals and agents from your phone.",
-          "c40dadaac8": "Mobile",
           "c2ee313198": "Use existing machines over SSH for files, terminals, Git, and workspaces.",
-          "7686cb5c36": "Connect to a saved Orca server.",
           "8acf3f22e0": "Orca stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
           "a737a4bb22": "Keyboard shortcuts for common actions.",
           "23bf7a1ad4": "Shortcuts",
@@ -11996,12 +11985,10 @@
           "linearTitle": "Linear",
           "linearDescription": "How Linear works in Orca, setup checklist, agent skill, and example prompts.",
           "tasksDescription": "Connect providers, install the Linear skill, and choose what appears in Tasks.",
-          "remoteServersDescription": "Work on another machine from here.",
           "noSettingsFoundForQuery": "No settings found for \"{{value0}}\"",
           "045db77e21": "SSH hosts",
           "c0900fa64a": "Task sources",
           "129ae9859c": "Mobile emulator",
-          "022effa46f": "Remote Orca servers",
           "d09b9d8f00": "Git & source control",
           "3eac6fb97f": "Dev tools",
           "4198aae333": "AI provider accounts",
@@ -12781,14 +12768,10 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "app icon",
             "e80c2af428": "Appears in the Dock and window switcher.",
-            "839fb1e3ed": "toolbox",
             "ac79fe4a04": "show",
             "648eeada79": "hide",
             "6cf5f54ce1": "button",
             "5bff6a2ef0": "sidebar",
-            "5e5b8878bf": "phone",
-            "74618577c7": "mobile",
-            "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
             "4c920ab2d1": "schedule",
             "58f4e22fa2": "automation",
             "b186f3cefb": "automations",
@@ -12935,7 +12918,6 @@
             },
             "37e6b58b0e": "UI zoom",
             "931c53cd16": "Claude usage",
-            "1b404ee6ad": "Show Orca Mobile button",
             "183e6b8ef9": "ZCode usage",
             "d408ece868": "Minimize to tray on close",
             "585be839e9": "Gemini usage",
@@ -14602,8 +14584,7 @@
           }
         },
         "ProviderHostScopeControl": {
-          "scope_label": "{{value0}}: {{value1}}",
-          "change_host": "Open Remote Servers"
+          "scope_label": "{{value0}}: {{value1}}"
         },
         "computerUseSummary": {
           "checkingTitle": "Checking Computer Use access.",
@@ -14795,13 +14776,9 @@
           "notificationPlaygroundDescription": "Dev-only triggers for checking toast layout, recovery actions, and long-copy wrapping.",
           "devOnly": "Dev only",
           "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "Dev-only preview of first-party cloud sign-in. Hidden in production; in dev it also appears in the sidebar account switcher once ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID are set.",
-          "orcaCloudStatus": "Status",
-          "orcaCloudSignOut": "Sign out",
-          "orcaCloudConnect": "Connect profile",
-          "orcaCloudRefresh": "Refresh status",
-          "orcaCloudNotConfigured": "Set ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID to preview Orca Cloud sign-in in this dev build.",
-          "deleteAnywayClicked": "Delete Anyway clicked"
+          "deleteAnywayClicked": "Delete Anyway clicked",
+          "orcaCloudLocalOnly": "Orca Cloud sign-in is disabled in this local-only build.",
+          "orcaCloudLocalOnlyBody": "Orca Cloud sign-in is unavailable in this local-only build."
         },
         "EphemeralVmRecipeRow": {
           "useInWorkspace": "Use in workspace",
@@ -15437,7 +15414,6 @@
           "63b8513f1e": "Open manage sessions"
         },
         "artifacts": {
-          "signIn": "Sign in to Orca",
           "title": "Artifacts",
           "description": "Share HTML and Markdown files with your team and manage their public links.",
           "howToTitle": "How to use Artifacts",
@@ -15450,9 +15426,6 @@
           "manageStepDescription": "Open Artifacts from the sidebar to preview or remove links.",
           "showButtonDescription": "Show the Artifacts shortcut in the sidebar.",
           "openArtifactsDescriptionV2": "Preview, copy, and manage links shared through your account.",
-          "signInTitle": "Sign in to share artifacts",
-          "signInDescription": "Use your Orca account to upload artifacts and manage their public links.",
-          "signInAgain": "Sign in again",
           "enableStepTitle": "Enable artifact sharing",
           "enableStepWebDescription": "Open Settings → Artifacts in the Orca desktop app on the host device and enable publishing.",
           "enableStepDescription": "Turn on “Allow publishing public artifact links” above.",
@@ -15470,33 +15443,19 @@
           "keywordMarkdown": "Markdown",
           "keywordUpload": "upload",
           "09f41ce46c": "Show artifacts button",
-          "7b2b114099": "Open artifacts"
+          "7b2b114099": "Open artifacts",
+          "localOnlyDisabledTitle": "Orca Cloud unavailable",
+          "localOnlyDisabled": "Sharing artifacts through Orca Cloud is unavailable in this local-only build."
         },
         "orcaAccount": {
           "connected": "Connected",
-          "reconnectRequired": "Your session expired. Sign in again to use cloud features.",
+          "reconnectRequired": "Orca Cloud is unavailable in this local-only build.",
           "unavailable": "Orca sign-in is unavailable in this build.",
-          "signedOut": "Sign in to use Artifacts, Orca Relay and other cloud features.",
+          "signedOut": "Orca Cloud is unavailable in this local-only build.",
           "checking": "Checking account status…",
           "account": "Orca account",
           "signOut": "Sign out",
-          "signInAgain": "Sign in again",
-          "signIn": "Sign in to Orca",
-          "title": "Orca Account",
-          "description": "Share work instantly and reach your desktop from Orca Mobile wherever you are.",
           "searchDescription": "Sign in or out of the account used by Artifacts and Orca Relay.",
-          "managed": "Your team manages some Orca settings.",
-          "deviceReportNamedViewers": "Owners and admins at {{teams}} can view reports from this device.",
-          "deviceReportViewers": "Team owners and admins can view reports from this device.",
-          "reportingDetails": "Device reporting details",
-          "reportingDisclosure": "The Devices view shows your Orca version, release channel, device name, platform, update status, required plugins Orca couldn’t install, and when the device last reported.",
-          "benefitsTitle": "Included with your account",
-          "artifactsTitle": "Artifact sharing",
-          "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Orca.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Connect Orca Mobile to this desktop across cellular or any Wi-Fi.",
-          "skillsTitle": "Skill sharing",
-          "skillsDescription": "Share skills through an unlisted link and install them on other devices.",
           "keywordAccount": "account",
           "keywordLogin": "login",
           "keywordLogout": "logout",
@@ -15504,7 +15463,7 @@
           "keywordSignOut": "sign out",
           "keywordRelay": "relay",
           "keywordCloud": "cloud",
-          "mdmManaged": "Sign-in is required on this device by your organization."
+          "localOnlyDisabled": "Orca Cloud accounts are unavailable in this local-only build."
         },
         "automations": {
           "showButtonDescription": "Show the Automations shortcut in the sidebar.",
@@ -15564,11 +15523,6 @@
           "manageDescription": "Revoking blocks future access. Skills already installed on another machine remain there.",
           "linkTitle": "Unlisted skill links",
           "linkDescription": "Bundles are unlisted. Anyone with the link has access, so share it only with people you trust.",
-          "signInTitle": "Sign in to share skills",
-          "signInWebDescription": "Publishing and link management are available in the Orca desktop app.",
-          "signInDescription": "Use your Orca account to publish bundles and manage their links. Recipients do not need an account.",
-          "signInAgain": "Sign in again",
-          "signIn": "Sign in to Orca",
           "howToTitle": "How to share skills",
           "howToDescription": "Publish one skill or a bundle such as a collection of 30 skills behind one link.",
           "openSkillsDescription": "Publish a bundle, install from a link, or manage installed and shared skills.",
@@ -15594,7 +15548,9 @@
           "keywordRevoke": "revoke",
           "ca754fefa1": "Share skills",
           "57e360b791": "Manage in skills",
-          "c07ba8ab0b": "Open skills"
+          "c07ba8ab0b": "Open skills",
+          "localOnlyDisabledTitle": "Orca Cloud unavailable",
+          "localOnlyDisabled": "Sharing skills through Orca Cloud is unavailable in this local-only build."
         },
         "bitbucket": {
           "credentials": {
@@ -22273,9 +22229,6 @@
           "deleteFailed": "Could not delete the artifact.",
           "title": "Artifacts",
           "refresh": "Refresh",
-          "shareSignInHeading": "Sign in to share artifacts",
-          "shareSignInCopy": "Use your Orca account to upload artifacts and manage their public links.",
-          "signIn": "Sign in to Orca",
           "empty": "No shared artifacts",
           "emptyCopy": "Open an HTML or Markdown file and select Share as artifact, or ask your agent to share it.",
           "deleteArtifact": "Delete artifact",
@@ -22286,18 +22239,15 @@
           "publishingOffCopy": "Nothing on this device can create a public artifact link yet. Allow publishing in Settings → Artifacts, then share from an open HTML or Markdown file or ask your agent.",
           "openArtifactsSettings": "Artifact settings",
           "retry": "Retry",
-          "reconnectHeading": "Sign in to Orca again",
-          "reconnectCopy": "Sign in again to view and manage the artifacts shared through your account.",
-          "signInAgainAction": "Sign in again",
-          "unconfiguredCopy": "Orca account sign-in is not configured on this machine yet.",
-          "openAccountSettings": "Open account settings",
           "deleteManyDescription_one": "{{count}} artifact will no longer be available at its public link.",
           "deleteManyDescription_other": "{{count}} artifacts will no longer be available at their public links.",
           "deleteNamedFailed": "Could not delete “{{name}}”.",
           "deleteBatchStopped_one": "Could not delete “{{name}}”. {{count}} more was not deleted.",
           "deleteBatchStopped_other": "Could not delete “{{name}}”. {{count}} more were not deleted.",
           "deleted_one": "{{count}} artifact deleted",
-          "deleted_other": "{{count}} artifacts deleted"
+          "deleted_other": "{{count}} artifacts deleted",
+          "localOnlyDisabledHeading": "Shared artifacts need Orca Cloud",
+          "localOnlyDisabledCopy": "Shared artifacts are unavailable in this local-only build."
         },
         "copySuccess": "Artifact link copied",
         "copyFailed": "Could not copy artifact link",
@@ -22327,10 +22277,6 @@
           "a4a49da6af": "Share as artifact",
           "confirmTitle": "Share as artifact",
           "confirmDescription": "This publishes the current file at a link anyone with the URL can view.",
-          "accountTitle": "Orca account",
-          "accountDescription": "Sign in to create and manage this link.",
-          "signInAgain": "Sign in again",
-          "signIn": "Sign in",
           "publishingOffTitle": "Artifact sharing is off",
           "publishingOffDescription": "Learn about public links and enable sharing in Settings.",
           "openSettings": "Open Artifacts settings",
@@ -22340,11 +22286,12 @@
           "publishedDescription": "Anyone with this link can view the shared file.",
           "checkingLink": "Checking for an existing link…",
           "checkFailed": "Could not check for an existing link.",
-          "tryAgain": "Try again"
+          "tryAgain": "Try again",
+          "localOnlyDisabledTitle": "Orca Cloud unavailable",
+          "localOnlyDisabled": "Sharing artifacts is unavailable in this local-only build."
         },
         "artifact-publish-flow": {
           "9a078a0c65": "Artifact sharing is unavailable",
-          "bba20daa6d": "Sign in to Orca and try again.",
           "54b1805328": "Could not share artifact",
           "430019efd0": "Artifact shared",
           "2fc727c831": "Artifact updated",
@@ -22353,7 +22300,8 @@
           "e2ed5acd8c": "Orca couldn't read this file. Check that it still exists and you can open it, then try again.",
           "visualUnreadable": "Couldn't read this visual to share it.",
           "6d475e9b25": "Only local HTML and Markdown files can be shared as artifacts.",
-          "29a406be09": "Artifacts must contain text."
+          "29a406be09": "Artifacts must contain text.",
+          "localOnlyDisabled": "Sharing artifacts is unavailable in this local-only build."
         },
         "ArtifactPublishedLinkPanel": {
           "copyLink": "Copy link",
@@ -22555,12 +22503,8 @@
         "19af906d12": "Save filter"
       },
       "OrcaSignInProgress": {
-        "waiting": "Waiting for sign-in in your browser",
-        "copyLink": "Copy sign-in link",
-        "copied": "Sign-in link copied",
-        "copyFailed": "Could not copy the link.",
         "signingIn": "Signing in…",
-        "cancel": "Cancel"
+        "localOnlyDisabled": "Orca Cloud sign-in is unavailable in this local-only build."
       },
       "plainSshTerminal": {
         "open": "Plain SSH terminal",
@@ -26137,7 +26081,6 @@
         "localOnlyNotice": "Compatibility settings apply to this computer only. {{host}} keeps its own settings."
       },
       "mobile": {
-        "remoteHostDescription": "Control terminals and agents on {{host}} from your phone.",
         "remote": {
           "title": "Pair a phone to {{host}}",
           "overview": "Your phone connects directly to {{host}}.",
@@ -26495,7 +26438,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "The Orca account {{host}} runs as, for its bots’ Slack, GitHub, Linear and webhooks.",
           "unread": "Can’t read {{host}}’s Orca account. Update or reconnect {{host}}.",
           "signInThere": "Run `orca auth login` on {{host}} to sign it in.",
           "wslConnecting": "Connecting to {{host}}…",
@@ -31230,11 +31172,11 @@
         "unknownBot": "Orca Cloud has not seen this bot yet. Try again in a minute.",
         "wrongWorkspace": "This bot’s Slack app is in another workspace. Remove it from Slack first.",
         "notInstalled": "Add this bot to Slack first.",
-        "signedOut": "Sign in to Orca Cloud to connect Slack.",
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
         "handOffExpired": "That hand-off expired or was already used. Try again.",
         "tripExpired": "Slack didn’t finish. A newer sign-in may have replaced it. Start again.",
-        "wrongAccount": "This sign-in was started from another Orca account. Sign in with Slack again from this one."
+        "wrongAccount": "This sign-in was started from another Orca account. Sign in with Slack again from this one.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so Slack cannot connect."
       },
       "howToAsk": "Mention <code>@{{name}}</code> in a channel, or send it a direct message.",
       "handOff": {
@@ -31560,10 +31502,10 @@
         "notAMember": "Only full members of the Linear workspace can pick people from it.",
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "unavailable": "Linear did not answer. Try again.",
-        "signedOut": "Sign in to Orca Cloud to connect Linear.",
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
         "wrongAccount": "This sign-in was started from another Orca account. Connect Linear again from this one.",
-        "replaced": "Linear didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again."
+        "replaced": "Linear didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so Linear cannot connect."
       },
       "howToAsk": "Mention <code>@Orca {{handle}}</code> on an issue, or add the label <code>bot:{{handle}}</code>.",
       "connect": {
@@ -31663,11 +31605,11 @@
         "off": "GitHub is coming soon.",
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "unavailable": "GitHub did not answer. Try again.",
-        "signedOut": "Sign in to Orca Cloud to connect GitHub.",
         "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
         "wrongAccount": "This sign-in was started from another Orca account. Sign in with GitHub again from this one.",
         "alreadyLinked": "This Orca account is linked to another GitHub user. Unlink it in Settings › Bots › GitHub first.",
-        "replaced": "GitHub didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again."
+        "replaced": "GitHub didn’t finish. A newer Linear or GitHub connect may have replaced it. Start again.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so GitHub cannot connect."
       },
       "howToAsk": "Mention <code>{{mention}} {{handle}} …</code> on an issue or pull request.",
       "allRepositories": "All repositories of {{account}}",
@@ -32006,7 +31948,7 @@
       "errors": {
         "notFound": "This webhook was deleted.",
         "unavailable": "Webhooks aren’t available right now.",
-        "signedOut": "Paused while signed out of Orca."
+        "signedOutLocalOnly": "Unavailable in this local-only build."
       },
       "calls": {
         "refused": "Refused ×{{count}}",
@@ -33276,8 +33218,6 @@
       "warnings": "{{count}} warnings",
       "nothingFound": "Nothing found",
       "whereLine": "{{where}}, line {{line}}",
-      "reconnect": "Sign in to Orca again to share.",
-      "signIn": "Sign in to Orca to share.",
       "receive": {
         "fromLinkMenu": "From a link…",
         "fromLink": "From a link",
@@ -33354,7 +33294,9 @@
         "ownWorkspace": "You get your own chats, terminals and browser tabs on {{owner}}’s computer, using {{owner}}’s accounts.",
         "everyoneSeesChats": "Everyone with access sees all of {{name}}’s chats.",
         "pausesThere": "It pauses while that computer is off."
-      }
+      },
+      "signInLocalOnly": "Orca Cloud is unavailable in this local-only build, so sharing is disabled.",
+      "reconnectLocalOnly": "Orca Cloud is unavailable in this local-only build, so sharing is disabled."
     },
     "apps": {
       "close": "Close",
@@ -33721,7 +33663,8 @@
         "waitingFirstSystemBrowser": "Log in with the Orca account {{host}} should use in your browser. Check the page shows {{code}}.",
         "waitingSystemBrowser": "Approve in your browser. Check the page shows {{code}}.",
         "otherSite": "The server sent a sign-in link for another site, so it wasn’t opened.",
-        "openBrowserFailed": "Couldn’t open your browser. Try again."
+        "openBrowserFailed": "Couldn’t open your browser. Try again.",
+        "localOnlyDisabled": "Orca Cloud sign-in for bot hosts is unavailable in this local-only build."
       },
       "notice": {
         "notReachingHost": "Slack, Linear and GitHub aren’t reaching bots on {{host}}.",
@@ -33807,13 +33750,6 @@
       "automationPaused": "Paused while signed out of Orca",
       "botOff": "Signed out of Orca · Slack, events, sharing off",
       "accessRequests": "Access requests need Orca sign-in.",
-      "signIn": "Sign in",
-      "slack": "Slack connects through Orca Cloud. Sign in to Orca to continue.",
-      "github": "GitHub connects through Orca Cloud. Sign in to Orca to continue.",
-      "linear": "Linear connects through Orca Cloud. Sign in to Orca to continue.",
-      "cancel": "Cancel",
-      "paused": "Paused while signed out",
-      "needsSignIn": "Needs sign-in",
       "toldBot": "I’m signed in to Orca Cloud now.",
       "signedIn": "Signed in to Orca",
       "continue": "Continue",
@@ -33822,7 +33758,13 @@
       "webhooksHostChat": "Webhooks need {{host}} signed in to Orca Cloud. I’ll make it once it is.",
       "eventsHostChat": "{{source}} events need {{host}} signed in to Orca Cloud. I’ll save this rule once it is.",
       "webhooksNotReaching": "Orca Cloud isn’t reaching {{name}}, so it can’t make webhooks yet.",
-      "discord": "Discord connects through Orca Cloud. Sign in to Orca to continue."
+      "localOnlyDisabled": "Orca Cloud is unavailable in this local-only build.",
+      "slackLocalOnly": "Slack connects through Orca Cloud, which is unavailable in this local-only build.",
+      "githubLocalOnly": "GitHub connects through Orca Cloud, which is unavailable in this local-only build.",
+      "linearLocalOnly": "Linear connects through Orca Cloud, which is unavailable in this local-only build.",
+      "discordLocalOnly": "Discord connects through Orca Cloud, which is unavailable in this local-only build.",
+      "localOnlyPaused": "Unavailable in this local-only build",
+      "unavailable": "Unavailable"
     },
     "tabs": {
       "homeDetail": "Home: the bot's main chat. Its memory, automations and requests from others land here.",
@@ -34520,8 +34462,8 @@
         "wrongAccount": "This sign-in was started from another Orca account. Link Discord again from this one.",
         "rateLimited": "Too many tries. Wait a minute, then try again.",
         "unavailable": "Discord did not answer. Try again.",
-        "signedOut": "Sign in to Orca Cloud to connect Discord.",
-        "unreachable": "Orca Cloud could not be reached. Check your connection and try again."
+        "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
+        "signedOutLocalOnly": "Orca Cloud is unavailable in this local-only build, so Discord cannot connect."
       },
       "howToAsk": "Mention <code>@Orca</code> in a channel to start a thread, or <code>@Orca {{handle}}</code> to pick this one directly. Follow up inside the thread to continue.",
       "setup": {
@@ -34635,7 +34577,6 @@
         "webhookError": "Couldn't disconnect the existing webhook. Check your connection and try again.",
         "privacyHint": "For groups, turn off Group Privacy in <code>@BotFather</code> (<code>/setprivacy</code>) or make {{name}} a group admin.",
         "done": "Done",
-        "signedOutError": "Sign in to Orca Cloud to connect Telegram.",
         "useToken": "Use a BotFather token instead",
         "tokenLead": "Create a bot in {{link}} and paste its token.",
         "tokenLabel": "Bot token",
@@ -34646,7 +34587,8 @@
         "connect": "Connect",
         "claimLead": "Send this to {{bot}} in Telegram to finish:",
         "openBot": "Open {{bot}}",
-        "claimWaiting": "Waiting for your message…"
+        "claimWaiting": "Waiting for your message…",
+        "signedOutErrorLocalOnly": "Orca Cloud is unavailable in this local-only build, so Telegram cannot connect."
       },
       "serviceName": "Telegram",
       "card": {
@@ -35433,7 +35375,6 @@
     "customize": "Customize",
     "pageRegion": "Page",
     "account": "Account",
-    "signIn": "Sign in",
     "activity": "Activity",
     "activityNew": "New activity",
     "autoHide": "Auto-hide rail",

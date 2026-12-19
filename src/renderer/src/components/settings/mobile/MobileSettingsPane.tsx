@@ -19,10 +19,36 @@ import { MobileRelayBetaNotice } from '../../mobile/pairing/MobileRelayBetaNotic
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { appStoreActions } from '@/store/actions'
 
+const LOCAL_ONLY_DISABLE_MOBILE_SETTINGS = true
+
 const ORCA_IOS_APP_STORE_URL = 'https://apps.apple.com/app/orca-ide/id6766130217'
 const ORCA_ANDROID_APK_URL = 'https://orca.dev/download/android'
 
 export function MobileSettingsPane({
+  hostScope = LOCAL_SETTINGS_HOST_SCOPE
+}: {
+  hostScope?: SettingsHostScope
+}): React.JSX.Element {
+  const t = useTranslate()
+  // Local-only build: mobile pairing controls are removed; keep a plain unavailable notice.
+  if (LOCAL_ONLY_DISABLE_MOBILE_SETTINGS) {
+    return (
+      <div className="space-y-10">
+        <SettingsGroup>
+          <p className="py-3 text-sm text-muted-foreground">
+            {t(
+              'auto.components.settings.MobileSettingsPane.localOnlyDisabled',
+              'Orca Mobile pairing is unavailable in this local-only build.'
+            )}
+          </p>
+        </SettingsGroup>
+      </div>
+    )
+  }
+  return <LegacyMobileSettingsPane hostScope={hostScope} />
+}
+
+function LegacyMobileSettingsPane({
   hostScope = LOCAL_SETTINGS_HOST_SCOPE
 }: {
   hostScope?: SettingsHostScope

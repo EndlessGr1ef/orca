@@ -12,10 +12,12 @@ vi.mock('../../../../shared/remote-runtime/host-store/runtime-environment-store'
 
 import { readSettingsWithRuntimeEnvironmentPreference } from './runtime-environment-preference'
 
-function settingsStore(): Pick<Store, 'getSettings' | 'updateSettings'> {
+function settingsStore(
+  activeRuntimeEnvironmentId: string | null = 'server-a'
+): Pick<Store, 'getSettings' | 'updateSettings'> {
   let settings: GlobalSettings = {
     ...getDefaultSettings('/home'),
-    activeRuntimeEnvironmentId: 'server-a',
+    activeRuntimeEnvironmentId,
     showMobileButton: false
   }
   return {
@@ -44,5 +46,43 @@ describe('reading the settings under a registry lookup that fails', () => {
     failLookup(new Error('registry unavailable'))
 
     await expect(read).resolves.toMatchObject({ showMobileButton: true })
+  })
+})
+
+describe('local-only preference reconciliation', () => {
+  /** A saved remote Orca server id must not survive as the active preference; WSL host ids must. */
+  it('clears a preference pointing at a hidden remote Orca server', async () => {
+    listEnvironments.mockResolvedValue([
+      {
+        id: 'server-a',
+        name: 'Remote Orca',
+        endpoints: [],
+        source: 'manual'
+      }
+    ])
+    const store = settingsStore('server-a')
+
+    const read = await readSettingsWithRuntimeEnvironmentPreference(store, '/user-data')
+
+    expect(read.activeRuntimeEnvironmentId).toBeNull()
+    expect(store.getSettings().activeRuntimeEnvironmentId).toBeNull()
+  })
+
+  it('keeps a preference pointing at a WSL host environment', async () => {
+    listEnvironments.mockResolvedValue([
+      {
+        id: 'server-a',
+        name: 'WSL distro',
+        endpoints: [],
+        source: 'manual',
+        orcadDeployment: { kind: 'wsl' }
+      }
+    ])
+    const store = settingsStore('server-a')
+
+    const read = await readSettingsWithRuntimeEnvironmentPreference(store, '/user-data')
+
+    expect(read.activeRuntimeEnvironmentId).toBe('server-a')
+    expect(store.getSettings().activeRuntimeEnvironmentId).toBe('server-a')
   })
 })
