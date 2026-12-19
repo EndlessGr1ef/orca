@@ -1,7 +1,6 @@
 import React from 'react'
-import { Loader2, LogIn, LogOut, Settings } from 'lucide-react'
+import { LogOut, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -43,17 +42,7 @@ export function AppRailAccountMenuContent({
   viewAtOpenRef
 }: AppRailAccountMenuContentProps): React.JSX.Element {
   const t = useTranslate()
-  const canSignIn = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.configured === true
-  )
-  const reconnect = useAppStoreKey(
-    'orcaProfileAuthStatus',
-    (orcaProfileAuthStatus) => orcaProfileAuthStatus?.state === 'reconnect-required'
-  )
-  const signingIn = useAppStoreKey('orcaProfileSignInProgress', (orcaProfileSignInProgress) =>
-    Boolean(orcaProfileSignInProgress)
-  )
+  // Local-only build: no Sign in / Sign in again entry is offered in the rail menu.
   const settingsShortcut = useOptionalShortcutLabel('app.settings')
   const refocusTrigger = useAppRailTriggerFocus(triggerRef)
 
@@ -95,24 +84,8 @@ export function AppRailAccountMenuContent({
             ) : null}
           </div>
         </div>
-      ) : canSignIn ? (
-        <DropdownMenuItem
-          disabled={signingIn}
-          onSelect={() => void useAppStore.getState().connectCurrentOrcaProfile()}
-        >
-          {signingIn ? (
-            <Loader2 className="size-3.5 animate-spin" />
-          ) : (
-            <LogIn className="size-3.5" />
-          )}
-          {signingIn
-            ? t('auto.components.OrcaSignInProgress.signingIn', 'Signing in…')
-            : reconnect
-              ? t('auto.components.settings.orcaAccount.signInAgain', 'Sign in again')
-              : t('appRail.signIn', 'Sign in')}
-        </DropdownMenuItem>
       ) : null}
-      {account || canSignIn ? <DropdownMenuSeparator /> : null}
+      {account ? <DropdownMenuSeparator /> : null}
       {milestones ? <MilestonesMenuItem milestones={milestones} progress="badge" /> : null}
       <DropdownMenuItem
         onSelect={onOpenSettings}

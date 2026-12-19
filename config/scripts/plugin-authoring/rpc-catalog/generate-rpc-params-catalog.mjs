@@ -79,7 +79,7 @@ function loadRegistryAndSchemas(modules) {
     writeFileSync(
       entry,
       [
-        `export { ALL_RPC_METHODS } from ${importOf(REGISTRY_ENTRY)}`,
+        `export { ALL_RPC_METHODS, RAW_RPC_METHODS } from ${importOf(REGISTRY_ENTRY)}`,
         'export const SCHEMA_MODULES = {',
         ...modules.map(
           (file) => `  ${JSON.stringify(repoPath(file))}: require(${importOf(file)}),`
@@ -100,7 +100,8 @@ function loadRegistryAndSchemas(modules) {
       define: { ORCA_SIDEBAR_INPUTS: '"main"' }
     })
     const loaded = createRequire(import.meta.url)(outfile)
-    return { methods: loaded.ALL_RPC_METHODS, schemaModules: loaded.SCHEMA_MODULES }
+    // Local-only builds filter runtime methods; the catalog still documents every wire method.
+    return { methods: loaded.RAW_RPC_METHODS, schemaModules: loaded.SCHEMA_MODULES }
   } finally {
     rmSync(buildDir, { recursive: true, force: true })
   }

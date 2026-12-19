@@ -5,12 +5,7 @@ import {
   migrateMobilePairingDataToCanonicalUserDataPath
 } from '../../persistence/loading-store/user-data-path'
 import { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
-import { resolveServePinnedBindHost } from '../serve-launch/serve-pinned-bind-host'
-import { isOrcadSidecarLaunch } from '../../window/activation/foreground-activation-policy'
 import type { MainWindowOpenOptions } from '../../window/main-window/main-window-contracts'
-import { registerLazyMobileHandlers } from '../../ipc/register-lazy-mobile-handlers'
-import { createRuntimeEnvironmentMobileRelayHosts } from '../../ipc/runtime-environments/mobile-relay/runtime-environment-mobile-relay-hosts'
-import { getDesktopRelayStatus } from '../cloud-startup/main-process-relay-status'
 import { startMainProcessRelayService } from '../cloud-startup/main-process-relay-startup'
 import type { ServeOptions } from '../serve-launch/serve-options'
 import {
@@ -26,8 +21,6 @@ import {
 } from '../cloud-startup/main-process-connector-startup'
 import { mainProcessState as state } from '../main-process-state'
 import { abortMainProcessQuit } from '../quit/main-process-quit'
-import { mainWindowWebContents } from '../../window/app-window-registry'
-import { sendToAllFullWindows, sendToMainWindow } from '../../window/app-window-routing'
 import { appWindowList } from '../../window/window-list/app-window-list-coordinator'
 import { installDesktopWindowOwnershipAdapter } from '../../window/ownership/desktop-window-ownership-adapter'
 import { logStartupMilestone } from '../diagnostics/startup-diagnostics'
@@ -40,6 +33,9 @@ export type MainProcessRuntimeLaunchOptions = {
   openMainWindow: (options?: MainWindowOpenOptions) => BrowserWindow | Promise<BrowserWindow>
   handleMacAppActivation: () => void
 }
+
+// Local-only build: no mobile relay, connector cloud or push gateway is installed.
+const LOCAL_ONLY_DISABLE_CLOUD_SERVICES = true
 
 /** Construct the runtime RPC server with serve-specific bind and port exposure settings. */
 function installRuntimeRpc(
@@ -57,18 +53,17 @@ function installRuntimeRpc(
   }
   // STA-1511: separate dev port from packaged Orca so pairing/repro URLs do not fall back unpredictably.
   const devWsPort = !app.isPackaged && !isE2E ? 6769 : undefined
-  const pinnedBindHost = resolveServePinnedBindHost({
-    orcadSidecar: isOrcadSidecarLaunch(),
-    serveOptions
-  })
+  // Local-only build: no RPC listener is exposed to the network, so pinning a public bind host is disabled.
+  const pinnedBindHost: string | undefined = undefined
   const installRemoteHooks = state.core.installRemoteManagedAgentHooks
   const runtimeRpc = new OrcaRuntimeRpcServer({
     runtime,
     // Pairing must use pre-setName canonical userData or restarts can lose devices.
     userDataPath: getCanonicalUserDataPath(),
-    enableWebSocket: true,
-    // STA-2370: desktop stays loopback until pairing; serve explicitly opts into remote access and E2E needs harness-wide bind.
-    exposeNetworkByDefault: Boolean(serveOptions) || isE2E,
+    // Local-only build: no WebSocket listener, so no phone or remote runtime can pair.
+    enableWebSocket: false,
+    // Local-only build: never expose the runtime listener to the network, even in serve or E2E.
+    exposeNetworkByDefault: false,
     onRemoteRuntimeClientReady: installRemoteHooks && {
       notify: installRemoteHooks,
       // A default serve link is also used by local browsers. A configured address can front a tunnel.
@@ -98,56 +93,6 @@ function installRuntimeRpc(
   })
   state.core.runtimeRpc = runtimeRpc
   runtime.setAgentSenderPeerKey(() => runtimeRpc.getE2EEPublicKey())
-  runtimeRpc.setMobileDesktopRelayHosts(
-    createRuntimeEnvironmentMobileRelayHosts(() => state.nativeSettings ?? state.store)
-  )
-  registerLazyMobileHandlers(runtimeRpc, {
-    getRelayStatus: getDesktopRelayStatus,
-    consumePendingUnpairedDeviceAuthFailure: (webContentsId) => {
-      if (
-        mainWindowWebContents()?.id !== webContentsId ||
-        !state.core.pendingUnpairedDeviceAuthFailure
-      ) {
-        return false
-      }
-      state.core.pendingUnpairedDeviceAuthFailure = false
-      return true
-    },
-    consumePendingPairingNotifications: (webContentsId) => {
-      if (
-        mainWindowWebContents()?.id !== webContentsId ||
-        state.core.pendingDesktopPairingNotifications.length === 0
-      ) {
-        return []
-      }
-      return state.core.pendingDesktopPairingNotifications.splice(0)
-    }
-  })
-  // Pairing and revocation complete in main with no renderer call, so push them to open lists.
-  runtimeRpc.setOnPairedDevicesChanged(() => {
-    sendToAllFullWindows('mobile:devicesChanged')
-  })
-  // Surface CLI-minted pairing offers and first-time device connections on desktop.
-  if (!serveOptions) {
-    runtimeRpc.setOnDesktopPairingNotification((notification) => {
-      const queue = state.core.pendingDesktopPairingNotifications
-      const existingIndex = queue.findIndex((item) => item.deviceId === notification.deviceId)
-      if (existingIndex !== -1) {
-        queue.splice(existingIndex, 1)
-      }
-      queue.push(notification)
-      if (queue.length > 8) {
-        queue.splice(0, queue.length - 8)
-      }
-      sendToMainWindow('mobile:pairingNotification')
-    })
-  }
-  // Repeated direct-auth failures need a re-pairing explanation rather than silent nonconnection.
-  runtimeRpc.setOnUnpairedDeviceAuthFailure(() => {
-    // Retain the one-shot across the runtime-start/renderer-mount race.
-    state.core.pendingUnpairedDeviceAuthFailure = true
-    sendToMainWindow('mobile:unpairedDeviceAuthFailure')
-  })
   return runtimeRpc
 }
 
@@ -198,13 +143,17 @@ async function launchDesktopMode(
       showRuntimeRpcStartupFailureDialog(win, runtimeRpcStartResult.error)
     })
   }
-  // Register before proxy await so concurrent token mints wait rather than fail provider_missing; installer requests are already guarded.
-  startMainProcessRelayService(runtimeRpc)
-  connectMainProcessConnectorCloud()
+  if (!LOCAL_ONLY_DISABLE_CLOUD_SERVICES) {
+    // Register before proxy await so concurrent token mints wait rather than fail provider_missing; installer requests are already guarded.
+    startMainProcessRelayService(runtimeRpc)
+    connectMainProcessConnectorCloud()
+  }
   // Create the window before awaiting proxy readiness; the request guard already fences fetches.
   await state.initialProxyApplicationReady
-  // Apply persisted proxy before the push gateway's first request.
-  startDesktopPushService(runtimeRpc)
+  if (!LOCAL_ONLY_DISABLE_CLOUD_SERVICES) {
+    // Apply persisted proxy before the push gateway's first request.
+    startDesktopPushService(runtimeRpc)
+  }
   // Request macOS notification permission after reveal or the maximized window can hide it.
   win.once('show', () => {
     // Await i18n so the one-time prompt is not stuck in the English fallback.
@@ -243,9 +192,13 @@ export async function initializeMainProcessRuntimeLaunch(
     }
   }
   state.serveOptions = serveOptions
-  installCloudSessionShutdownFlush()
+  if (!LOCAL_ONLY_DISABLE_CLOUD_SERVICES) {
+    installCloudSessionShutdownFlush()
+  }
   const runtimeRpc = installRuntimeRpc(runtime, serveOptions)
-  installMainProcessConnectorCloud(serveOptions !== null)
+  if (!LOCAL_ONLY_DISABLE_CLOUD_SERVICES) {
+    installMainProcessConnectorCloud(serveOptions !== null)
+  }
   const shellPathReady = shellPathHydration ? shellPathHydration.whenReady() : Promise.resolve()
   // Publish the same shell-PATH generation to renderer Git and terminal startup barriers.
   state.shellPathReady = shellPathReady

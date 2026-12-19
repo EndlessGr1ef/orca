@@ -57,7 +57,6 @@
       "browserComputerUse": "브라우저 및 컴퓨터 제어",
       "skillsMcp": "스킬 및 MCP",
       "remoteHosts": "원격 호스트",
-      "mobile": "모바일",
       "integrations": "연동",
       "sharing": "공유",
       "workspacesInput": "워크스페이스 및 입력",
@@ -3735,12 +3734,9 @@
         "3618579df6": "개인정보 및 텔레메트리",
         "65ec7d1968": "터미널에서 실행되는 개발자 도구에 대한 macOS 개인 정보 보호 액세스입니다.",
         "d91ae31fbd": "macOS 권한",
-        "95a1886d94": "휴대폰에서 터미널과 에이전트를 제어하세요.",
-        "1cd25673df": "모바일",
         "31e57d1c70": "SSH를 통해 기존 머신의 파일, 터미널, Git, 워크스페이스를 사용합니다.",
         "94a5afe910": "SSH 호스트",
         "40d80bad8a": "베타",
-        "de0c2907a1": "원격 Orca 서버",
         "b351014180": "Orca 통계와 Claude, Codex, OpenCode, Muse 토큰 분석 및 Grok 구독 사용량.",
         "d72a58b5b9": "통계 및 사용량",
         "dcd0d9b74f": "일반 작업에 대한 키보드 단축키입니다.",
@@ -10251,7 +10247,6 @@
           "2e3dd0bc29": "기기의 연결 권한을 해제했습니다.",
           "711231348f": "페어링 코드를 복사하지 못했습니다.",
           "e3c427e020": "QR 코드를 생성하지 못했습니다.",
-          "d714614dbf": "네트워크 인터페이스를 새로고침하지 못했습니다.",
           "ff865419dc": "30분 후",
           "d4ba07d914": "5분 후",
           "c474aa09d8": "1분 후",
@@ -10260,7 +10255,6 @@
           "1b1b70279a": "아직 페어링된 기기가 없습니다.",
           "1592afcc7a": "아직 페어링된 기기가 없습니다. Orca 모바일 앱으로 QR 코드를 스캔하세요.",
           "pairingQrError": "이 페어링 코드를 QR 코드로 표시할 수 없습니다. 대신 Orca Mobile에 복사하세요.",
-          "pairingCodeReady": "페어링 코드 준비됨",
           "copyPairingCode": "페어링 코드 복사",
           "diagnosticsCopied": "진단이 복사되었습니다.",
           "diagnosticsCopyFailed": "진단을 복사하지 못했습니다.",
@@ -10410,9 +10404,6 @@
           "a2b3505c77": "검토 파일을 만들었습니다"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "환경 변수 때문에 비활성화되어 있습니다. 다시 활성화하려면 변수 설정을 해제하고 다시 시작하세요.",
-          "79a0f3c16c": "텔레메트리가",
-          "e3970bbbf5": "CI 환경 변수가 설정되었기 때문에 텔레메트리가 비활성화되었습니다. 설정을 해제하고 다시 시작하세요.",
           "fe904ac984": "익명의 사용 데이터 공유",
           "77410e0566": "개인 정보 보호 정책",
           "8bfdd23a88": "Orca 개선을 위해 익명으로 기능 사용량과 오류 횟수를 전송합니다."
@@ -10785,10 +10776,7 @@
           "c1b43dc4e2": "익명의 사용 데이터 및 텔레메트리 제어.",
           "9b83cc62c2": "터미널에서 실행되는 개발자 도구의 macOS 개인정보 보호 접근 권한입니다.",
           "65660d4548": "macOS 권한",
-          "c6c01ac209": "휴대폰에서 터미널과 에이전트를 제어하세요.",
-          "c40dadaac8": "모바일",
           "c2ee313198": "SSH를 통해 기존 머신의 파일, 터미널, Git, 워크스페이스를 사용합니다.",
-          "7686cb5c36": "이 브라우저를 저장된 Orca 서버에 연결하세요.",
           "8acf3f22e0": "Orca 통계와 Claude, Codex, OpenCode, Muse 토큰 분석 및 Grok 구독 사용량.",
           "a737a4bb22": "일반 작업에 대한 키보드 단축키입니다.",
           "23bf7a1ad4": "단축키",
@@ -10826,12 +10814,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Orca에서 Linear가 작동하는 방식, 설정 체크리스트, 에이전트 스킬, 프롬프트 예시입니다.",
           "tasksDescription": "공급자를 연결하고 Linear 스킬을 설치한 다음 작업에 표시할 항목을 선택하세요.",
-          "remoteServersDescription": "다른 컴퓨터에서 Orca를 실행하고 여기에서 작업하세요.",
           "noSettingsFoundForQuery": "\"{{value0}}\"에 대한 설정을 찾을 수 없습니다.",
           "045db77e21": "SSH 호스트",
           "c0900fa64a": "작업 소스",
           "129ae9859c": "모바일 에뮬레이터",
-          "022effa46f": "원격 Orca 서버",
           "d09b9d8f00": "Git 및 소스 제어",
           "3eac6fb97f": "개발자 도구",
           "4198aae333": "AI 공급자 계정",
@@ -14367,8 +14353,6 @@
           "signOut": "로그아웃",
           "signInAgain": "다시 로그인",
           "signIn": "Orca 로그인",
-          "title": "Orca 계정",
-          "description": "작업을 즉시 공유하고 어디서나 Orca Mobile로 데스크톱에 연결하세요.",
           "searchDescription": "아티팩트 및 Orca Relay에서 사용하는 계정에 로그인하거나 로그아웃합니다.",
           "managed": "팀에서 일부 Orca 설정을 관리합니다.",
           "deviceReportNamedViewers": "{{teams}}의 소유자와 관리자가 이 기기의 보고서를 볼 수 있습니다.",
@@ -25369,7 +25353,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}}이(가) 봇의 Slack, GitHub, Linear, 웹훅에 사용하는 Orca 계정입니다.",
           "unread": "{{host}}의 Orca 계정을 읽을 수 없습니다. {{host}}을(를) 업데이트하거나 다시 연결하세요.",
           "signInThere": "{{host}}에서 `orca auth login`을 실행해 로그인하세요.",
           "wslConnecting": "{{host}}에 연결 중…",
@@ -25411,8 +25394,7 @@
           "title": "{{host}}에 휴대폰 페어링",
           "updateRequired": "여기에서 휴대폰을 페어링하려면 {{host}}의 Orca를 업데이트하세요.",
           "useRelay": "Relay 사용"
-        },
-        "remoteHostDescription": "휴대폰에서 {{host}}의 터미널과 에이전트를 제어하세요."
+        }
       },
       "wslHosts": {
         "account": {
@@ -35360,7 +35342,6 @@
     "customize": "사용자 지정",
     "pageRegion": "페이지",
     "account": "계정",
-    "signIn": "로그인",
     "activity": "활동",
     "activityNew": "새 활동",
     "autoHide": "레일 자동 숨기기",

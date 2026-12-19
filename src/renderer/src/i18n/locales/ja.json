@@ -57,7 +57,6 @@
       "browserComputerUse": "ブラウザとコンピュータ操作",
       "skillsMcp": "スキルと MCP",
       "remoteHosts": "リモートホスト",
-      "mobile": "モバイル",
       "integrations": "連携",
       "sharing": "共有",
       "workspacesInput": "ワークスペースと入力",
@@ -3735,12 +3734,9 @@
         "3618579df6": "プライバシーとテレメトリ",
         "65ec7d1968": "ターミナルで起動される開発者ツールの macOS プライバシーアクセス。",
         "d91ae31fbd": "macOS のアクセス許可",
-        "95a1886d94": "スマートフォンからターミナルと Agent を操作します。",
-        "1cd25673df": "モバイル",
         "31e57d1c70": "ファイル、ターミナル、Git、ワークスペースに既存のマシンを SSH 経由で使用します。",
         "94a5afe910": "SSH ホスト",
         "40d80bad8a": "ベータ",
-        "de0c2907a1": "リモート Orca サーバー",
         "b351014180": "Orca の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
         "d72a58b5b9": "統計と使用状況",
         "dcd0d9b74f": "よく使う操作のキーボードショートカット。",
@@ -10290,7 +10286,6 @@
           "2e3dd0bc29": "デバイスが取り消されました",
           "711231348f": "ペアリングコードのコピーに失敗しました",
           "e3c427e020": "QRコードの生成に失敗しました",
-          "d714614dbf": "ネットワークインターフェースの更新に失敗しました",
           "ff865419dc": "30分後",
           "d4ba07d914": "5分後",
           "c474aa09d8": "1分後",
@@ -10299,7 +10294,6 @@
           "1b1b70279a": "まだデバイスがペアリングされていません。",
           "1592afcc7a": "まだデバイスがペアリングされていません。 Orca モバイルアプリで QR コードをスキャンします。",
           "pairingQrError": "このペアリングコードを QR コードとして表示できませんでした。代わりに Orca Mobile にコピーしてください。",
-          "pairingCodeReady": "ペアリングコードの準備完了",
           "copyPairingCode": "ペアリングコードをコピーする",
           "diagnosticsCopied": "診断がコピーされました",
           "diagnosticsCopyFailed": "診断情報のコピーに失敗しました",
@@ -10449,9 +10443,6 @@
           "a2b3505c77": "確認用ファイルを作成しました"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "環境変数。設定を解除し、再起動して再度有効にします。",
-          "79a0f3c16c": "テレメトリは、",
-          "e3970bbbf5": "CI 環境変数が設定されているため、テレメトリは無効になっています。設定を解除して再起動してください。",
           "fe904ac984": "匿名の使用状況データを共有する",
           "77410e0566": "プライバシーポリシー",
           "8bfdd23a88": "Orca の改善のため、匿名の機能使用回数とエラー件数を送信します。"
@@ -10824,10 +10815,7 @@
           "c1b43dc4e2": "匿名の使用状況データとテレメトリ制御。",
           "9b83cc62c2": "ターミナルで起動される開発者ツールの macOS プライバシーアクセス。",
           "65660d4548": "macOS のアクセス許可",
-          "c6c01ac209": "スマートフォンからターミナルと Agent を操作します。",
-          "c40dadaac8": "モバイル",
           "c2ee313198": "ファイル、ターミナル、Git、ワークスペースに既存のマシンを SSH 経由で使用します。",
-          "7686cb5c36": "このブラウザを保存された Orca サーバーに接続します。",
           "8acf3f22e0": "Orca の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
           "a737a4bb22": "よく使う操作のキーボードショートカット。",
           "23bf7a1ad4": "ショートカット",
@@ -10865,12 +10853,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Orca での Linear の仕組み、セットアップチェックリスト、Agent スキル、プロンプト例。",
           "tasksDescription": "プロバイダーを接続し、Linear スキルをインストールして、タスクに表示する項目を選択します。",
-          "remoteServersDescription": "別のマシンで Orca を実行し、ここから作業します。",
           "noSettingsFoundForQuery": "検索条件に一致する設定が見つかりませんでした:「{{value0}}」",
           "045db77e21": "SSH ホスト",
           "c0900fa64a": "タスクソース",
           "129ae9859c": "モバイルエミュレータ",
-          "022effa46f": "リモート Orca サーバー",
           "d09b9d8f00": "Git とソース管理",
           "3eac6fb97f": "開発者ツール",
           "4198aae333": "AI プロバイダーアカウント",
@@ -14457,8 +14443,6 @@
           "signOut": "サインアウト",
           "signInAgain": "再度サインインしてください",
           "signIn": "Orca にサインインする",
-          "title": "Orca アカウント",
-          "description": "作業を即座に共有し、どこにいても Orca Mobile からデスクトップにアクセスできます。",
           "searchDescription": "Artifacts と Orca Relay で使用されるアカウントにサインインまたはサインアウトします。",
           "managed": "一部の Orca 設定はチームによって管理されています。",
           "deviceReportNamedViewers": "{{teams}} のオーナーと管理者は、このデバイスからのレポートを表示できます。",
@@ -25104,7 +25088,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} が Bot の Slack、GitHub、Linear、Webhook に使用する Orca アカウントです。",
           "unread": "{{host}} の Orca アカウントを読み取れません。{{host}} を更新するか、再接続してください。",
           "signInThere": "サインインするには、{{host}} で `orca auth login` を実行してください。",
           "wslConnecting": "{{host}} に接続中…",
@@ -25394,8 +25377,7 @@
           "title": "スマートフォンを {{host}} にペアリング",
           "updateRequired": "ここからスマートフォンをペアリングするには、{{host}} の Orca を更新してください。",
           "useRelay": "Relay を使用"
-        },
-        "remoteHostDescription": "スマートフォンから {{host}} のターミナルと Agent を操作します。"
+        }
       },
       "wslHosts": {
         "account": {
@@ -35333,7 +35315,6 @@
     "customize": "カスタマイズ",
     "pageRegion": "ページ",
     "account": "アカウント",
-    "signIn": "サインイン",
     "activity": "アクティビティ",
     "activityNew": "新しいアクティビティ",
     "autoHide": "レールを自動で隠す",

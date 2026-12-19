@@ -70,6 +70,20 @@ export type AccountBoundLinks = {
 }
 
 /** One Orca account per host; Electron-free so desktop and orcad share it. */
+// Local-only build: no Orca account connect, sign-in, sign-out, org select, console or deletion call can leave the machine.
+const LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE = true
+
+// Local-only build: a refusal must not read persisted profile state (it can write the index).
+function localOnlyRefusalAuthStatus(): OrcaProfileAuthStatus {
+  return {
+    activeProfileId: '',
+    configured: false,
+    state: 'local',
+    persistence: 'none',
+    setupMessage: 'Orca Cloud sign-in is disabled in this local-only build.'
+  }
+}
+
 export class OrcaAccountService {
   private readonly openBrowser: (url: string) => Promise<void>
   private readonly userDataPath: () => string
@@ -113,6 +127,13 @@ export class OrcaAccountService {
   }
 
   async connect(): Promise<ConnectCurrentOrcaProfileResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return {
+        status: 'failed' as const,
+        auth: localOnlyRefusalAuthStatus(),
+        error: 'local_only_build'
+      }
+    }
     const result = await connectCurrentOrcaProfile(
       this.userDataPath(),
       this.openBrowser,
@@ -136,6 +157,13 @@ export class OrcaAccountService {
       'signal' | 'requireSealedStorage' | 'expectedLinkEpoch'
     > = {}
   ): Promise<ConnectCurrentOrcaProfileResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return {
+        status: 'failed' as const,
+        auth: localOnlyRefusalAuthStatus(),
+        error: 'local_only_build'
+      }
+    }
     const result = await signInCurrentOrcaProfileWithCode(this.userDataPath(), config, code, {
       ...guards,
       mayCommit: this.mayCommit
@@ -151,6 +179,13 @@ export class OrcaAccountService {
     args: CreateCloudLinkedOrcaProfileArgs,
     initialize?: (profileId: string) => void | Promise<void>
   ): Promise<CreateCloudLinkedOrcaProfileResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return {
+        status: 'failed' as const,
+        auth: localOnlyRefusalAuthStatus(),
+        error: 'local_only_build'
+      }
+    }
     const result = await createCloudLinkedOrcaProfile(this.userDataPath(), args, initialize)
     if (result.status === 'created') {
       this.hooks.onAuthMutation?.()
@@ -159,20 +194,36 @@ export class OrcaAccountService {
   }
 
   openConsole(section: OrcaCloudConsoleSection): Promise<OrcaCloudConsoleOpenResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return Promise.resolve({ status: 'failed' as const, error: 'local_only_build' })
+    }
     return openOrcaCloudConsole(this.userDataPath(), section, this.openBrowser)
   }
 
   accountDeletionPreview(): Promise<AccountDeletionPreviewResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return Promise.reject(new Error('orca_account_disabled_in_local_only_build'))
+    }
     return previewCurrentOrcaAccountDeletion(this.userDataPath())
   }
 
   accountDeletionStart(email: string, expectedUserId: string): Promise<AccountDeletionStartResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return Promise.reject(new Error('orca_account_disabled_in_local_only_build'))
+    }
     return startCurrentOrcaAccountDeletion(this.userDataPath(), email, expectedUserId)
   }
 
   async refreshAuth(options?: {
     notifyUnchanged?: boolean
   }): Promise<RefreshCurrentOrcaProfileAuthResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return {
+        status: 'failed' as const,
+        auth: localOnlyRefusalAuthStatus(),
+        error: 'local_only_build'
+      }
+    }
     const previous = options?.notifyUnchanged === false ? this.getAuthStatus() : undefined
     const result = await refreshCurrentOrcaProfileAuth(this.userDataPath())
     const statusChanged =
@@ -188,6 +239,13 @@ export class OrcaAccountService {
   }
 
   async selectOrg(orgId: string): Promise<SelectOrcaProfileOrgResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return {
+        status: 'failed' as const,
+        auth: localOnlyRefusalAuthStatus(),
+        error: 'local_only_build'
+      }
+    }
     const result = await selectCurrentOrcaProfileOrg(this.userDataPath(), orgId)
     if (result.status === 'selected') {
       this.hooks.onAuthMutation?.()
@@ -204,6 +262,14 @@ export class OrcaAccountService {
   }
 
   async signOut(): Promise<SignOutCurrentOrcaProfileResult> {
+    if (LOCAL_ONLY_DISABLE_ORCA_ACCOUNT_SERVICE) {
+      return {
+        status: 'signed-out' as const,
+        auth: localOnlyRefusalAuthStatus(),
+        activeProfileId: '',
+        profiles: []
+      }
+    }
     for (const listener of this.signOutListeners) {
       listener()
     }

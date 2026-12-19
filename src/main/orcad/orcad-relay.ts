@@ -8,6 +8,8 @@ export type OrcadRelay = Pick<RelayHost, 'accountChanged' | 'signOutStarted'> & 
   start: (rpc: OrcaRuntimeRpcServer) => void
 }
 
+const LOCAL_ONLY_DISABLE_ORCAD_RELAY = true
+
 /**
  * orcad's relay, as its own Orca account and keys, so phones reach it without a direct path.
  * Created before the account so its sign-in and sign-out hooks always find it.
@@ -25,6 +27,10 @@ export function createOrcadRelay(
     // Call after RPC starts and automations register their cleanups: cleanups run newest first, so
     // the fence comes before both.
     start: (rpc) => {
+      // Local-only build: orcad never installs the cloud mobile relay.
+      if (LOCAL_ONLY_DISABLE_ORCAD_RELAY) {
+        return
+      }
       const app = getAppEnvironment()
       const started = install({
         runtimeRpc: rpc,

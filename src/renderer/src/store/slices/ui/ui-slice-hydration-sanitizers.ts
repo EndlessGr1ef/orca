@@ -141,6 +141,10 @@ export function sanitizeHydratedActiveView(
   if (value === 'plugins' && webClient) {
     return 'terminal'
   }
+  // Local-only build: a persisted mobile view is never restored.
+  if (value === 'mobile') {
+    return 'terminal'
+  }
   return value
 }
 

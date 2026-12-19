@@ -1130,7 +1130,6 @@
       "browserComputerUse": "Browser und Computersteuerung",
       "skillsMcp": "Skills und MCP",
       "remoteHosts": "Remote-Hosts",
-      "mobile": "Mobilgeräte",
       "integrations": "Integrationen",
       "sharing": "Freigaben",
       "workspacesInput": "Arbeitsbereiche und Eingabe",
@@ -4808,12 +4807,9 @@
         "3618579df6": "Datenschutz & Telemetrie",
         "65ec7d1968": "macOS-Datenschutzberechtigungen für Entwicklerwerkzeuge, die im Terminal gestartet werden.",
         "d91ae31fbd": "macOS-Berechtigungen",
-        "95a1886d94": "Terminals und Agenten vom Smartphone aus steuern.",
-        "1cd25673df": "Mobil",
         "31e57d1c70": "Vorhandene Computer über SSH für Dateien, Terminals, Git und Arbeitsbereiche nutzen.",
         "94a5afe910": "SSH-Hosts",
         "40d80bad8a": "Beta",
-        "de0c2907a1": "Entfernte Orca-Server",
         "b351014180": "Orca-Statistiken, Token-Analysen für Claude, Codex, OpenCode und Muse sowie Nutzung des Grok-Abonnements.",
         "d72a58b5b9": "Statistiken & Nutzung",
         "dcd0d9b74f": "Tastenkürzel für häufige Aktionen.",
@@ -11390,7 +11386,6 @@
           "2e3dd0bc29": "Gerätezugriff widerrufen",
           "711231348f": "Kopplungscode konnte nicht kopiert werden",
           "e3c427e020": "Erstellen des QR-Codes fehlgeschlagen",
-          "d714614dbf": "Aktualisieren der Netzwerkschnittstellen fehlgeschlagen",
           "ff865419dc": "Nach 30 Minuten",
           "d4ba07d914": "Nach 5 Minuten",
           "c474aa09d8": "Nach 1 Minute",
@@ -11399,7 +11394,6 @@
           "1b1b70279a": "Noch keine Geräte gekoppelt.",
           "1592afcc7a": "Noch keine Geräte gekoppelt. Den QR-Code mit der mobilen Orca-App scannen.",
           "pairingQrError": "Dieser Kopplungscode konnte nicht als QR-Code dargestellt werden. Stattdessen in Orca Mobile kopieren.",
-          "pairingCodeReady": "Kopplungscode bereit",
           "copyPairingCode": "Kopplungscode kopieren",
           "diagnosticsCopied": "Diagnosedaten kopiert",
           "diagnosticsCopyFailed": "Diagnosedaten konnten nicht kopiert werden",
@@ -11549,9 +11543,6 @@
           "a2b3505c77": "Datei zur Prüfung erstellt"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "deaktiviert. Zum erneuten Aktivieren die Variable entfernen und neu starten.",
-          "79a0f3c16c": "Telemetrie ist durch die Umgebungsvariable",
-          "e3970bbbf5": "Telemetrie ist deaktiviert, weil eine CI-Umgebungsvariable gesetzt ist. Die Variable entfernen und neu starten.",
           "fe904ac984": "Anonyme Nutzungsdaten teilen",
           "77410e0566": "Datenschutzerklärung",
           "8bfdd23a88": "Anonyme Zählwerte zur Funktionsnutzung und zu Fehlern senden, um Orca zu verbessern."
@@ -11930,10 +11921,7 @@
           "c1b43dc4e2": "Anonyme Nutzungsdaten und Telemetrieeinstellungen.",
           "9b83cc62c2": "macOS-Datenschutzberechtigungen für Entwicklerwerkzeuge, die im Terminal gestartet werden.",
           "65660d4548": "macOS-Berechtigungen",
-          "c6c01ac209": "Terminals und Agenten vom Smartphone aus steuern.",
-          "c40dadaac8": "Mobil",
           "c2ee313198": "Vorhandene Computer über SSH für Dateien, Terminals, Git und Arbeitsbereiche nutzen.",
-          "7686cb5c36": "Diesen Browser mit einem gespeicherten Orca-Server verbinden.",
           "8acf3f22e0": "Orca-Statistiken, Token-Analysen für Claude, Codex, OpenCode und Muse sowie Nutzung des Grok-Abonnements.",
           "a737a4bb22": "Tastenkürzel für häufige Aktionen.",
           "23bf7a1ad4": "Tastenkürzel",
@@ -11971,12 +11959,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Funktionsweise von Linear in Orca, Einrichtungscheckliste, Agenten-Skill und Beispiel-Prompts.",
           "tasksDescription": "Anbieter verbinden, den Linear-Skill installieren und festlegen, was unter „Aufgaben“ angezeigt wird.",
-          "remoteServersDescription": "Orca auf einem anderen Rechner ausführen und von hier aus damit arbeiten.",
           "noSettingsFoundForQuery": "Keine Einstellungen für „{{value0}}“ gefunden",
           "045db77e21": "SSH-Hosts",
           "c0900fa64a": "Aufgabenquellen",
           "129ae9859c": "Mobilgeräte-Emulator",
-          "022effa46f": "Entfernte Orca-Server",
           "d09b9d8f00": "Git & Quellcodeverwaltung",
           "3eac6fb97f": "Entwicklerwerkzeuge",
           "4198aae333": "Konten bei KI-Anbietern",
@@ -15457,8 +15443,6 @@
           "signOut": "Abmelden",
           "signInAgain": "Erneut anmelden",
           "signIn": "Bei Orca anmelden",
-          "title": "Orca-Konto",
-          "description": "Arbeit sofort teilen und von überall über Orca Mobile auf den Desktop zugreifen.",
           "searchDescription": "Beim Konto für Artefakte und Orca Relay anmelden oder abmelden.",
           "managed": "Das Team verwaltet einige Orca-Einstellungen.",
           "deviceReportNamedViewers": "Inhaber und Administratoren von {{teams}} können Berichte dieses Geräts einsehen.",
@@ -26444,7 +26428,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "Das Orca-Konto, unter dem {{host}} läuft, für Slack, GitHub, Linear und Webhooks seiner Bots.",
           "unread": "Das Orca-Konto von {{host}} kann nicht gelesen werden. Aktualisiere {{host}} oder verbinde dich erneut.",
           "signInThere": "Führe `orca auth login` auf {{host}} aus, um es anzumelden.",
           "wslConnecting": "Verbindung zu {{host}} wird hergestellt…",
@@ -26486,8 +26469,7 @@
           "title": "Smartphone mit {{host}} koppeln",
           "updateRequired": "Orca auf {{host}} aktualisieren, um von hier aus ein Smartphone zu koppeln.",
           "useRelay": "Relay verwenden"
-        },
-        "remoteHostDescription": "Terminals und Agenten auf {{host}} vom Smartphone aus steuern."
+        }
       },
       "wslHosts": {
         "account": {
@@ -35315,7 +35297,6 @@
     "customize": "Anpassen",
     "pageRegion": "Seite",
     "account": "Konto",
-    "signIn": "Anmelden",
     "activity": "Aktivität",
     "activityNew": "Neue Aktivität",
     "autoHide": "Leiste automatisch ausblenden",

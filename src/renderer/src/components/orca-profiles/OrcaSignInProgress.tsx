@@ -8,6 +8,8 @@ import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 
+const LOCAL_ONLY_DISABLE_ORCA_SIGN_IN = true
+
 async function copySignInLink(link: string): Promise<void> {
   try {
     await window.api.ui.writeClipboardText(link)
@@ -20,10 +22,11 @@ async function copySignInLink(link: string): Promise<void> {
   }
 }
 
+// Local-only build: Orca account sign-in is disabled, so this button never starts a browser sign-in flow.
 export function OrcaSignInButton({
   children,
   disabled,
-  onConnected,
+  onConnected: _onConnected,
   ...props
 }: Omit<React.ComponentProps<typeof Button>, 'onClick' | 'type'> & {
   onConnected?: () => void
@@ -40,9 +43,12 @@ export function OrcaSignInButton({
       type="button"
       disabled={disabled || signingIn}
       onClick={() => {
+        if (LOCAL_ONLY_DISABLE_ORCA_SIGN_IN) {
+          return
+        }
         void connect().then((result) => {
           if (mountedRef.current && result?.status === 'connected') {
-            onConnected?.()
+            _onConnected?.()
           }
         })
       }}
@@ -71,7 +77,7 @@ export function OrcaSignInWaitNotice({
     'orcaProfileSignInProgress',
     (orcaProfileSignInProgress) => orcaProfileSignInProgress?.link
   )
-  if (!link) {
+  if (!link || LOCAL_ONLY_DISABLE_ORCA_SIGN_IN) {
     return null
   }
   return (

@@ -7,11 +7,20 @@ import { resolveEnvironmentPairingOffer } from './environments'
 import { RuntimeClientError } from '../connection/types'
 import { configureRemoteRuntimeE2EEV2HostLatch } from '../../../shared/remote-runtime/e2ee/node/remote-runtime-e2ee-v2-host-latch'
 
+// Local-only build: the CLI never resolves a paired phone or remote Orca server connection.
+const LOCAL_ONLY_DISABLE_REMOTE_CONNECTION = true
+
 export async function resolveRemoteConnection(
   userDataPath: string,
   pairingCode: string | null,
   environmentSelector: string | null
 ): Promise<PairedRuntimeConnection | null> {
+  if (LOCAL_ONLY_DISABLE_REMOTE_CONNECTION) {
+    throw new RuntimeClientError(
+      'invalid_argument',
+      'Remote Orca servers and phone pairing are disabled in this local-only build.'
+    )
+  }
   const connection = await resolvePairedConnection(userDataPath, pairingCode, environmentSelector)
   if (connection) {
     // Why: the CLI and the desktop app share which hosts have proven E2EE v2.

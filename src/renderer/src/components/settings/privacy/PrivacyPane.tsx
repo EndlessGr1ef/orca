@@ -75,10 +75,12 @@ export function PrivacyPane({ settings }: PrivacyPaneProps): React.JSX.Element {
   }, [settings.telemetry?.optedIn])
 
   const blocked = computeBlockedReason(consent)
-  const toggleChecked = settings.telemetry?.optedIn === true
+  // Local-only build: sharing is permanently off and the switch cannot enable it.
+  const toggleChecked = false
+  const localOnlyBlocked = true
 
   const handleToggle = async (): Promise<void> => {
-    if (blocked || inFlight) {
+    if (localOnlyBlocked || blocked || inFlight) {
       return
     }
     setInFlight(true)
@@ -126,41 +128,21 @@ export function PrivacyPane({ settings }: PrivacyPaneProps): React.JSX.Element {
             'auto.components.settings.PrivacyPane.fe904ac984',
             'Share anonymous usage data'
           )}
-          aria-describedby={blocked ? PRIVACY_PANE_BLOCKED_HELPER_ID : undefined}
-          disabled={blocked !== null || inFlight}
+          aria-describedby={PRIVACY_PANE_BLOCKED_HELPER_ID}
+          disabled
           onCheckedChange={() => void handleToggle()}
         />
       </div>
 
-      {blocked ? <BlockedHelper blocked={blocked} id={PRIVACY_PANE_BLOCKED_HELPER_ID} /> : null}
+      <div id={PRIVACY_PANE_BLOCKED_HELPER_ID} className="pb-2 text-xs text-muted-foreground">
+        <p>
+          {t(
+            'auto.components.settings.PrivacyPane.localOnlyDisabled',
+            'Telemetry is permanently off in this local-only build. Nothing is sent to Orca.'
+          )}
+        </p>
+      </div>
       <PrivacyDiagnosticsSection />
     </SettingsGroup>
-  )
-}
-
-function BlockedHelper({ blocked, id }: { blocked: BlockedReason; id: string }): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <div id={id} className="pb-2 text-xs text-muted-foreground">
-      {blocked.reason === 'ci' ? (
-        <p>
-          {t(
-            'auto.components.settings.PrivacyPane.e3970bbbf5',
-            'Telemetry is disabled because a CI environment variable is set. Unset it and restart.'
-          )}
-        </p>
-      ) : (
-        <p>
-          {t('auto.components.settings.PrivacyPane.79a0f3c16c', 'Telemetry is disabled by the')}{' '}
-          <code className="rounded bg-muted px-1 py-0.5 font-mono text-[11px]">
-            {envVarNameForReason(blocked.reason)}
-          </code>{' '}
-          {t(
-            'auto.components.settings.PrivacyPane.36e0e2e63b',
-            'environment variable. Unset it and restart to re-enable.'
-          )}
-        </p>
-      )}
-    </div>
   )
 }

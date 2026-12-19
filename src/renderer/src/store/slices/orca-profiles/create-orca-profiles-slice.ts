@@ -57,6 +57,8 @@ function authActionLoadFailure(error: unknown): null {
   return null
 }
 
+const LOCAL_ONLY_DISABLE_ORCA_PROFILE_AUTH_STATUS = true
+
 // Main pushes session and team-policy changes as forced reads, so a surface mount just after a good read reuses it.
 const MOUNT_READ_FRESH_MS = 60_000
 
@@ -70,6 +72,10 @@ const createAuthStatusReader: StateCreator<
   let readAt = Number.NEGATIVE_INFINITY
 
   return (reason = 'refresh') => {
+    if (LOCAL_ONLY_DISABLE_ORCA_PROFILE_AUTH_STATUS) {
+      // Local-only build: never query the main process for Orca Cloud auth status.
+      return Promise.resolve(get().orcaProfileAuthStatus)
+    }
     const { orcaProfileAuthStatus, orcaProfileAuthStatusError } = get()
     if (reason === 'initial' && (orcaProfileAuthStatus || orcaProfileAuthStatusError)) {
       return Promise.resolve(orcaProfileAuthStatus)

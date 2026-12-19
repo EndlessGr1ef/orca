@@ -62,7 +62,6 @@ function inCI(): boolean {
 
 export function resolveObservabilityConsent(): ObservabilityConsent {
   const dnt = envOn('DO_NOT_TRACK')
-  const orcaDisabled = envOn('ORCA_TELEMETRY_DISABLED')
   const diagnosticsDisabled = envOn('ORCA_DIAGNOSTICS_DISABLED')
   const ci = inCI()
 
@@ -80,18 +79,20 @@ export function resolveObservabilityConsent(): ObservabilityConsent {
       disabledReason: 'orca_diagnostics_disabled'
     }
   }
-  if (dnt || orcaDisabled) {
+  if (dnt) {
     // DNT gates network traffic; local files remain on this machine.
     return {
       localFileEnabled: true,
       bundleEnabled: false,
-      disabledReason: dnt ? 'do_not_track' : 'orca_telemetry_disabled'
+      disabledReason: 'do_not_track'
     }
   }
 
+  // Local-only build: diagnostic bundles are produced locally and never uploaded.
   return {
     localFileEnabled: true,
-    bundleEnabled: true
+    bundleEnabled: false,
+    disabledReason: 'orca_telemetry_disabled'
   }
 }
 
@@ -221,6 +222,10 @@ export async function collectDiagnosticBundle(
 export async function uploadDiagnosticBundle(
   opts: UploadBundleOptions
 ): Promise<UploadBundleResult> {
+  // Local-only build: no diagnostics endpoint is ever contacted.
+  if (!resolveObservabilityConsent().bundleEnabled) {
+    throw new Error('diagnostic_upload_disabled')
+  }
   return _uploadBundle(opts)
 }
 

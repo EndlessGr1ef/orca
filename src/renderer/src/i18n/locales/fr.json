@@ -710,7 +710,6 @@
       "browserComputerUse": "Navigateur et contrôle de l’ordinateur",
       "skillsMcp": "Compétences et MCP",
       "remoteHosts": "Hôtes distants",
-      "mobile": "Mobile",
       "integrations": "Intégrations",
       "sharing": "Partage",
       "workspacesInput": "Espaces de travail et saisie",
@@ -4455,12 +4454,9 @@
         "3618579df6": "Confidentialité & télémétrie",
         "65ec7d1968": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
         "d91ae31fbd": "Autorisations macOS",
-        "95a1886d94": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-        "1cd25673df": "Mobile",
         "31e57d1c70": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
         "94a5afe910": "Hôtes SSH",
         "40d80bad8a": "Beta",
-        "de0c2907a1": "Serveurs Orca distants",
         "b351014180": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
         "d72a58b5b9": "Statistiques & usage",
         "dcd0d9b74f": "Raccourcis clavier pour les actions courantes.",
@@ -11176,7 +11172,6 @@
           "2e3dd0bc29": "Appareil révoqué",
           "711231348f": "Échec de la copie du code d'appairage",
           "e3c427e020": "Échec de la génération du QR code",
-          "d714614dbf": "Échec de l'actualisation des interfaces réseau",
           "ff865419dc": "Après 30 minutes",
           "d4ba07d914": "Après 5 minutes",
           "c474aa09d8": "Après 1 minute",
@@ -11185,7 +11180,6 @@
           "1b1b70279a": "Aucun appareil appairé pour le moment.",
           "1592afcc7a": "Aucun appareil appairé pour le moment. Scannez le QR code avec l'app mobile Orca.",
           "pairingQrError": "Ce code d'appairage n'a pas pu être rendu sous forme de QR code. Copiez-le plutôt dans Orca Mobile.",
-          "pairingCodeReady": "Code d'appairage prêt",
           "copyPairingCode": "Copier le code d'appairage",
           "diagnosticsCopied": "Diagnostics copiés",
           "diagnosticsCopyFailed": "Échec de la copie des diagnostics",
@@ -11336,9 +11330,6 @@
           "a2b3505c77": "Fichier de révision créé"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "variable d'environnement. Supprimez-la et redémarrez pour réactiver.",
-          "79a0f3c16c": "La télémétrie est désactivée par la",
-          "e3970bbbf5": "La télémétrie est désactivée car une variable d'environnement CI est définie. Supprimez-la et redémarrez.",
           "fe904ac984": "Partager les données d'utilisation anonymes",
           "77410e0566": "Politique de confidentialité",
           "8bfdd23a88": "Envoyez des statistiques anonymes d’utilisation et d’erreurs pour améliorer Orca."
@@ -11717,10 +11708,7 @@
           "c1b43dc4e2": "Données d'utilisation anonymes et contrôles de télémétrie.",
           "9b83cc62c2": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
           "65660d4548": "Autorisations macOS",
-          "c6c01ac209": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-          "c40dadaac8": "Mobile",
           "c2ee313198": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
-          "7686cb5c36": "Connectez ce navigateur à un serveur Orca enregistré.",
           "8acf3f22e0": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
           "a737a4bb22": "Raccourcis clavier pour les actions courantes.",
           "23bf7a1ad4": "Raccourcis",
@@ -11758,12 +11746,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Fonctionnement de Linear dans Orca, checklist de configuration, skill d'agent et exemples de prompts.",
           "tasksDescription": "Connectez des fournisseurs, installez le skill Linear et choisissez ce qui apparaît dans Tâches.",
-          "remoteServersDescription": "Exécutez Orca sur une autre machine et travaillez dessus depuis ici.",
           "noSettingsFoundForQuery": "Aucun paramètre trouvé pour \"{{value0}}\"",
           "045db77e21": "Hôtes SSH",
           "c0900fa64a": "Sources de tâches",
           "129ae9859c": "Émulateur mobile",
-          "022effa46f": "Serveurs Orca distants",
           "d09b9d8f00": "Git & gestion de code source",
           "3eac6fb97f": "Outils dev",
           "4198aae333": "Comptes de fournisseurs d'IA",
@@ -15298,8 +15284,6 @@
           "signOut": "Se déconnecter",
           "signInAgain": "Se reconnecter",
           "signIn": "Se connecter à Orca",
-          "title": "Compte Orca",
-          "description": "Partagez instantanément votre travail et accédez à votre poste depuis Orca Mobile, où que vous soyez.",
           "searchDescription": "Connectez-vous ou déconnectez-vous du compte utilisé par Artifacts et Orca Relay.",
           "managed": "Votre équipe gère certains paramètres d’Orca.",
           "deviceReportNamedViewers": "Les propriétaires et administrateurs de {{teams}} peuvent consulter les rapports de cet appareil.",
@@ -26456,7 +26440,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "Le compte Orca sous lequel {{host}} s'exécute, pour Slack, GitHub, Linear et les webhooks de ses bots.",
           "unread": "Impossible de lire le compte Orca de {{host}}. Mettez à jour ou reconnectez {{host}}.",
           "signInThere": "Exécutez `orca auth login` sur {{host}} pour le connecter.",
           "wslConnecting": "Connexion à {{host}}…",
@@ -26498,8 +26481,7 @@
           "title": "Associer un téléphone à {{host}}",
           "updateRequired": "Mettez à jour Orca sur {{host}} pour associer un téléphone depuis ici.",
           "useRelay": "Utiliser Relay"
-        },
-        "remoteHostDescription": "Contrôlez les terminaux et les agents sur {{host}} depuis votre téléphone."
+        }
       },
       "wslHosts": {
         "account": {
@@ -35980,7 +35962,6 @@
     "customize": "Personnaliser",
     "pageRegion": "Page",
     "account": "Compte",
-    "signIn": "Se connecter",
     "activity": "Activité",
     "activityNew": "Nouvelle activité",
     "autoHide": "Masquer automatiquement le rail",

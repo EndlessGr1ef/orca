@@ -105,13 +105,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     titleDefault: 'Remote hosts',
     members: ['servers', 'ssh']
   },
-  {
-    id: 'mobile',
-    group: 'connections',
-    titleKey: 'settings.pages.mobile',
-    titleDefault: 'Mobile',
-    members: ['mobile', 'mobile-emulator']
-  },
+  // Local-only build: the Mobile settings page is hidden.
   {
     id: 'integrations',
     group: 'connections',

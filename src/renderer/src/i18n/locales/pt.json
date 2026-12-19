@@ -2179,7 +2179,6 @@
       "browserComputerUse": "Navegador e uso do computador",
       "skillsMcp": "Skills e MCP",
       "remoteHosts": "Hosts remotos",
-      "mobile": "Celular",
       "integrations": "Integrações",
       "sharing": "Compartilhamento",
       "workspacesInput": "Espaços de trabalho e entrada",
@@ -5098,12 +5097,9 @@
         "3618579df6": "Privacidade e Telemetria",
         "65ec7d1968": "Acesso de privacidade do macOS para ferramentas de desenvolvedor iniciadas pelo terminal.",
         "d91ae31fbd": "Permissões do macOS",
-        "95a1886d94": "Controle terminais e agentes a partir do seu celular.",
-        "1cd25673df": "Mobile",
         "31e57d1c70": "Use máquinas existentes via SSH para arquivos, terminais, Git e espaços de trabalho.",
         "94a5afe910": "Hosts SSH",
         "40d80bad8a": "Beta",
-        "de0c2907a1": "Servidores Orca Remotos",
         "b351014180": "Estatísticas do Orca, além de análises de tokens do Claude, Codex, OpenCode e uso da assinatura do Grok.",
         "d72a58b5b9": "Estatísticas e Uso",
         "dcd0d9b74f": "Atalhos de teclado para ações comuns.",
@@ -8413,10 +8409,7 @@
           "c1b43dc4e2": "Controles de dados de uso anônimos e telemetria.",
           "9b83cc62c2": "Acesso de privacidade do macOS para ferramentas de desenvolvedor iniciadas pelo terminal.",
           "65660d4548": "Permissões do macOS",
-          "c6c01ac209": "Controle terminais e agentes a partir do seu celular.",
-          "c40dadaac8": "Mobile",
           "c2ee313198": "Use máquinas existentes via SSH para arquivos, terminais, Git e espaços de trabalho.",
-          "7686cb5c36": "Conecte este navegador a um servidor Orca salvo.",
           "8acf3f22e0": "Estatísticas do Orca, além de análises de tokens do Claude, Codex, OpenCode e uso da assinatura do Grok.",
           "a737a4bb22": "Atalhos de teclado para ações comuns.",
           "23bf7a1ad4": "Atalhos",
@@ -8454,12 +8447,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Como o Linear funciona no Orca, checklist de configuração, skill de agente e exemplos de prompts.",
           "tasksDescription": "Conecte provedores, instale a skill do Linear e escolha o que aparece em Tarefas.",
-          "remoteServersDescription": "Execute o Orca em outra máquina e trabalhe nela por aqui.",
           "noSettingsFoundForQuery": "Nenhuma configuração encontrada para \"{{value0}}\"",
           "045db77e21": "Hosts SSH",
           "c0900fa64a": "Origens de Tarefas",
           "129ae9859c": "Emulador Mobile",
-          "022effa46f": "Servidores Orca Remotos",
           "d09b9d8f00": "Git e Controle de Versão",
           "3eac6fb97f": "Ferramentas de Dev",
           "4198aae333": "Contas de Provedores de IA",
@@ -10321,7 +10312,6 @@
           "2e3dd0bc29": "Dispositivo revogado",
           "711231348f": "Falha ao copiar o código de pareamento",
           "e3c427e020": "Falha ao gerar o código QR",
-          "d714614dbf": "Falha ao atualizar as interfaces de rede",
           "ff865419dc": "Após 30 minutos",
           "d4ba07d914": "Após 5 minutos",
           "c474aa09d8": "Após 1 minuto",
@@ -10330,7 +10320,6 @@
           "1b1b70279a": "Nenhum dispositivo pareado ainda.",
           "1592afcc7a": "Nenhum dispositivo pareado ainda. Escaneie o código QR com o app mobile do Orca.",
           "pairingQrError": "Este código de pareamento não pôde ser renderizado como código QR. Em vez disso, cole-o no Orca Mobile.",
-          "pairingCodeReady": "Código de pareamento pronto",
           "copyPairingCode": "Copiar código de pareamento",
           "diagnosticsCopied": "Diagnósticos copiados",
           "diagnosticsCopyFailed": "Falha ao copiar diagnósticos",
@@ -10381,8 +10370,6 @@
           "signOut": "Sair",
           "signInAgain": "Entrar novamente",
           "signIn": "Entrar no Orca",
-          "title": "Conta do Orca",
-          "description": "Compartilhe trabalho instantaneamente e acesse seu desktop pelo Orca Mobile de onde estiver.",
           "searchDescription": "Entre ou saia da conta usada por Artefatos e Orca Relay.",
           "managed": "Sua equipe gerencia algumas configurações do Orca.",
           "deviceReportNamedViewers": "Proprietários e administradores de {{teams}} podem ver os relatórios deste dispositivo.",
@@ -11723,9 +11710,6 @@
           "ff28e99b54": "Transcrição da OpenAI"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "variável de ambiente. Remova-a e reinicie para reativar.",
-          "79a0f3c16c": "A telemetria está desativada pela",
-          "e3970bbbf5": "A telemetria está desativada porque uma variável de ambiente de CI está definida. Remova-a e reinicie.",
           "fe904ac984": "Compartilhar dados de uso anônimos",
           "77410e0566": "Política de privacidade",
           "8bfdd23a88": "Envie uso anônimo de recursos e contagens de erros para ajudar a melhorar o Orca."
@@ -27797,7 +27781,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "A conta do Orca com a qual {{host}} é executado, para Slack, GitHub, Linear e webhooks dos bots dele.",
           "unread": "Não é possível ler a conta do Orca de {{host}}. Atualize ou reconecte {{host}}.",
           "signInThere": "Execute `orca auth login` em {{host}} para conectá-lo.",
           "wslConnecting": "Conectando a {{host}}…",
@@ -27839,8 +27822,7 @@
           "title": "Parear um celular com {{host}}",
           "updateRequired": "Atualize o Orca em {{host}} para parear um celular por aqui.",
           "useRelay": "Usar Relay"
-        },
-        "remoteHostDescription": "Controle terminais e agentes em {{host}} pelo celular."
+        }
       },
       "wslHosts": {
         "account": {
@@ -35987,7 +35969,6 @@
     "customize": "Personalizar",
     "pageRegion": "Página",
     "account": "Conta",
-    "signIn": "Entrar",
     "activity": "Atividade",
     "activityNew": "Nova atividade",
     "autoHide": "Ocultar barra automaticamente",

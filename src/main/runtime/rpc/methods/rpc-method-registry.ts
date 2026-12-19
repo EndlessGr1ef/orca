@@ -201,13 +201,36 @@ const SERVICE_RPC_METHODS = [
   ...NATIVE_CHAT_METHODS
 ] as const
 
-type ConcatMethods<A extends readonly unknown[], B extends readonly unknown[]> = readonly [
-  ...A,
-  ...B
-]
-
 // Named segments keep declaration serialization bounded without erasing method params.
-export const ALL_RPC_METHODS: ConcatMethods<
-  ConcatMethods<typeof CORE_RPC_METHODS, typeof BOT_RPC_METHODS>,
-  typeof SERVICE_RPC_METHODS
-> = [...CORE_RPC_METHODS, ...BOT_RPC_METHODS, ...SERVICE_RPC_METHODS] as const
+// Local-only build: mobile pairing, relay, Orca account sign-in and remote runtime methods stay out of the registry.
+const LOCAL_ONLY_BLOCKED_RPC_METHOD_PREFIXES = [
+  'pairing.',
+  'mobileRelay.',
+  'mobileWeb.',
+  'orcaAccount.',
+  'desktop.openMobilePairing',
+  'artifacts.mobileAvailability',
+  'artifacts.mobileList',
+  'host.peerDesktops',
+  'host.declareClient',
+  'host.declareAccount',
+  'pairedServerAsks.'
+] as const
+const LOCAL_ONLY_BLOCKED_REMOTE_METHODS = new Set<string>([])
+
+export const RAW_RPC_METHODS = [
+  ...CORE_RPC_METHODS,
+  ...BOT_RPC_METHODS,
+  ...SERVICE_RPC_METHODS
+] as const
+
+const FILTERED_RPC_METHODS = RAW_RPC_METHODS.filter((method) => {
+  const name: string = method.name
+  return (
+    !LOCAL_ONLY_BLOCKED_RPC_METHOD_PREFIXES.some((prefix) => name.startsWith(prefix)) &&
+    !LOCAL_ONLY_BLOCKED_REMOTE_METHODS.has(name)
+  )
+})
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: filter only removes literal method declarations, preserving the union of registered names.
+export const ALL_RPC_METHODS = FILTERED_RPC_METHODS as unknown as typeof RAW_RPC_METHODS

@@ -1131,7 +1131,6 @@
       "browserComputerUse": "Tarayıcı ve bilgisayar kontrolü",
       "skillsMcp": "Beceriler ve MCP",
       "remoteHosts": "Uzak ana makineler",
-      "mobile": "Mobil",
       "integrations": "Entegrasyonlar",
       "sharing": "Paylaşım",
       "workspacesInput": "Çalışma alanları ve giriş",
@@ -4809,12 +4808,9 @@
         "3618579df6": "Gizlilik ve Telemetri",
         "65ec7d1968": "Terminalden başlatılan geliştirici araçları için macOS gizlilik erişimi.",
         "d91ae31fbd": "macOS İzinleri",
-        "95a1886d94": "Terminalleri ve ajanları telefonunuzdan kontrol edin.",
-        "1cd25673df": "Mobil",
         "31e57d1c70": "Dosyalar, terminaller, Git ve çalışma alanları için SSH üzerinden mevcut makineleri kullanın.",
         "94a5afe910": "SSH Sunucuları",
         "40d80bad8a": "Beta",
-        "de0c2907a1": "Uzak Orca Sunucuları",
         "b351014180": "Orca istatistikleri; Claude, Codex, OpenCode ve Muse token analizleri ile Grok abonelik kullanımı.",
         "d72a58b5b9": "İstatistikler ve Kullanım",
         "dcd0d9b74f": "Sık kullanılan eylemler için klavye kısayolları.",
@@ -11397,7 +11393,6 @@
           "2e3dd0bc29": "Cihaz iptal edildi",
           "711231348f": "Eşleştirme kodu kopyalanamadı",
           "e3c427e020": "QR kodu oluşturulamadı",
-          "d714614dbf": "Ağ arayüzleri yenilenemedi",
           "ff865419dc": "30 dakika sonra",
           "d4ba07d914": "5 dakika sonra",
           "c474aa09d8": "1 dakika sonra",
@@ -11406,7 +11401,6 @@
           "1b1b70279a": "Henüz eşleştirilmiş cihaz yok.",
           "1592afcc7a": "Henüz eşleştirilmiş cihaz yok. QR kodunu Orca mobil uygulamasıyla tarayın.",
           "pairingQrError": "Bu eşleştirme kodu QR kod olarak oluşturulamadı. Bunun yerine kodu Orca Mobile'a kopyalayın.",
-          "pairingCodeReady": "Eşleştirme kodu hazır",
           "copyPairingCode": "Eşleştirme kodunu kopyala",
           "diagnosticsCopied": "Tanılama bilgileri kopyalandı",
           "diagnosticsCopyFailed": "Tanılama bilgileri kopyalanamadı",
@@ -11556,9 +11550,6 @@
           "a2b3505c77": "İnceleme dosyası oluşturuldu"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "ortam değişkeni. Yeniden etkinleştirmek için değişkeni kaldırın ve yeniden başlatın.",
-          "79a0f3c16c": "Telemetri şu nedenle devre dışı:",
-          "e3970bbbf5": "Bir CI ortam değişkeni ayarlandığı için telemetri devre dışı. Değişkeni kaldırın ve yeniden başlatın.",
           "fe904ac984": "Anonim kullanım verilerini paylaş",
           "77410e0566": "Gizlilik politikası",
           "8bfdd23a88": "Orca'yı geliştirmeye yardımcı olmak için anonim özellik kullanımı ve hata sayılarını gönderin."
@@ -11937,10 +11928,7 @@
           "c1b43dc4e2": "Anonim kullanım verileri ve telemetri kontrolleri.",
           "9b83cc62c2": "Terminalden başlatılan geliştirici araçları için macOS gizlilik erişimi.",
           "65660d4548": "macOS İzinleri",
-          "c6c01ac209": "Terminalleri ve ajanları telefonunuzdan kontrol edin.",
-          "c40dadaac8": "Mobil",
           "c2ee313198": "Dosyalar, terminaller, Git ve çalışma alanları için SSH üzerinden mevcut makineleri kullanın.",
-          "7686cb5c36": "Kayıtlı bir Orca sunucusuna bağlanın.",
           "8acf3f22e0": "Orca istatistikleri; Claude, Codex, OpenCode ve Muse token analizleri ile Grok abonelik kullanımı.",
           "a737a4bb22": "Yaygın eylemler için klavye kısayolları.",
           "23bf7a1ad4": "Kısayollar",
@@ -11978,12 +11966,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Linear'ın Orca'da nasıl çalıştığı, kurulum kontrol listesi, ajan becerisi ve örnek istemler.",
           "tasksDescription": "Sağlayıcılara bağlanın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
-          "remoteServersDescription": "Buradan başka bir bilgisayarda çalışın.",
           "noSettingsFoundForQuery": "\"{{value0}}\" için ayar bulunamadı",
           "045db77e21": "SSH Sunucuları",
           "c0900fa64a": "Görev Kaynakları",
           "129ae9859c": "Mobil Emülatör",
-          "022effa46f": "Uzak Orca Sunucuları",
           "d09b9d8f00": "Git ve Kaynak Kontrolü",
           "3eac6fb97f": "Geliştirici Araçları",
           "4198aae333": "AI Sağlayıcı Hesapları",
@@ -15464,8 +15450,6 @@
           "signOut": "Oturumu kapat",
           "signInAgain": "Tekrar oturum aç",
           "signIn": "Orca'da oturum aç",
-          "title": "Orca Hesabı",
-          "description": "Çalışmanızı anında paylaşın ve nerede olursanız olun Orca Mobile'dan masaüstünüze ulaşın.",
           "searchDescription": "Artifact'ler ve Orca Relay tarafından kullanılan hesapta oturum açın veya kapatın.",
           "managed": "Orca ayarlarının bir kısmı ekibiniz tarafından yönetiliyor.",
           "deviceReportNamedViewers": "{{teams}} içindeki sahipler ve yöneticiler bu cihazdan gelen raporları görüntüleyebilir.",
@@ -26451,7 +26435,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} üzerindeki botların Slack, GitHub, Linear ve webhook bağlantılarında kullanılan Orca hesabı.",
           "unread": "{{host}} üzerindeki Orca hesabı okunamadı. {{host}} üzerindeki Orca’yı güncelleyin veya bağlantıyı yeniden kurun.",
           "signInThere": "Oturum açmak için {{host}} üzerinde `orca auth login` komutunu çalıştırın.",
           "wslConnecting": "{{host}} ana makinesine bağlanıyor…",
@@ -26493,8 +26476,7 @@
           "title": "{{host}} ile telefon eşleştir",
           "updateRequired": "Buradan telefon eşleştirmek için {{host}} üzerindeki Orca'yı güncelleyin.",
           "useRelay": "Relay kullan"
-        },
-        "remoteHostDescription": "{{host}} üzerindeki terminalleri ve ajanları telefonunuzdan kontrol edin."
+        }
       },
       "wslHosts": {
         "account": {
@@ -35160,7 +35142,6 @@
     "customize": "Özelleştir",
     "pageRegion": "Sayfa",
     "account": "Hesap",
-    "signIn": "Oturum aç",
     "activity": "Etkinlik",
     "activityNew": "Yeni etkinlik",
     "autoHide": "Çubuğu otomatik gizle",

@@ -242,7 +242,8 @@ it('fences a rapid policy reversal synchronously but keeps an unchanged fresh re
   expect(getActiveAgentCliPolicy()).toBe('member')
 })
 
-it('publishes newly trusted CLI authority with unchanged flags and policy', async () => {
+// Local-only build: an Orca account refresh is refused, so auth mutation hooks never fire from cloud refresh.
+it('refuses cloud auth refresh and publishes no auth mutation in the local-only build', async () => {
   vi.useFakeTimers({ toFake: ['Date'], now: 10_000 })
   const onAuthMutation = vi.fn()
   const account = new OrcaAccountService({
@@ -250,32 +251,11 @@ it('publishes newly trusted CLI authority with unchanged flags and policy', asyn
     userDataPath: () => '/scope',
     hooks: { onAuthMutation }
   })
-  const auth = {
-    activeProfileId: 'p',
-    configured: true,
-    state: 'connected' as const,
-    persistence: 'encrypted' as const,
-    cloud: { userId: 'u', cloudProfileId: 'c', email: 'u@example.test', linkedAt: 1 },
-    capabilities: {
-      flags: { team_settings: true },
-      refreshedAt: 1,
-      receivedAt: 10_000,
-      refreshedAtSource: 'server' as const,
-      teamPolicy: { orgIds: ['o'], agentCliUpdateMode: 'auto' as const }
-    }
-  }
-  const read = vi.spyOn(account, 'getAuthStatus').mockReturnValue({
-    ...auth,
-    capabilities: { ...auth.capabilities, refreshedAtSource: 'fallback' }
-  })
-  const request = vi
-    .spyOn(refresh, 'refreshCurrentOrcaProfileAuth')
-    .mockResolvedValue({ status: 'refreshed', auth, activeProfileId: 'p', profiles: [] })
+  const request = vi.spyOn(refresh, 'refreshCurrentOrcaProfileAuth')
   try {
     await account.refreshAuth({ notifyUnchanged: false })
-    read.mockReturnValue(auth)
-    await account.refreshAuth({ notifyUnchanged: false })
-    expect(onAuthMutation).toHaveBeenCalledOnce()
+    expect(onAuthMutation).not.toHaveBeenCalled()
+    expect(request).not.toHaveBeenCalled()
   } finally {
     request.mockRestore()
   }

@@ -1,14 +1,11 @@
 import type { CommandHandler } from './dispatch'
 import { AGENT_HANDLER_GROUPS } from '../agents/agent-handler-groups'
-import { AUTH_HANDLER_GROUP } from '../accounts/auth-handler-group'
 import { BOT_HANDLER_GROUPS } from '../bots/bot-handler-groups'
 import { BROWSER_HANDLER_GROUPS } from '../browser/browser-handler-groups'
 import { JIRA_HANDLER_GROUP } from '../jira/jira-handler-group'
 import { LINEAR_HANDLER_GROUP } from '../linear/linear-handler-group'
 import { REFERENCE_HANDLER_GROUP } from '../references/reference-handler-group'
-import { SERVE_PAIRING_HANDLER_GROUPS } from '../server/serve-pairing-handler-groups'
 import { PLUGIN_HANDLER_GROUPS } from '../plugins/plugin-handler-groups'
-import { HOST_HANDLER_GROUPS } from '../hosts/host-handler-groups'
 import { WORKTREE_HANDLER_GROUPS } from '../workspaces/worktree-handler-groups'
 
 export type HandlerGroup = {
@@ -27,7 +24,7 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     keys: ['claude-teams', 'open', 'serve', 'status'],
     load: async () => (await import('../runtime/commands/cli-lifecycle-handlers.js')).CORE_HANDLERS
   },
-  ...SERVE_PAIRING_HANDLER_GROUPS,
+  // Local-only build: `orca pair` and `orca serve restore resume` (pairing restore) are disabled.
   {
     name: 'serve-reset-identity',
     keys: ['serve reset-identity'],
@@ -44,7 +41,7 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     keys: ['account add', 'account list', 'account select', 'account rm'],
     load: async () => (await import('../accounts/account.js')).ACCOUNT_HANDLERS
   },
-  AUTH_HANDLER_GROUP,
+  // Local-only build: `orca auth` (Orca Cloud sign-in) is disabled.
   {
     name: 'artifacts',
     keys: [
@@ -244,7 +241,7 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     load: async () =>
       (await import('../discovery/agent-context-handlers.js')).INTROSPECTION_HANDLERS
   },
-  ...HOST_HANDLER_GROUPS,
+  // Local-only build: remote host / paired environment management CLI commands are disabled.
   {
     name: 'skill-sharing',
     keys: ['skills installed', 'skills share'],

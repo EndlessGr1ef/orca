@@ -2,7 +2,6 @@ import { ipcMain } from 'electron'
 import type { OrcaRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
 import type { DesktopPairingNotification } from '../../shared/remote-runtime/pairing/desktop-pairing-notification'
 import type { MobileRelayStatusDetail } from '../../shared/remote-runtime/relay/mobile-relay-status'
-import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
 
 const LAZY_MOBILE_CHANNELS = [
   'mobile:listNetworkInterfaces',
@@ -18,28 +17,23 @@ const LAZY_MOBILE_CHANNELS = [
   'mobile:getRelayStatus'
 ] as const
 
+// Local-only build: mobile pairing IPC is not registered; every channel refuses directly.
 export function registerLazyMobileHandlers(
-  rpcServer: OrcaRuntimeRpcServer,
-  dependencies: {
+  _rpcServer: OrcaRuntimeRpcServer,
+  _dependencies: {
     getRelayStatus: () => MobileRelayStatusDetail
     consumePendingUnpairedDeviceAuthFailure: (webContentsId: number) => boolean
     consumePendingPairingNotifications: (webContentsId: number) => DesktopPairingNotification[]
   }
 ): void {
-  ipcMain.handle('mobile:consumePendingUnpairedDeviceAuthFailure', (event) => {
-    if (event.sender.isDestroyed() || event.sender.getType() !== 'window') {
-      return false
-    }
-    return dependencies.consumePendingUnpairedDeviceAuthFailure(event.sender.id)
-  })
-  ipcMain.handle('mobile:consumePendingPairingNotifications', (event) => {
-    if (event.sender.isDestroyed() || event.sender.getType() !== 'window') {
-      return []
-    }
-    return dependencies.consumePendingPairingNotifications(event.sender.id)
-  })
-  registerLazyIpcHandleGroup(LAZY_MOBILE_CHANNELS, async (ipc) => {
-    const { registerMobileHandlers } = await import('./mobile')
-    registerMobileHandlers(rpcServer, { getRelayStatus: dependencies.getRelayStatus }, ipc)
-  })
+  for (const channel of [
+    ...LAZY_MOBILE_CHANNELS,
+    'mobile:consumePendingUnpairedDeviceAuthFailure',
+    'mobile:consumePendingPairingNotifications'
+  ]) {
+    ipcMain.removeHandler(channel)
+    ipcMain.handle(channel, async (_event, ..._args: unknown[]) => {
+      throw new Error('mobile_disabled_in_local_only_build')
+    })
+  }
 }

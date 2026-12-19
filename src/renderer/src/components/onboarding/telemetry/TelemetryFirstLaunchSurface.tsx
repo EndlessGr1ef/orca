@@ -8,7 +8,18 @@ const LazyFirstLaunchBanner = lazyWithRetry(
   { reloadKey: 'telemetry-first-launch-banner' }
 )
 
+const LOCAL_ONLY_NO_TELEMETRY_BANNER = true
+
 export function TelemetryFirstLaunchSurface(): React.JSX.Element | null {
+  // Local-only build: telemetry is permanently off, so no consent banner is ever shown.
+  if (LOCAL_ONLY_NO_TELEMETRY_BANNER) {
+    return null
+  }
+  return <LegacyTelemetryFirstLaunchSurface />
+}
+
+// Local-only build: retained source of the removed telemetry notice.
+function LegacyTelemetryFirstLaunchSurface(): React.JSX.Element | null {
   const settings = useAppStoreKey('settings')
   // Rebase to main's saved consent after the IPC write, including when a mutation was rejected.
   const fetchSettings = appStoreActions.fetchSettings

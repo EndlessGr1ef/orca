@@ -33,6 +33,9 @@ import { startLazyFolderRepoGitUpgradeWatch } from '../../ipc/worktrees/listing/
 
 type RuntimeService = NonNullable<typeof state.core.runtime>
 
+// Local-only build: no mobile relay, connector cloud or push gateway is installed.
+const LOCAL_ONLY_DISABLE_CLOUD_SERVICES = true
+
 export async function launchServeMode(
   runtime: RuntimeService,
   runtimeRpc: OrcaRuntimeRpcServer,
@@ -44,7 +47,9 @@ export async function launchServeMode(
   )
   setGiteaApiBaseUrlResolver(() => state.store?.getSettings().giteaApiBaseUrl)
   await state.initialProxyApplicationReady
-  connectMainProcessConnectorCloud()
+  if (!LOCAL_ONLY_DISABLE_CLOUD_SERVICES) {
+    connectMainProcessConnectorCloud()
+  }
   // Give WSL registration brief migration time without letting slow repair hold all RPC readiness.
   logStartupMilestone('wsl-cli-barrier-start')
   await state.managedWslCliStartupBarrierReady
@@ -96,11 +101,13 @@ export async function launchServeMode(
     console.error('[runtime] Failed to start headless RPC transport:', error)
     throw error
   })
-  // After RPC has its pairing identity, so a signed-in server reaches phones through the relay too.
-  startMainProcessRelayService(runtimeRpc)
+  if (!LOCAL_ONLY_DISABLE_CLOUD_SERVICES) {
+    // After RPC has its pairing identity, so a signed-in server reaches phones through the relay too.
+    startMainProcessRelayService(runtimeRpc)
+    // Serve pushes like the desktop: its own attention (chat turns, bot runs) reaches paired phones through this service.
+    startDesktopPushService(runtimeRpc)
+  }
   scheduleAgentLaunchRecordWarmup(null)
-  // Serve pushes like the desktop: its own attention (chat turns, bot runs) reaches paired phones through this service.
-  startDesktopPushService(runtimeRpc)
   settleDesktopActivation()
   installServeQuitHandling()
   await registerCliForHeadlessServe()

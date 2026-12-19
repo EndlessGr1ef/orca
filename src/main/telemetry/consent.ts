@@ -7,6 +7,9 @@ import { formatLocalDay, shiftDay } from '../usage/reporting/range-query/usage-c
 import { getActiveTeamCapabilities } from '../orca-profiles/cloud-auth/active-team-capabilities'
 import { getActiveManagedPolicy } from '../orca-profiles/managed-policy/managed-policy-state'
 
+// Local-only build: transmission is always disabled regardless of persisted opt-in, env, or policy.
+const LOCAL_ONLY_TELEMETRY_DISABLED = true
+
 // Retain pending-banner vs explicit-disabled reasons for UI; shared types cross IPC while this re-export preserves main callers.
 export type ConsentState = TelemetryConsentState
 
@@ -83,6 +86,9 @@ export function isConsentEnvOverridden(): boolean {
 }
 
 export function resolveConsent(settings: Pick<GlobalSettings, 'telemetry'>): ConsentState {
+  if (LOCAL_ONLY_TELEMETRY_DISABLED) {
+    return { effective: 'disabled', reason: 'orca_disabled' }
+  }
   const envOverride = resolveEnvOverride()
   if (envOverride) {
     return envOverride

@@ -65,25 +65,7 @@ export const DEFAULT_LAZY_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
     async () => (await import('./host-management/agent-cli-update')).AGENT_CLI_UPDATE_METHODS,
     { streamingNames: ['agentCliUpdate.subscribe'] }
   ),
-  group(['pairing.'], async () => (await import('./pairing/pairing')).PAIRING_METHODS, {
-    exactNames: ['host.peerDesktops', 'host.declareClient', 'host.declareAccount']
-  }),
-  group(['mobileRelay.', 'mobileWeb.'], async () => {
-    const [
-      { MOBILE_RELAY_HOSTS_METHODS },
-      { MOBILE_PROJECT_SECTIONS_METHODS },
-      { MOBILE_WEB_BUNDLE_METHODS }
-    ] = await Promise.all([
-      import('./pairing/mobile-relay-hosts'),
-      import('./mobile-delivery/mobile-project-sections'),
-      import('./mobile-delivery/mobile-web-bundle')
-    ])
-    return [
-      ...MOBILE_RELAY_HOSTS_METHODS,
-      ...MOBILE_PROJECT_SECTIONS_METHODS,
-      ...MOBILE_WEB_BUNDLE_METHODS
-    ]
-  }),
+  // Local-only build: no pairing, mobile relay or mobile web bundle RPC methods are lazily loaded.
   group(
     ['orchestration.'],
     async () => {
@@ -114,22 +96,14 @@ export const DEFAULT_LAZY_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
     },
     { streamingNames: ACCOUNT_STREAMING_METHOD_NAMES }
   ),
-  group(['orcaAccount.'], async () => (await import('./orca-account')).ORCA_ACCOUNT_METHODS, {
-    streamingNames: ['orcaAccount.subscribe']
-  }),
+  // Local-only build: no orcaAccount sign-in RPC methods are lazily loaded.
   group(['github.'], async () => (await import('./source-control/github/github')).GITHUB_METHODS),
   group(['stats.'], async () => (await import('./host-management/stats')).STATS_METHODS),
   group(
     ['usage.'],
     async () => (await import('./host-management/usage-analytics')).USAGE_ANALYTICS_METHODS
   ),
-  group(['pairedServerAsks.'], async () => {
-    const [{ PAIRED_SERVER_ASKS_METHODS }] = await Promise.all([
-      import('./paired-server-asks/paired-server-asks-methods'),
-      loadOrchestrationDbClass()
-    ])
-    return PAIRED_SERVER_ASKS_METHODS
-  }),
+  // Local-only build: no paired-server ask RPC methods are loaded.
   group(['reference.'], async () => (await import('./reference/reference')).REFERENCE_METHODS),
   group(
     [],

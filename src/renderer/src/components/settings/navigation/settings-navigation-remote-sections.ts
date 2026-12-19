@@ -3,7 +3,6 @@ import { getRepositoryGitHooksSearchEntries } from '@/components/settings/reposi
 import { getAdvancedPaneSearchEntries } from '@/components/settings/advanced/advanced-search'
 import { getDeveloperPermissionsPaneSearchEntries } from '@/components/settings/developer-permissions/developer-permissions-search'
 import { getExperimentalPaneSearchEntries } from '@/components/settings/advanced/experimental-search'
-import { getWslHostsSearchEntries } from '@/components/settings/wsl/hosts/wsl-hosts-search'
 import { getPluginsPaneSearchEntries } from '@/components/settings/plugins/plugins-search'
 import { getPrivacyPaneSearchEntries } from '@/components/settings/privacy/privacy-search'
 import { getRepositoryPaneSearchEntries } from '@/components/settings/repository/repository-search'
@@ -26,7 +25,6 @@ import {
   FlaskConical,
   Folders,
   Lock,
-  Server,
   ShieldCheck,
   SlidersHorizontal,
   Wrench
@@ -41,7 +39,7 @@ export function buildRemoteSettingsSections(
     optInOnlyExperiments,
     accountSelfDeleteAvailable = false
   }: SettingsNavigationBuildOptions,
-  runtimeEnvironmentsSearchEntry: SettingsNavSection['searchEntries'][number],
+  _runtimeEnvironmentsSearchEntry: SettingsNavSection['searchEntries'][number],
   t: Translate = translate
 ): SettingsNavSection[] {
   const showDesktopOnlySettings = !isWebClient
@@ -61,19 +59,7 @@ export function buildRemoteSettingsSections(
           }
         ]
       : []),
-    {
-      id: 'servers',
-      title: t('auto.hooks.useSettingsNavigationMetadata.de0c2907a1', 'Remote Orca Servers'),
-      description: isWebClient
-        ? t('auto.components.settings.Settings.7686cb5c36', 'Connect to a saved Orca server.')
-        : t(
-            'auto.components.settings.Settings.remoteServersDescription',
-            'Work on another machine from here.'
-          ),
-      icon: Server,
-      searchEntries: [runtimeEnvironmentsSearchEntry, ...getWslHostsSearchEntries()],
-      group: 'remote'
-    },
+    // Local-only build: Remote Orca Servers settings are hidden.
     ...(showDesktopOnlySettings && isMac
       ? [
           {

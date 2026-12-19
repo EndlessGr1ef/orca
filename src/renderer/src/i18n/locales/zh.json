@@ -57,7 +57,6 @@
       "browserComputerUse": "浏览器与电脑操控",
       "skillsMcp": "技能与 MCP",
       "remoteHosts": "远程主机",
-      "mobile": "移动端",
       "integrations": "集成",
       "sharing": "共享",
       "workspacesInput": "工作区与输入",
@@ -3735,12 +3734,9 @@
         "3618579df6": "隐私与遥测",
         "65ec7d1968": "终端启动的开发者工具所需的 macOS 隐私权限",
         "d91ae31fbd": "macOS 权限",
-        "95a1886d94": "用手机控制终端和智能体",
-        "1cd25673df": "移动端",
         "31e57d1c70": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
         "94a5afe910": "SSH 主机",
         "40d80bad8a": "测试版",
-        "de0c2907a1": "远程 Orca 服务器",
         "b351014180": "Orca 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
         "d72a58b5b9": "统计和使用情况",
         "dcd0d9b74f": "常用操作的键盘快捷键",
@@ -10251,7 +10247,6 @@
           "2e3dd0bc29": "设备已撤销",
           "711231348f": "复制配对码失败",
           "e3c427e020": "生成二维码失败",
-          "d714614dbf": "刷新网络接口失败",
           "ff865419dc": "30分钟后",
           "d4ba07d914": "5分钟后",
           "c474aa09d8": "1分钟后",
@@ -10260,7 +10255,6 @@
           "1b1b70279a": "尚未配对任何设备",
           "1592afcc7a": "尚未配对任何设备，使用 Orca 手机应用程序扫描二维码",
           "pairingQrError": "无法将此配对码呈现为二维码，请改为将其复制到 Orca Mobile",
-          "pairingCodeReady": "配对码已就绪",
           "copyPairingCode": "复制配对码",
           "diagnosticsCopied": "诊断信息已复制",
           "diagnosticsCopyFailed": "复制诊断信息失败",
@@ -10410,9 +10404,6 @@
           "a2b3505c77": "已创建查看文件"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "环境变量，取消设置并重新启动以重新启用",
-          "79a0f3c16c": "遥测被禁用",
-          "e3970bbbf5": "由于设置了 CI 环境变量，遥测被禁用，取消设置并重新启动",
           "fe904ac984": "共享匿名使用数据",
           "77410e0566": "隐私政策",
           "8bfdd23a88": "发送匿名功能使用和错误计数，帮助改进 Orca。"
@@ -10785,10 +10776,7 @@
           "c1b43dc4e2": "匿名使用数据与遥测控制",
           "9b83cc62c2": "终端启动的开发者工具所需的 macOS 隐私权限",
           "65660d4548": "macOS 权限",
-          "c6c01ac209": "用手机控制终端和智能体",
-          "c40dadaac8": "移动端",
           "c2ee313198": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
-          "7686cb5c36": "将此浏览器连接到已保存的 Orca 服务器",
           "8acf3f22e0": "Orca 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
           "a737a4bb22": "常用操作的键盘快捷键",
           "23bf7a1ad4": "快捷键",
@@ -10826,12 +10814,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Linear 在 Orca 中的用法、设置清单、技能与提示示例",
           "tasksDescription": "连接提供商、安装 Linear 技能，并选择任务中显示的内容",
-          "remoteServersDescription": "在另一台机器上运行 Orca，并在这里使用它",
           "noSettingsFoundForQuery": "找不到“{{value0}}”的设置",
           "045db77e21": "SSH 远程主机",
           "c0900fa64a": "任务来源",
           "129ae9859c": "手机模拟器",
-          "022effa46f": "远程 Orca 服务器",
           "d09b9d8f00": "Git 和源代码控制",
           "3eac6fb97f": "开发工具",
           "4198aae333": "AI 提供商账户",
@@ -14457,8 +14443,6 @@
           "signOut": "退出登录",
           "signInAgain": "重新登录",
           "signIn": "登录 Orca",
-          "title": "Orca 账户",
-          "description": "即时分享工作，并随时通过 Orca Mobile 访问桌面",
           "searchDescription": "登录或退出产物和 Orca Relay 使用的账户",
           "managed": "你的团队管理着部分 Orca 设置",
           "deviceReportNamedViewers": "{{teams}} 的所有者和管理员可以查看此设备的报告",
@@ -25352,7 +25336,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} 运行时所用的 Orca 账户，用于其 bots 的 Slack、GitHub、Linear 和 Webhook",
           "unread": "无法读取 {{host}} 的 Orca 账户。请更新或重新连接 {{host}}",
           "signInThere": "在 {{host}} 上运行 `orca auth login` 以登录",
           "wslConnecting": "正在连接到 {{host}}…",
@@ -25394,8 +25377,7 @@
           "title": "将手机配对到 {{host}}",
           "updateRequired": "请先更新 {{host}} 上的 Orca，再从此处配对手机。",
           "useRelay": "使用 Relay"
-        },
-        "remoteHostDescription": "通过手机控制 {{host}} 上的终端和智能体。"
+        }
       },
       "wslHosts": {
         "account": {
@@ -35333,7 +35315,6 @@
     "customize": "自定义",
     "account": "账户",
     "pageRegion": "页面",
-    "signIn": "登录",
     "activity": "活动",
     "activityNew": "新活动",
     "autoHide": "自动隐藏导航栏",

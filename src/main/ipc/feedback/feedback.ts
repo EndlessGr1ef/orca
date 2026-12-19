@@ -18,6 +18,7 @@ import {
   type FeedbackSubmitBody
 } from './feedback-request'
 
+const LOCAL_ONLY_NO_FEEDBACK_UPLOAD = true
 const FEEDBACK_ATTACHMENT_REQUEST_TIMEOUT_MS = 60_000
 // Content-shaped rejections may still accept small JSON after dropping attachments (corporate filters/body caps).
 const ATTACHMENT_JSON_RETRY_STATUSES = new Set([400, 403, 408, 413, 415, 422])
@@ -174,6 +175,10 @@ async function submitFeedbackWithDiagnosticBundle(
 export async function submitFeedback(
   args: InternalFeedbackSubmitArgs
 ): Promise<FeedbackSubmitResult> {
+  // Local-only build: crash and feedback payloads never leave the machine.
+  if (LOCAL_ONLY_NO_FEEDBACK_UPLOAD) {
+    return { ok: false, status: null, error: 'feedback_disabled_in_local_only_build' }
+  }
   // Ignore discarded crash-lane images instead of rejecting over unused attachments.
   if (args.submissionType !== 'crash' && args.images !== undefined) {
     const imageError = validateFeedbackImages(args.images)

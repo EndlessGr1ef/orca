@@ -151,8 +151,27 @@ export async function runCliMain(
     }
     const ignoreRemoteSelection =
       onCallersOrca || ignoresRemoteSelection(parsed.commandPath, parsed.flags)
-    const pairingCode = ignoreRemoteSelection ? null : parsed.flags.get('pairing-code')
-    const environmentSelector = ignoreRemoteSelection ? null : parsed.flags.get('environment')
+    // Local-only build: remote pairing codes and paired-server --environment selectors are disabled.
+    const LOCAL_ONLY_DISABLE_REMOTE_SELECTION = true
+    if (
+      !ignoreRemoteSelection &&
+      (parsed.flags.has('pairing-code') ||
+        (parsed.flags.has('environment') &&
+          !isLocalEnvironmentSelector(parsed.flags.get('environment'))))
+    ) {
+      throw new RuntimeClientError(
+        'invalid_argument',
+        'Remote Orca servers and phone pairing are disabled in this local-only build.'
+      )
+    }
+    const pairingCode =
+      ignoreRemoteSelection || LOCAL_ONLY_DISABLE_REMOTE_SELECTION
+        ? null
+        : parsed.flags.get('pairing-code')
+    const environmentSelector =
+      ignoreRemoteSelection || LOCAL_ONLY_DISABLE_REMOTE_SELECTION
+        ? null
+        : parsed.flags.get('environment')
     // An explicit local route suppresses ambient ORCA_ENVIRONMENT and pairing codes.
     const explicitLocal = isLocalEnvironmentSelector(environmentSelector)
     if (explicitLocal && typeof pairingCode === 'string') {

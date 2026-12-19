@@ -1122,7 +1122,6 @@
       "browserComputerUse": "瀏覽器與電腦操控",
       "skillsMcp": "技能與 MCP",
       "remoteHosts": "遠端主機",
-      "mobile": "行動裝置",
       "integrations": "整合",
       "sharing": "分享",
       "workspacesInput": "工作區與輸入",
@@ -4803,12 +4802,9 @@
         "3618579df6": "隱私與遙測",
         "65ec7d1968": "由終端機啟動的開發者工具所需的 macOS 隱私存取權限。",
         "d91ae31fbd": "macOS 權限",
-        "95a1886d94": "透過手機控制終端機和代理程式。",
-        "1cd25673df": "行動版",
         "31e57d1c70": "透過 SSH 使用已有機器處理檔案、終端機、Git 和工作區。",
         "94a5afe910": "SSH 主機",
         "40d80bad8a": "Beta",
-        "de0c2907a1": "遠端 Orca 伺服器",
         "b351014180": "Orca 統計、Claude／Codex／OpenCode／Muse Token 分析及 Grok 訂閱用量。",
         "d72a58b5b9": "統計與用量",
         "dcd0d9b74f": "常見操作的鍵盤快速鍵。",
@@ -11388,7 +11384,6 @@
           "2e3dd0bc29": "裝置已撤銷",
           "711231348f": "複製配對碼失敗",
           "e3c427e020": "產生 QR Code 失敗",
-          "d714614dbf": "重新整理網路介面失敗",
           "ff865419dc": "30 分鐘後",
           "d4ba07d914": "5 分鐘後",
           "c474aa09d8": "1 分鐘後",
@@ -11397,7 +11392,6 @@
           "1b1b70279a": "尚未配對任何裝置。",
           "1592afcc7a": "尚未配對任何裝置。使用 Orca 手機應用程式掃描 QR Code。",
           "pairingQrError": "無法將此配對碼呈現為 QR Code。請改為將其複製到 Orca Mobile。",
-          "pairingCodeReady": "配對碼已準備就緒",
           "copyPairingCode": "複製配對碼",
           "diagnosticsCopied": "已複製診斷訊息",
           "diagnosticsCopyFailed": "無法複製診斷訊息",
@@ -11547,9 +11541,6 @@
           "a2b3505c77": "已建立檢視檔案"
         },
         "PrivacyPane": {
-          "36e0e2e63b": "環境變數。取消設定並重新啟動以重新啟用。",
-          "79a0f3c16c": "遙測已停用，因為設定了",
-          "e3970bbbf5": "由於設定了 CI 環境變數，遙測被停用。取消設定並重新啟動。",
           "fe904ac984": "共用匿名使用資料",
           "77410e0566": "隱私權政策",
           "8bfdd23a88": "傳送匿名功能使用量與錯誤次數，協助改善 Orca。"
@@ -11928,10 +11919,7 @@
           "c1b43dc4e2": "匿名使用資料和遙測控制。",
           "9b83cc62c2": "從終端機啟動的開發工具所需的 macOS 隱私權限。",
           "65660d4548": "macOS 權限",
-          "c6c01ac209": "透過手機控制終端機和代理程式。",
-          "c40dadaac8": "行動版",
           "c2ee313198": "透過 SSH 使用已有機器處理檔案、終端機、Git 和工作區。",
-          "7686cb5c36": "將此瀏覽器連線到已儲存的 Orca 伺服器。",
           "8acf3f22e0": "Orca 統計、Claude／Codex／OpenCode／Muse token 分析及 Grok 訂閱用量。",
           "a737a4bb22": "常見操作的鍵盤快速鍵。",
           "23bf7a1ad4": "快速鍵",
@@ -11969,12 +11957,10 @@
           "linearTitle": "Linear",
           "linearDescription": "Linear 在 Orca 中的工作方式、設定清單、代理程式技能和提示詞範例。",
           "tasksDescription": "連線供應商、安裝 Linear 技能並選擇要在任務中顯示的內容。",
-          "remoteServersDescription": "在另一臺電腦上執行 Orca，並在這裡操作。",
           "noSettingsFoundForQuery": "找不到符合「{{value0}}」的設定",
           "045db77e21": "SSH 遠端主機",
           "c0900fa64a": "任務來源",
           "129ae9859c": "手機模擬器",
-          "022effa46f": "遠端 Orca 伺服器",
           "d09b9d8f00": "Git 和原始碼控制",
           "3eac6fb97f": "開發工具",
           "4198aae333": "AI 供應商帳戶",
@@ -15455,8 +15441,6 @@
           "signOut": "登出",
           "signInAgain": "重新登入",
           "signIn": "登入 Orca",
-          "title": "Orca 帳戶",
-          "description": "無論你身在何處，都可以立即分享工作並透過 Orca Mobile 存取你的桌面。",
           "searchDescription": "登入或登出使用成品與 Orca Relay 的帳戶。",
           "managed": "你的團隊管理部分 Orca 設定。",
           "deviceReportNamedViewers": "{{teams}} 的擁有者和管理員可以檢視此裝置的報告。",
@@ -26438,7 +26422,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} 執行時使用的 Orca 帳戶，供其機器人的 Slack、GitHub、Linear 和 webhook 使用。",
           "unread": "無法讀取 {{host}} 的 Orca 帳戶。請更新或重新連線 {{host}}。",
           "signInThere": "在 {{host}} 上執行 `orca auth login` 來登入。",
           "wslConnecting": "正在連線至 {{host}}…",
@@ -26484,8 +26467,7 @@
           "title": "將手機配對至 {{host}}",
           "updateRequired": "請先更新 {{host}} 上的 Orca，再從這裡配對手機。",
           "useRelay": "使用 Relay"
-        },
-        "remoteHostDescription": "從手機控制 {{host}} 上的終端機與代理程式。"
+        }
       },
       "wslHosts": {
         "account": {
@@ -35318,7 +35300,6 @@
     "customize": "自訂",
     "pageRegion": "頁面",
     "account": "帳戶",
-    "signIn": "登入",
     "activity": "活動",
     "activityNew": "新活動",
     "autoHide": "自動隱藏導覽列",

@@ -12,6 +12,8 @@ import {
 } from './unexpected-signout-visibility'
 import { appStoreActions } from '@/store/actions'
 
+const LOCAL_ONLY_DISABLE_UNEXPECTED_SIGNOUT_CARD = true
+
 const LazyUnexpectedSignoutCardBody = lazyWithRetry(
   () =>
     import('./UnexpectedSignoutCardBody').then((module) => ({
@@ -35,6 +37,15 @@ function readPreviewFlag(): boolean {
 }
 
 export function UnexpectedSignoutCard(): React.JSX.Element | null {
+  // Local-only build: no Orca Cloud session exists, so no unexpected sign-out prompt is shown.
+  if (LOCAL_ONLY_DISABLE_UNEXPECTED_SIGNOUT_CARD) {
+    return null
+  }
+  return <LegacyUnexpectedSignoutCard />
+}
+
+// Local-only build: retained source of the removed sign-out recovery card.
+function LegacyUnexpectedSignoutCard(): React.JSX.Element | null {
   const authStatus = useAppStoreKey('orcaProfileAuthStatus')
   const persistedUIReady = useAppStoreKey('persistedUIReady')
   const persistedDismissedEventId = useAppStoreKey('dismissedUnexpectedSignoutVersion')

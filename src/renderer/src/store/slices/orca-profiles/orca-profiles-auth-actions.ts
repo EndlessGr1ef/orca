@@ -13,6 +13,9 @@ import type {
 import type { AppState } from '../../types'
 import { SIGN_IN_FAILED_TOAST_ID } from './orca-sign-in-failed-toast-id'
 
+// Local-only build: every Orca Cloud auth action is a client-side no-op.
+const LOCAL_ONLY_DISABLE_ORCA_AUTH_ACTIONS = true
+
 function showSignInFailedToast(description: string): void {
   toast.error(
     translate('auto.store.slices.orca.profiles.33290e88ed', 'Failed to connect profile'),
@@ -49,6 +52,9 @@ export const createOrcaProfilesAuthActions: StateCreator<
 
   return {
     createCloudLinkedOrcaProfile: async (args) => {
+      if (LOCAL_ONLY_DISABLE_ORCA_AUTH_ACTIONS) {
+        return null
+      }
       try {
         const result = await window.api.orcaProfiles.createCloudLinked(args)
         set({
@@ -93,6 +99,9 @@ export const createOrcaProfilesAuthActions: StateCreator<
     },
 
     connectCurrentOrcaProfile: async () => {
+      if (LOCAL_ONLY_DISABLE_ORCA_AUTH_ACTIONS) {
+        return null
+      }
       const attempt = ++nextConnectAttempt
       try {
         // Pending PKCE must not block retry; newer linked waits supersede older callbacks.
@@ -159,6 +168,9 @@ export const createOrcaProfilesAuthActions: StateCreator<
     },
 
     refreshCurrentOrcaProfileAuth: async () => {
+      if (LOCAL_ONLY_DISABLE_ORCA_AUTH_ACTIONS) {
+        return null
+      }
       try {
         const result = await window.api.orcaProfiles.refreshAuth()
         set({
@@ -197,6 +209,9 @@ export const createOrcaProfilesAuthActions: StateCreator<
     },
 
     signOutCurrentOrcaProfile: async (options) => {
+      if (LOCAL_ONLY_DISABLE_ORCA_AUTH_ACTIONS) {
+        return null
+      }
       nextConnectAttempt += 1
       appliedConnectAttempt = nextConnectAttempt
       toast.dismiss(SIGN_IN_FAILED_TOAST_ID)
@@ -223,6 +238,9 @@ export const createOrcaProfilesAuthActions: StateCreator<
     },
 
     selectOrcaProfileOrg: async (orgId) => {
+      if (LOCAL_ONLY_DISABLE_ORCA_AUTH_ACTIONS) {
+        return null
+      }
       try {
         const result = await window.api.orcaProfiles.selectOrg({ orgId })
         set({
